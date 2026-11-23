@@ -3,12 +3,10 @@ O beni sevmiyor
 Bir güzel sevdim 
 O beni sevmiyor 
 
-
 Kalbimi verdim 
 Geri vermiyor 
 Kalbimi verdim 
 Geri vermiyor 
-
 
 Ağlıyorum ben 
 Yanıyorum ben 
@@ -19,7 +17,6 @@ Ağlıyorum ben
 Yanıyorum ben 
 Bir güzel sevdim 
 O beni sevmiyor 
-
 
 Neredesin sevdiğim 
 Haber gelmiyor 
@@ -30,8 +27,6 @@ Sabır bitirdim
 Sensiz olmuyor 
 Sabır bitirdim 
 Sensiz olmuyor
-
-
 
 Ağlıyorum ben 
 Yanıyorum ben 

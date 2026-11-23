@@ -462,6 +462,17 @@ def section_text(blocks, section, label=None):
     if lead or trail:
         issues.append(("note", f"baştaki {lead} / sondaki {trail} boş satır çıkarıldı"))
     text = "\n".join(all_lines[lead:len(all_lines) - trail])
+    # Görev 248: kıta arasındaki ardışık boş satırlar teke indirilir (kıta sırası ve satır içeriği korunur).
+    squeezed, previous_blank = [], False
+    for line in text.split(chr(10)):
+        blank = not line.strip()
+        if not (blank and previous_blank):
+            squeezed.append(line)
+        previous_blank = blank
+    removed = len(text.split(chr(10))) - len(squeezed)
+    if removed:
+        issues.append(("note", f"{removed} fazla ardışık boş satır teke indirildi"))
+        text = chr(10).join(squeezed)
     issues.extend(char_issues(text))
     if formatted:
         issues.append(("note", "kalın/italik/altı çizili biçim düz metinde korunmaz (metin aynen alındı)"))

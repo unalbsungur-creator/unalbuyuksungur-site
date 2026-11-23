@@ -386,7 +386,7 @@ class ImportFormsTest(unittest.TestCase):
                   "", "[Nakarat]", "Tekrar\nTekrar (satır içi kırılma)", "Tekrar", "", "", "[Köprü]", "âîû", ""]
         report = self.one(complete_form(lyrics=lyrics))
         expected = ("[Kıta 1]\nÇığlık öğün şımarık  İĞÜŞÖÇ\nSatır, noktalama!..  \n\n[Nakarat]\n"
-                    "Tekrar\nTekrar (satır içi kırılma)\nTekrar\n\n\n[Köprü]\nâîû")
+                    "Tekrar\nTekrar (satır içi kırılma)\nTekrar\n\n[Köprü]\nâîû")
         written = (self.dir / "report" / report["lyrics"]["reviewFile"]).read_bytes()
         self.assertEqual(written, (expected + "\n").encode("utf-8"))
         self.assertEqual((report["lyrics"]["stanzas"], report["lyrics"]["sectionTags"]), (3, 3))

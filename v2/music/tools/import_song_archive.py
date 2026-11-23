@@ -234,6 +234,19 @@ def text_stats(text):
     }
 
 
+def collapse_blank_lines(text):
+    """Görev 248: ardışık birden fazla boş satırı tek boş satıra indirir; baştaki/sondaki boş satırları atar.
+    Kıta sırası ve satır içerikleri değişmez. Yayımlanan söz/hikâye dosyalarında art arda iki boş satır olmaz."""
+    out = []
+    for line in text.split("\n"):
+        if not line.strip() and (not out or not out[-1].strip()):
+            continue
+        out.append(line)
+    while out and not out[-1].strip():
+        out.pop()
+    return "\n".join(out)
+
+
 def split_sections(paragraphs):
     """Word'ün otomatik numaralı başlıkları (ilk numaralı paragrafın listesi, düzey 0) bölüm sınırıdır.
 
@@ -296,8 +309,8 @@ def split_sections(paragraphs):
             "sourceTitle": paragraphs[start]["text"],
             "paragraphs": [start, end],
             "pageBreaks": sum(1 for i in range(start, end) if paragraphs[i]["pageBreak"]),
-            "lyrics": lyrics,
-            "story": story,
+            "lyrics": collapse_blank_lines(lyrics),
+            "story": collapse_blank_lines(story),
             "storyMarker": marker_form,
             "storyMarkerSeparate": separate,
             "unmarkedStoryCandidate": candidate,

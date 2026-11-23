@@ -179,7 +179,7 @@ class SongArchiveTest(unittest.TestCase):
     def test_blank_lines_and_stanzas_preserved(self):
         lyrics = ["Kıta bir", "satır", "", "Nakarat", "", "", "Köprü  ", "son"]
         sections, roles = self.sections(section("Ağlama", lyrics=lyrics, story="Hikayesi: x"))
-        self.assertEqual(sections[0]["lyrics"], "Kıta bir\nsatır\n\nNakarat\n\n\nKöprü  \nson")
+        self.assertEqual(sections[0]["lyrics"], "Kıta bir\nsatır\n\nNakarat\n\nKöprü  \nson")  # Görev 248: fazla boş satır teke iner
         self.assertEqual(isa.text_stats(sections[0]["lyrics"])["stanzas"], 3)
         self.assertGreaterEqual(roles.count("blank-edge"), 3)
 

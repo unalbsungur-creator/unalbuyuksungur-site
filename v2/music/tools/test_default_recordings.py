@@ -52,6 +52,15 @@ def old_link_target(work_id, recording_id):
 
 
 class WorkRecordingTests(unittest.TestCase):
+    def test_published_texts_have_no_consecutive_blank_lines(self):
+        """Görev 248: yayımlanan hiçbir söz/hikâye dosyasında art arda iki boş satır, baş/son boş satır yok."""
+        files = sorted({w[f]["file"] for w in CATALOG["works"] for f in ("lyrics", "story") if w[f]["file"]})
+        self.assertGreater(len(files), 150)
+        for name in files:
+            text = (MUSIC_ROOT / name).read_text(encoding="utf-8")
+            self.assertNotIn("\n\n\n", text, name)
+            self.assertTrue(text.endswith("\n") and not text.endswith("\n\n") and not text.startswith("\n"), name)
+
     def test_every_work_has_exactly_one_recording(self):
         self.assertEqual((len(WORKS), len(RECORDINGS)), (81, 81))  # Görev 236: +10 "Yakında"
         for work_id in WORKS:
