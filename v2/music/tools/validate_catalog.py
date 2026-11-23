@@ -59,9 +59,9 @@ ZODIAC_FILES = [
 ZODIAC_TITLES = ["Koç", "Boğa", "İkizler", "Yengeç", "Aslan", "Başak",
                  "Terazi", "Akrep", "Yay", "Oğlak", "Kova", "Balık"]
 BEN_BOGAYIM_FILE = "Ben Boğa'yım.jpg"
-GERMAN_FILES = ["Du bist der Grund.jpg", "Wegen Dir.jpg", "Ich meld' mich....jpg"]
+GERMAN_FILES = ["Du bist der Grund.jpg", "Wegen Dir.jpg", "Ich meld' mich....jpg", "Next Point TR (Deutsch).jpg"]  # Görev 246: +Next Point TR (Deutsch)
 # Görev 238: koleksiyon "Almanca ve İngilizce Şarkılar" oldu (slug aynı: almanca-sarkilar); Rise and Shine eklendi.
-ENGLISH_FILES = ["Rise and Shine.jpg"]
+ENGLISH_FILES = ["Rise and Shine.jpg", "Next Point TR (English).jpg"]  # Görev 246: +Next Point TR (English)
 SPECIAL_DAY_FILES = ["Anneler Günü.jpg", "Babalar Günü.jpg",
                      "Bugün Benim Doğum Günüm.jpg", "Mutlu Yıllar.jpg"]
 # Aynı bestenin versiyonları: dosya adı -> isOriginal beklentisi. Görev 25 kullanıcı kararıyla her kayıt
@@ -123,7 +123,7 @@ ID_BASELINE = (
 )
 BASELINE_WORK_COUNT = 68
 # Görev 236: arşive 10 yeni kapak eklendi (w/r/c-0069 … 0078, "Yakında" durumunda); arşivdeki toplam kapak sayısı.
-ARCHIVE_COVER_COUNT = 78
+ARCHIVE_COVER_COUNT = 81
 
 
 # --- Dosya yardımcıları ------------------------------------------------------
@@ -519,7 +519,7 @@ def run(catalog, schema, archive, music_root):
             problems.append(f"{name}: language '{language}' olmalı")
     if len(german) != len(GERMAN_FILES) + len(ENGLISH_FILES):
         problems.append(f"Almanca ve İngilizce koleksiyonunda {len(german)} eser var")
-    report.check(11, "Üç Almanca ve bir İngilizce eser 'Almanca ve İngilizce Şarkılar' koleksiyonunda", problems)
+    report.check(11, "Dört Almanca ve iki İngilizce eser 'Almanca ve İngilizce Şarkılar' koleksiyonunda", problems)
 
     # 12. Özel gün koleksiyonu
     problems = []

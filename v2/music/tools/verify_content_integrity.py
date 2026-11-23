@@ -166,8 +166,17 @@ COMING_SOON = {
     "w-0076": ("Rise and Shine", "rise-and-shine", "en"),
     "w-0077": ("Rüyama Bile Girmedin", "ruyama-bile-girmedin", "tr"),
     "w-0078": ("Sonunda Gidiyorum", "sonunda-gidiyorum", "tr"),
+    # Görev 246: 3 yeni eser (kapak + söz + hikâye; tür/tarih/bağlantı/video yok, "Yakında yayında").
+    "w-0079": ("Gıybet", "giybet", "tr"),
+    "w-0080": ("Next Point TR (Deutsch)", "next-point-tr-deutsch", "de"),
+    "w-0081": ("Next Point TR (English)", "next-point-tr-english", "en"),
 }
-COMING_SOON_UPDATED_AT = "2026-11-11"
+# Görev 246: söz ve hikâyesi yayımlanan "Yakında" eserleri (10 mevcut + 3 yeni = tümü); dosya içeriği CONTENT_SHA256'da sabitlenir.
+CONTENT_ADDED = tuple(COMING_SOON)
+# Görev 246: Next Point TR Deutsch/English, Türkçe Next Point TR (w-0075) ile uyarlama ilişkisindedir.
+NEXT_POINT_RELATIONS = [{"id": "rel-0004", "source": "w-0075", "target": "w-0080", "type": "adaptation", "status": "verified"},
+                        {"id": "rel-0005", "source": "w-0075", "target": "w-0081", "type": "adaptation", "status": "verified"}]
+COMING_SOON_UPDATED_AT = "2026-11-23"
 GERMAN_ENGLISH_COLLECTION = {"title": "Almanca ve İngilizce Şarkılar",
                              "description": "Almanca ve İngilizce seslendirilen eserler."}
 EMPTY_LINKS = {"spotify": None, "youtube": None, "youtubeMusic": None, "appleMusic": None, "other": []}
@@ -313,7 +322,34 @@ CONTENT_SHA256 = {
     "content/stories/w-0061.txt": "baeadea19880b19fe518646986fd260bf9bd9f4b5816b6cac1d368f4af319622",
     "content/stories/w-0062.txt": "cf49b5b5a67d09106cd3396d17851adabdf4c9cd1ad20c1e1dc4f325953fa32f",
     "content/stories/w-0063.txt": "b02eccecadcfdac1d515cd4c34a3405f4bd7dee5078de09c00f6c83639ecc9b7",
-    "content/stories/w-0064.txt": "e914551f8e6336ede569a0df906c479f2eb4922208492d136f43185ff3ae6fac"
+    "content/stories/w-0064.txt": "e914551f8e6336ede569a0df906c479f2eb4922208492d136f43185ff3ae6fac",
+    # Görev 246: 13 "Yakında" eserin sözü ve hikâyesi (Word: sarki-sozleri-ve-hikayeleri-2.docx; ön ek dışında birebir).
+    "content/lyrics/w-0069.txt": "ea15bb98bc7dea297ec2cc522edc16c9d56a7fbb1edc842cf5c6f05a5559c4a6",
+    "content/stories/w-0069.txt": "3e5170ec87105adfd91dfe5869ecb99490fcf7012ec07a075c1fc9b72f781b18",
+    "content/lyrics/w-0070.txt": "118722524e1a0c0989879fa70c945b3429b18cd0f7fec2b9e8ec4cf99f228deb",
+    "content/stories/w-0070.txt": "65d5c43a84e9a89257fe950d22ce51d88126afd2ac77c680790bb63a641b5e65",
+    "content/lyrics/w-0071.txt": "d2c3404cc3660c6fbd632c3740a6cd85bd73a8aa23f5fa9b0f0812129a866255",
+    "content/stories/w-0071.txt": "c72d30aaf11d18997992bb91c3f5ae2bb30065be543d0c4cc6481b65d2c8803c",
+    "content/lyrics/w-0072.txt": "5abd1a964502faec368e18c3f0f6621bebb8730622f2d6b0254f160a808ab9aa",
+    "content/stories/w-0072.txt": "c0104a9a764d4b4969c79575ba850bed14cff50201222c714c707a749baf3bab",
+    "content/lyrics/w-0073.txt": "cba6d047559c1cb85345598c176ce736f2ea5177384f901caaf5f71176d82f94",
+    "content/stories/w-0073.txt": "28d990605134755e7341b3f0ad5bbfc45e8a7307a688cc53ccabe073fd54990c",
+    "content/lyrics/w-0074.txt": "1bcf7f28adf134f0bd31267eca9aba4c0c645699560e0f2da250fc84161236eb",
+    "content/stories/w-0074.txt": "4a6a69cacca843c1f7d744499f4bb384a520e94bfec99b523e0de6efcaf7f1a0",
+    "content/lyrics/w-0075.txt": "acaca60f8f9eadaac65f8724852dad591d16af4408f6c4272b17a7ae3735aff4",
+    "content/stories/w-0075.txt": "3f75617499a05a9e56616196a4e2876b211c5cd7bf4e66953f3669fd0bf37516",
+    "content/lyrics/w-0076.txt": "0e2b03d7e0ce3874b7baa3cd379c78be7e686efc4988fad6326f9df88a4fe73b",
+    "content/stories/w-0076.txt": "ad217eaeeab7a994819af831c7e90605b5da603a66e75bcc96f5789c1749ec7e",
+    "content/lyrics/w-0077.txt": "dee7fd6e635cc44e1187862e25600566d751c751735b1ccd001ecea590b38e1f",
+    "content/stories/w-0077.txt": "362489f5fbca1521d63e88837672a56021d88ceefe798713555f1fa0d4aa9083",
+    "content/lyrics/w-0078.txt": "8930e0d9c32892f94b0c591d468ab875fa78645e7ca64cbc380eb9e0fd22aa97",
+    "content/stories/w-0078.txt": "7c2a64a83bf5ac755d2588a6771abd247c004763954173794af0284b33781c73",
+    "content/lyrics/w-0079.txt": "a741cfbfc09a7ad8edba64669929624ef8676d5877e2ec3951198a7a53099875",
+    "content/stories/w-0079.txt": "ecac51b6d8adcbaeed275d3014fd9629266cd7b0ec7544212383af4395285e2f",
+    "content/lyrics/w-0080.txt": "ed948bf3a6a01aa07817f803e18332f5bb1064b7fecc0ae557a0133e4bb00c6f",
+    "content/stories/w-0080.txt": "c1338d0c58c48b4d20587dadccc90666ff82222faf109d80ff07ca48c8f4a1da",
+    "content/lyrics/w-0081.txt": "181486988e085fef1ef30b9cab171396e85356b642bc2e313d4170b729f8a56f",
+    "content/stories/w-0081.txt": "3d65bb309204adb93390a1ee151e2a66969b8a0a4689c970d83fb07c3b30f885",
 }
 
 
@@ -386,7 +422,8 @@ def add_coming_soon(data, catalog):
         number = wid[2:]
         data["works"].append({"id": wid, "title": title, "titleStatus": "confirmed", "workingTitle": None,
                               "slug": slug, "language": language, "releaseStatus": "unreleased",
-                              "lyrics": {"status": "missing", "file": None}, "story": {"status": "missing", "file": None}})
+                              "lyrics": {"status": "published", "file": f"content/lyrics/{wid}.txt"},
+                              "story": {"status": "published", "file": f"content/stories/{wid}.txt"}})
         data["recordings"].append({"id": "r-" + number, "workId": wid, "title": title, "versionLabel": None,
                                    "genres": [], "isOriginal": None, "coverId": "c-" + number, "releaseDate": None,
                                    "links": dict(EMPTY_LINKS, other=[])})
@@ -397,7 +434,8 @@ def add_coming_soon(data, catalog):
     for collection in data["collections"]:
         if collection["slug"] == "almanca-sarkilar":
             collection.update(GERMAN_ENGLISH_COLLECTION)
-            collection["members"].append({"workId": "w-0076"})
+            collection["members"] += [{"workId": w} for w in ("w-0076", "w-0080", "w-0081")]
+    data["relations"] += [dict(r) for r in NEXT_POINT_RELATIONS]
     return data
 
 
@@ -406,8 +444,8 @@ def repo_checks(report, catalog):
     recordings = {r["id"]: r for r in catalog["recordings"]}
     covers = {c["id"]: c for c in catalog["covers"]}
 
-    counts = {"Work": (len(works), 78), "Recording": (len(recordings), 78), "CoverAsset": (len(covers), 78)}
-    report.check("Katalog: 78 Work, 78 Recording, 78 CoverAsset (68 + Görev 236'da 10 yeni)",
+    counts = {"Work": (len(works), 81), "Recording": (len(recordings), 81), "CoverAsset": (len(covers), 81)}
+    report.check("Katalog: 81 Work, 81 Recording, 81 CoverAsset (68 + Görev 236'da 10 + Görev 246'da 3 yeni)",
                  [f"{k}: {got} (beklenen {want})" for k, (got, want) in counts.items() if got != want])
 
     problems = []
@@ -429,7 +467,7 @@ def repo_checks(report, catalog):
     for js in (MUSIC_ROOT / "work" / "work.js", MUSIC_ROOT / "catalog.js"):
         if "DEFAULT_RECORDINGS" in js.read_text(encoding="utf-8"):
             problems.append(f"{js.name}: tek kayıtlı eserlerde DEFAULT_RECORDINGS gereksiz")
-    report.check("Eser–kayıt: 78 eserin her birinde tam 1 kayıt; ayrılan 8 eser doğru kayıt, başlık ve slug'da", problems)
+    report.check("Eser–kayıt: 81 eserin her birinde tam 1 kayıt; ayrılan 8 eser doğru kayıt, başlık ve slug'da", problems)
 
     problems = []
     for wid, work in works.items():
@@ -446,7 +484,6 @@ def repo_checks(report, catalog):
                  "kayda özel söz yok", problems)
 
     problems = []
-    empty = {"status": "missing", "file": None}
     for wid, (title, slug, language) in COMING_SOON.items():
         rid, cid = "r-" + wid[2:], "c-" + wid[2:]
         work, recording = works.get(wid), recordings.get(rid)
@@ -455,8 +492,8 @@ def repo_checks(report, catalog):
             continue
         if (work["title"], work["slug"], work["language"], work["titleStatus"], work["releaseStatus"]) !=                 (title, slug, language, "confirmed", "unreleased"):
             problems.append(f"{wid}: başlık/slug/dil/durum beklenenden farklı")
-        if work["lyrics"] != empty or work["story"] != empty:
-            problems.append(f"{wid}: söz/hikâye uydurulmamalı (missing, file null)")
+        if work["lyrics"] != {"status": "published", "file": f"content/lyrics/{wid}.txt"} or                 work["story"] != {"status": "published", "file": f"content/stories/{wid}.txt"}:
+            problems.append(f"{wid}: söz/hikâye Görev 246'da yayımlanmış ve kendi dosyasına bağlı olmalı")
         if (recording["workId"], recording["coverId"], recording["title"], recording["genres"], recording["isOriginal"],
                 recording["releaseDate"], recording["versionLabel"]) != (wid, cid, title, [], None, None, None):
             problems.append(f"{rid}: tür/tarih/orijinallik uydurulmamalı")
@@ -464,7 +501,7 @@ def repo_checks(report, catalog):
             problems.append(f"{rid}: bağlantı/video henüz yok olmalı ('Yakında')")
         if covers[cid]["sourceFileName"] != f"{title}.jpg":
             problems.append(f"{cid}: kaynak kapak {covers[cid]['sourceFileName']!r}")
-    report.check("Görev 236: 10 yeni eser 'Yakında' — yalnız kapak; söz/hikâye/tür/tarih/bağlantı/video boş", problems)
+    report.check("Görev 236/246: 13 'Yakında' eser — kapak + söz + hikâye (Görev 246); tür/tarih/bağlantı/video boş", problems)
 
     referenced = {w[f]["file"] for w in works.values() for f in ("lyrics", "story") if w[f]["file"]}
     on_disk = {p.relative_to(MUSIC_ROOT).as_posix() for p in (MUSIC_ROOT / "content").rglob("*") if p.is_file()}
@@ -476,10 +513,10 @@ def repo_checks(report, catalog):
     problems += [f"emekli dosya yok veya değişmiş: {f}" for f, h in RETIRED_CONTENT.items()
                  if f not in on_disk or sha256(MUSIC_ROOT / f) != h]
     problems += [f"geçersiz yol: {f}" for f in sorted(on_disk) if not CONTENT_PATH.match(f)]
-    if (len(lyrics), len(stories), len(referenced)) != (66, 64, 128):
+    if (len(lyrics), len(stories), len(referenced)) != (79, 77, 154):
         problems.append(f"{len(lyrics)} söz / {len(stories)} hikâye dosyası, {len(referenced)} bağlı dosya "
-                        "(beklenen 66 / 64, 128)")
-    report.check("content/: 66 söz + 64 hikâye dosyası; 128'i bağlı, 2 eski versiyon sözü değişmeden duruyor", problems)
+                        "(beklenen 79 / 77, 154)")
+    report.check("content/: 79 söz + 77 hikâye dosyası; 154'ü bağlı, 2 eski versiyon sözü değişmeden duruyor", problems)
 
     problems = []
     for f in sorted(on_disk):
@@ -499,7 +536,7 @@ def repo_checks(report, catalog):
     problems = [f"{f}: değişmiş" for f, h in CONTENT_SHA256.items() if (MUSIC_ROOT / f).is_file() and sha256(MUSIC_ROOT / f) != h]
     problems += [f"{f}: tabloda yok" for f in sorted(on_disk - set(CONTENT_SHA256))]
     problems += [f"{f}: dosya yok" for f in sorted(set(CONTENT_SHA256) - on_disk)]
-    report.check("130 onaylı söz/hikâye dosyası bayt bayt aynı (SHA-256)", problems)
+    report.check("156 onaylı söz/hikâye dosyası bayt bayt aynı (SHA-256)", problems)
 
     def text(f):
         return (MUSIC_ROOT / f).read_text(encoding="utf-8")
@@ -529,9 +566,9 @@ def repo_checks(report, catalog):
         head = (MUSIC_ROOT / p).read_bytes()[:12]
         if head[:4] != b"RIFF" or head[8:12] != b"WEBP":
             problems.append(f"{p}: WebP başlığı yok")
-    if len(images) != 234:
-        problems.append(f"{len(images)} WebP (beklenen 234)")
-    report.check("234 WebP geçerli ve kapaklarda referanslı; her kaydın kendi kapağı var", problems)
+    if len(images) != 243:
+        problems.append(f"{len(images)} WebP (beklenen 243)")
+    report.check("243 WebP geçerli ve kapaklarda referanslı; her kaydın kendi kapağı var", problems)
 
     ids = [o["id"] for o in catalog["openIssues"]]
     problems = [] if ids == EXPECTED_OPEN_ISSUES else [f"açık konular: {ids}"]

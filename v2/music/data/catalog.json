@@ -1,7 +1,7 @@
 {
   "$schema": "./schema.json",
   "catalogVersion": 1,
-  "updatedAt": "2026-11-11",
+  "updatedAt": "2026-11-23",
   "artist": "Ünal Büyüksungur",
   "source": {
     "coversDir": "UNAL_MUSIC_ARCHIVE/covers",
@@ -1174,12 +1174,12 @@
       "language": "tr",
       "releaseStatus": "unreleased",
       "lyrics": {
-        "status": "missing",
-        "file": null
+        "status": "published",
+        "file": "content/lyrics/w-0069.txt"
       },
       "story": {
-        "status": "missing",
-        "file": null
+        "status": "published",
+        "file": "content/stories/w-0069.txt"
       }
     },
     {
@@ -1191,12 +1191,12 @@
       "language": "tr",
       "releaseStatus": "unreleased",
       "lyrics": {
-        "status": "missing",
-        "file": null
+        "status": "published",
+        "file": "content/lyrics/w-0070.txt"
       },
       "story": {
-        "status": "missing",
-        "file": null
+        "status": "published",
+        "file": "content/stories/w-0070.txt"
       }
     },
     {
@@ -1208,12 +1208,12 @@
       "language": "tr",
       "releaseStatus": "unreleased",
       "lyrics": {
-        "status": "missing",
-        "file": null
+        "status": "published",
+        "file": "content/lyrics/w-0071.txt"
       },
       "story": {
-        "status": "missing",
-        "file": null
+        "status": "published",
+        "file": "content/stories/w-0071.txt"
       }
     },
     {
@@ -1225,12 +1225,12 @@
       "language": "tr",
       "releaseStatus": "unreleased",
       "lyrics": {
-        "status": "missing",
-        "file": null
+        "status": "published",
+        "file": "content/lyrics/w-0072.txt"
       },
       "story": {
-        "status": "missing",
-        "file": null
+        "status": "published",
+        "file": "content/stories/w-0072.txt"
       }
     },
     {
@@ -1242,12 +1242,12 @@
       "language": "tr",
       "releaseStatus": "unreleased",
       "lyrics": {
-        "status": "missing",
-        "file": null
+        "status": "published",
+        "file": "content/lyrics/w-0073.txt"
       },
       "story": {
-        "status": "missing",
-        "file": null
+        "status": "published",
+        "file": "content/stories/w-0073.txt"
       }
     },
     {
@@ -1259,12 +1259,12 @@
       "language": "tr",
       "releaseStatus": "unreleased",
       "lyrics": {
-        "status": "missing",
-        "file": null
+        "status": "published",
+        "file": "content/lyrics/w-0074.txt"
       },
       "story": {
-        "status": "missing",
-        "file": null
+        "status": "published",
+        "file": "content/stories/w-0074.txt"
       }
     },
     {
@@ -1276,12 +1276,12 @@
       "language": "tr",
       "releaseStatus": "unreleased",
       "lyrics": {
-        "status": "missing",
-        "file": null
+        "status": "published",
+        "file": "content/lyrics/w-0075.txt"
       },
       "story": {
-        "status": "missing",
-        "file": null
+        "status": "published",
+        "file": "content/stories/w-0075.txt"
       }
     },
     {
@@ -1293,12 +1293,12 @@
       "language": "en",
       "releaseStatus": "unreleased",
       "lyrics": {
-        "status": "missing",
-        "file": null
+        "status": "published",
+        "file": "content/lyrics/w-0076.txt"
       },
       "story": {
-        "status": "missing",
-        "file": null
+        "status": "published",
+        "file": "content/stories/w-0076.txt"
       }
     },
     {
@@ -1310,12 +1310,12 @@
       "language": "tr",
       "releaseStatus": "unreleased",
       "lyrics": {
-        "status": "missing",
-        "file": null
+        "status": "published",
+        "file": "content/lyrics/w-0077.txt"
       },
       "story": {
-        "status": "missing",
-        "file": null
+        "status": "published",
+        "file": "content/stories/w-0077.txt"
       }
     },
     {
@@ -1327,12 +1327,63 @@
       "language": "tr",
       "releaseStatus": "unreleased",
       "lyrics": {
-        "status": "missing",
-        "file": null
+        "status": "published",
+        "file": "content/lyrics/w-0078.txt"
       },
       "story": {
-        "status": "missing",
-        "file": null
+        "status": "published",
+        "file": "content/stories/w-0078.txt"
+      }
+    },
+    {
+      "id": "w-0079",
+      "title": "Gıybet",
+      "titleStatus": "confirmed",
+      "workingTitle": null,
+      "slug": "giybet",
+      "language": "tr",
+      "releaseStatus": "unreleased",
+      "lyrics": {
+        "status": "published",
+        "file": "content/lyrics/w-0079.txt"
+      },
+      "story": {
+        "status": "published",
+        "file": "content/stories/w-0079.txt"
+      }
+    },
+    {
+      "id": "w-0080",
+      "title": "Next Point TR (Deutsch)",
+      "titleStatus": "confirmed",
+      "workingTitle": null,
+      "slug": "next-point-tr-deutsch",
+      "language": "de",
+      "releaseStatus": "unreleased",
+      "lyrics": {
+        "status": "published",
+        "file": "content/lyrics/w-0080.txt"
+      },
+      "story": {
+        "status": "published",
+        "file": "content/stories/w-0080.txt"
+      }
+    },
+    {
+      "id": "w-0081",
+      "title": "Next Point TR (English)",
+      "titleStatus": "confirmed",
+      "workingTitle": null,
+      "slug": "next-point-tr-english",
+      "language": "en",
+      "releaseStatus": "unreleased",
+      "lyrics": {
+        "status": "published",
+        "file": "content/lyrics/w-0081.txt"
+      },
+      "story": {
+        "status": "published",
+        "file": "content/stories/w-0081.txt"
       }
     }
   ],
@@ -3142,6 +3193,57 @@
       "genres": [],
       "isOriginal": null,
       "coverId": "c-0078",
+      "releaseDate": null,
+      "links": {
+        "spotify": null,
+        "youtube": null,
+        "youtubeMusic": null,
+        "appleMusic": null,
+        "other": []
+      }
+    },
+    {
+      "id": "r-0079",
+      "workId": "w-0079",
+      "title": "Gıybet",
+      "versionLabel": null,
+      "genres": [],
+      "isOriginal": null,
+      "coverId": "c-0079",
+      "releaseDate": null,
+      "links": {
+        "spotify": null,
+        "youtube": null,
+        "youtubeMusic": null,
+        "appleMusic": null,
+        "other": []
+      }
+    },
+    {
+      "id": "r-0080",
+      "workId": "w-0080",
+      "title": "Next Point TR (Deutsch)",
+      "versionLabel": null,
+      "genres": [],
+      "isOriginal": null,
+      "coverId": "c-0080",
+      "releaseDate": null,
+      "links": {
+        "spotify": null,
+        "youtube": null,
+        "youtubeMusic": null,
+        "appleMusic": null,
+        "other": []
+      }
+    },
+    {
+      "id": "r-0081",
+      "workId": "w-0081",
+      "title": "Next Point TR (English)",
+      "versionLabel": null,
+      "genres": [],
+      "isOriginal": null,
+      "coverId": "c-0081",
       "releaseDate": null,
       "links": {
         "spotify": null,
@@ -5882,6 +5984,111 @@
           "sha256": "0c74fc94b2edb665ec57a26e01555a3d3bdb1e70e9aacae8238720024b7c8338"
         }
       ]
+    },
+    {
+      "id": "c-0079",
+      "sourceFileName": "Gıybet.jpg",
+      "format": "jpeg",
+      "width": 2576,
+      "height": 2576,
+      "bytes": 1083014,
+      "sha256": "a96b2741f3ff951caf8dc9dab4e39bed0d0ea0e043afa01ce681f3095c37d723",
+      "webImages": [
+        {
+          "path": "images/c-0079-400.webp",
+          "format": "webp",
+          "width": 400,
+          "height": 400,
+          "bytes": 46116,
+          "sha256": "3d728e9fb3a853c0dc4f0297dd3d4c852e2478bc40aa1a81d82a8bdced16f4b5"
+        },
+        {
+          "path": "images/c-0079-800.webp",
+          "format": "webp",
+          "width": 800,
+          "height": 800,
+          "bytes": 137654,
+          "sha256": "566d350615e0331e8c456e952f713a2b64fb3c8880f5d527c44d5b0199000243"
+        },
+        {
+          "path": "images/c-0079-1200.webp",
+          "format": "webp",
+          "width": 1200,
+          "height": 1200,
+          "bytes": 238388,
+          "sha256": "241d84420247312f9310721524dfb5a2fde5b13c53a1bef578d63d0c84ff34b5"
+        }
+      ]
+    },
+    {
+      "id": "c-0080",
+      "sourceFileName": "Next Point TR (Deutsch).jpg",
+      "format": "jpeg",
+      "width": 2576,
+      "height": 2576,
+      "bytes": 1185315,
+      "sha256": "60141da60956a3125718c0905b23cdc3173af31929b3d8627b473cce93c33141",
+      "webImages": [
+        {
+          "path": "images/c-0080-400.webp",
+          "format": "webp",
+          "width": 400,
+          "height": 400,
+          "bytes": 49648,
+          "sha256": "22424f63a6f9dfb78b92a4b9fb4f03cca9257ef3261a6243f470866171601b91"
+        },
+        {
+          "path": "images/c-0080-800.webp",
+          "format": "webp",
+          "width": 800,
+          "height": 800,
+          "bytes": 160152,
+          "sha256": "dfca48e0d799bfb3370328450e475b4b2b45c0aebac1d617b3ebc13f10231290"
+        },
+        {
+          "path": "images/c-0080-1200.webp",
+          "format": "webp",
+          "width": 1200,
+          "height": 1200,
+          "bytes": 284272,
+          "sha256": "52f2bce8c8defaf2430cb97a3fafde25d1070e326fc8ee566020fec6626afc83"
+        }
+      ]
+    },
+    {
+      "id": "c-0081",
+      "sourceFileName": "Next Point TR (English).jpg",
+      "format": "jpeg",
+      "width": 2576,
+      "height": 2576,
+      "bytes": 1162714,
+      "sha256": "1a248ac714732ae002b8545e09f684df40b6a9d2cfc8c02f2438d1d207931bac",
+      "webImages": [
+        {
+          "path": "images/c-0081-400.webp",
+          "format": "webp",
+          "width": 400,
+          "height": 400,
+          "bytes": 49446,
+          "sha256": "42f13bbc35c5a332f09d9b02b9703abe36dd7e6f97b7b7df20b13e4bec404801"
+        },
+        {
+          "path": "images/c-0081-800.webp",
+          "format": "webp",
+          "width": 800,
+          "height": 800,
+          "bytes": 157446,
+          "sha256": "04b94874f0963b425ad33fa71a58f03d5d6ec1d3eeba259b7d30dd02da859085"
+        },
+        {
+          "path": "images/c-0081-1200.webp",
+          "format": "webp",
+          "width": 1200,
+          "height": 1200,
+          "bytes": 279000,
+          "sha256": "1ab278b62cb3b7346c84ae3f6f9516aeeaab45582588599b33dbf21304c400f3"
+        }
+      ]
     }
   ],
   "collections": [
@@ -6067,6 +6274,12 @@
         },
         {
           "workId": "w-0076"
+        },
+        {
+          "workId": "w-0080"
+        },
+        {
+          "workId": "w-0081"
         }
       ]
     },
@@ -6111,6 +6324,20 @@
       "id": "rel-0003",
       "source": "w-0058",
       "target": "w-0050",
+      "type": "adaptation",
+      "status": "verified"
+    },
+    {
+      "id": "rel-0004",
+      "source": "w-0075",
+      "target": "w-0080",
+      "type": "adaptation",
+      "status": "verified"
+    },
+    {
+      "id": "rel-0005",
+      "source": "w-0075",
+      "target": "w-0081",
       "type": "adaptation",
       "status": "verified"
     }

@@ -124,15 +124,15 @@ class RenderPagesTests(unittest.TestCase):
 
     def test_inventory(self):
         # Görev 236: 68 eser + 10 "Yakında" eser (videosuz).
-        self.assertEqual(len(CATALOG["works"]), 78)
-        self.assertEqual(len(CATALOG["recordings"]), 78)
-        self.assertEqual(len(CATALOG["covers"]), 78)
+        self.assertEqual(len(CATALOG["works"]), 81)
+        self.assertEqual(len(CATALOG["recordings"]), 81)
+        self.assertEqual(len(CATALOG["covers"]), 81)
         with_video = sum(1 for r in CATALOG["recordings"] if r.get("videos"))
-        self.assertEqual((with_video, 78 - with_video), (68, 10))
+        self.assertEqual((with_video, 81 - with_video), (68, 13))
 
     def test_68_pages_with_expected_paths(self):
         ids = sorted(w["id"] for w in CATALOG["works"])
-        self.assertEqual(len(set(ids)), 78)
+        self.assertEqual(len(set(ids)), 81)
         self.assertEqual(list(self.pages), [f"v2/music/work/{i}.html" for i in ids])
 
     def test_metadata_matches_catalog_for_every_work(self):
@@ -146,7 +146,7 @@ class RenderPagesTests(unittest.TestCase):
         heads = [parse(p).tags for p in self.pages.values()]
         for key in ("title", "description", "canonical", "og:title", "og:url", "og:image", "twitter:title"):
             values = [h[key][0] for h in heads]
-            self.assertEqual(len(set(values)), 78, key)
+            self.assertEqual(len(set(values)), 81, key)
 
     def test_no_invented_facts(self):
         for page in self.pages.values():

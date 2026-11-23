@@ -52,11 +52,11 @@ class MultilingualTests(unittest.TestCase):
 
     def test_static_locales_and_metadata(self):
         ids = {w["id"] for w in CATALOG["works"]}
-        self.assertEqual(len(ids), 78)  # Görev 236: 68 + 10 "Yakında"
-        # Turkish: 78 works + 4 rendered shells (Görev 220; privacy since Görev 231) + 4 Turkish-only pages
-        # (Görev 221: blog, posts) + 5 draft legal pages (Görev 226); EN/DE: 78 works + 5 shells each.
+        self.assertEqual(len(ids), 81)  # Görev 236: 68 + 10 "Yakında"
+        # Turkish: 81 works + 4 rendered shells (Görev 220; privacy since Görev 231) + 4 Turkish-only pages
+        # (Görev 221: blog, posts) + 5 draft legal pages (Görev 226); EN/DE: 81 works + 5 shells each.
         # Görev 240: + video sayfası (TR/EN/DE).
-        self.assertEqual(len(self.pages), 260)
+        self.assertEqual(len(self.pages), 269)  # Görev 246: +3 eser × 3 dil
         for locale in ("en", "de"):
             home = self.pages[f"v2/{locale}/index.html"].decode("utf-8")
             catalog = self.pages[f"v2/{locale}/music/index.html"].decode("utf-8")
@@ -370,8 +370,8 @@ class MultilingualTests(unittest.TestCase):
                          {"tr": "İngilizce", "en": "English", "de": "Englisch"})
         soon = [r["id"] for r in CATALOG["recordings"] if "videos" not in r
                 and not any(v for k, v in r["links"].items() if k != "other") and not r["links"]["other"]]
-        self.assertEqual(soon, [f"r-{n:04d}" for n in range(69, 79)])
-        self.assertEqual([w["language"] for w in CATALOG["works"] if w["language"] == "en"], ["en"])  # Rise and Shine
+        self.assertEqual(soon, [f"r-{n:04d}" for n in range(69, 82)])  # Görev 246: +3 eser
+        self.assertEqual([w["id"] for w in CATALOG["works"] if w["language"] == "en"], ["w-0076", "w-0081"])  # Rise and Shine, Next Point TR (English)
         for rel in ("v2/music/catalog.js", "v2/music/work/work.js"):
             js = (ROOT / rel).read_text(encoding="utf-8")
             self.assertIn("function isComingSoon(recording)", js, rel)
@@ -380,15 +380,32 @@ class MultilingualTests(unittest.TestCase):
         self.assertIn('<p class="work-soon" id="work-soon" hidden></p>',
                       (ROOT / "v2/music/work/index.html").read_text(encoding="utf-8"))
         page = self.pages["v2/en/music/work/w-0076.html"].decode("utf-8")
-        self.assertIn("Rise and Shine is an English work by Ünal Büyüksungur. Coming soon.", page)
-        self.assertIn("Bu Oda ist ein türkisches Werk von Ünal Büyüksungur. Bald verfügbar.",
+        self.assertIn("Rise and Shine is an English work by Ünal Büyüksungur. Explore its original lyrics, story and music video.", page)  # Görev 246: söz yayımlandı → rozet dışı açıklama
+        self.assertIn("Bu Oda ist ein türkisches Werk von Ünal Büyüksungur. Originaltext, Geschichte und Musikvideo entdecken.",
                       self.pages["v2/de/music/work/w-0072.html"].decode("utf-8"))
+
+    def test_gorev_246_new_works_lyrics_and_stories(self):
+        """Görev 246: Gıybet + Next Point TR (Deutsch/English) üç dilde üretilir; 13 eserde söz ve hikâye dolu."""
+        works = {w["id"]: w for w in CATALOG["works"]}
+        self.assertEqual([(works[w]["title"], works[w]["slug"], works[w]["language"], works[w]["releaseStatus"]) for w in ("w-0079", "w-0080", "w-0081")],
+                         [("Gıybet", "giybet", "tr", "unreleased"), ("Next Point TR (Deutsch)", "next-point-tr-deutsch", "de", "unreleased"),
+                          ("Next Point TR (English)", "next-point-tr-english", "en", "unreleased")])
+        for wid in ("w-0079", "w-0080", "w-0081"):
+            for prefix in ("v2/music/work/", "v2/en/music/work/", "v2/de/music/work/"):
+                self.assertIn(f"{prefix}{wid}.html", self.pages)
+        for wid in [f"w-{n:04d}" for n in range(69, 82)]:
+            for field, folder in (("lyrics", "lyrics"), ("story", "stories")):
+                self.assertEqual(works[wid][field], {"status": "published", "file": f"content/{folder}/{wid}.txt"}, wid)
+                text = (ROOT / f"v2/music/content/{folder}/{wid}.txt").read_text(encoding="utf-8")
+                self.assertTrue(text.strip() and not text.startswith(("Hikayesi", "Story", "Geschichte")), wid)
+        relations = {frozenset((r["source"], r["target"])) for r in CATALOG["relations"] if r["type"] == "adaptation"}
+        self.assertLessEqual({frozenset(("w-0075", "w-0080")), frozenset(("w-0075", "w-0081"))}, relations)
 
     def test_german_english_collection(self):
         """Görev 238: "Almanca ve İngilizce Şarkılar" (slug aynı), 4 eser; EN/DE adları i18n'den, TR katalogdan."""
         _, messages = render_site.load_messages(SOURCES.__getitem__)
         collection = next(c for c in CATALOG["collections"] if c["slug"] == "almanca-sarkilar")
-        self.assertEqual([m["workId"] for m in collection["members"]], ["w-0026", "w-0058", "w-0037", "w-0076"])
+        self.assertEqual([m["workId"] for m in collection["members"]], ["w-0026", "w-0058", "w-0037", "w-0076", "w-0080", "w-0081"])  # Görev 246: 4 → 6 eser
         self.assertEqual((collection["title"], collection["description"]),
                          ("Almanca ve İngilizce Şarkılar", "Almanca ve İngilizce seslendirilen eserler."))
         key = "music.collection.almanca-sarkilar."
@@ -671,7 +688,7 @@ class MultilingualTests(unittest.TestCase):
     def test_work_creative_content_unchanged(self):
         ids = {w["id"]: w for w in CATALOG["works"]}
         videos = [r["videos"][0]["videoId"] for r in CATALOG["recordings"] if "videos" in r]
-        self.assertEqual((len(ids), len(videos), len(set(videos))), (78, 68, 68))  # Görev 236: 10 videosuz
+        self.assertEqual((len(ids), len(videos), len(set(videos))), (81, 68, 68))  # Görev 236: 10 videosuz
         for work_id, work in ids.items():
             for locale in ("tr", "en", "de"):
                 prefix = "" if locale == "tr" else locale + "/"
