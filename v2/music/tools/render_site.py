@@ -446,15 +446,22 @@ def render_page(text, locale, surface, messages, config, work=None, profile="pre
                                 f"{title} | {name} | Ünal Büyüksungur")
             language = {"tr": ("Turkish", "türkisches"), "de": ("German", "deutsches"),
                         "en": ("English", "englisches")}[work["language"]]
-            # Görev 236: söz/hikâyesi henüz yayımlanmamış ("Yakında") eserde içerik vaadi yazılmaz.
-            released = work["lyrics"]["status"] == "published"
+            # Görev 236/247: yalnız gerçekten yayımlanmış söz/hikâye ve videodan söz edilir; hiçbiri yoksa "Yakında".
+            own = [r for r in (catalog or {}).get("recordings", []) if r["workId"] == work["id"]]
+            has_video = bool(own) and render_pages.has_video(render_pages.primary_recording(own))
+            present = [render_pages.published(work, "lyrics"), render_pages.published(work, "story"), has_video]
+
+            def join_list(items, word):
+                return items[0] if len(items) == 1 else ", ".join(items[:-1]) + f" {word} " + items[-1]
             if locale == "en":
                 article = "an" if language[0][0] in "AEIOU" else "a"
+                items = [n for n, ok in zip(("original lyrics", "story", "music video"), present) if ok]
                 description = (f"{work['title']} is {article} {language[0]} work by Ünal Büyüksungur. "
-                               + ("Explore its original lyrics, story and music video." if released else "Coming soon."))
+                               + (f"Explore its {join_list(items, 'and')}." if items else "Coming soon."))
             else:
+                items = [n for n, ok in zip(("Originaltext", "Geschichte", "Musikvideo"), present) if ok]
                 description = (f"{work['title']} ist ein {language[1]} Werk von Ünal Büyüksungur. "
-                               + ("Originaltext, Geschichte und Musikvideo entdecken." if released else "Bald verfügbar."))
+                               + (f"{join_list(items, 'und')} entdecken." if items else "Bald verfügbar."))
             for attr in ('name="description"', 'property="og:description"', 'name="twitter:description"'):
                 pattern = r'(<meta ' + attr + r' content=")[^"]*(")'
                 text, n = re.subn(pattern, lambda m: m[1] + html.escape(description, quote=True) + m[2], text)
@@ -575,10 +582,10 @@ def render(catalog, sources, profile="preview", studio_orders_open=None, video_o
     pages = {}
     for path, data in tr_pages.items():
         work = works[path.rsplit("/", 1)[-1][:-5]]
-        pages[path] = render_page(data.decode("utf-8"), "tr", "work", messages, config, work, profile)
+        pages[path] = render_page(data.decode("utf-8"), "tr", "work", messages, config, work, profile, catalog=catalog)
         for locale in ("en", "de"):
             pages[path.replace("v2/music/", "v2/" + locale + "/music/", 1)] = render_page(
-                data.decode("utf-8"), locale, "work", messages, config, work, profile)
+                data.decode("utf-8"), locale, "work", messages, config, work, profile, catalog=catalog)
     # Görev 220: Turkish shells are rendered too, so every shell carries profile-specific SEO tags.
     for surface in SHELL_ROUTES:
         source = SURFACES[surface][0]

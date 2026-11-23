@@ -323,22 +323,23 @@ CONTENT_SHA256 = {
     "content/stories/w-0062.txt": "cf49b5b5a67d09106cd3396d17851adabdf4c9cd1ad20c1e1dc4f325953fa32f",
     "content/stories/w-0063.txt": "b02eccecadcfdac1d515cd4c34a3405f4bd7dee5078de09c00f6c83639ecc9b7",
     "content/stories/w-0064.txt": "e914551f8e6336ede569a0df906c479f2eb4922208492d136f43185ff3ae6fac",
-    # Görev 246: 13 "Yakında" eserin sözü ve hikâyesi (Word: sarki-sozleri-ve-hikayeleri-2.docx; ön ek dışında birebir).
+    # Görev 246: 13 "Yakında" eserin sözü ve hikâyesi (Word: sarki-sozleri-ve-hikayeleri-2.docx). Görev 247: sahip onaylı 4 düzeltme
+    # (dışa vurdu, Lisansa, Tee-Ar → TR) + biçim temizliği (çift boşluk, noktalama öncesi boşluk, [Final Chorus – Double] notu).
     "content/lyrics/w-0069.txt": "ea15bb98bc7dea297ec2cc522edc16c9d56a7fbb1edc842cf5c6f05a5559c4a6",
     "content/stories/w-0069.txt": "3e5170ec87105adfd91dfe5869ecb99490fcf7012ec07a075c1fc9b72f781b18",
     "content/lyrics/w-0070.txt": "118722524e1a0c0989879fa70c945b3429b18cd0f7fec2b9e8ec4cf99f228deb",
-    "content/stories/w-0070.txt": "65d5c43a84e9a89257fe950d22ce51d88126afd2ac77c680790bb63a641b5e65",
-    "content/lyrics/w-0071.txt": "d2c3404cc3660c6fbd632c3740a6cd85bd73a8aa23f5fa9b0f0812129a866255",
+    "content/stories/w-0070.txt": "9109fee2079d6914d3e02d8f447c25348cbfd8776494aac7bff7ed48684910ff",
+    "content/lyrics/w-0071.txt": "3d5f80f1e944fd4a68d9129a7b70d95927132535c4eefaf61b455c20fd8bffe5",
     "content/stories/w-0071.txt": "c72d30aaf11d18997992bb91c3f5ae2bb30065be543d0c4cc6481b65d2c8803c",
     "content/lyrics/w-0072.txt": "5abd1a964502faec368e18c3f0f6621bebb8730622f2d6b0254f160a808ab9aa",
-    "content/stories/w-0072.txt": "c0104a9a764d4b4969c79575ba850bed14cff50201222c714c707a749baf3bab",
+    "content/stories/w-0072.txt": "2e03c1e5908beb2c279cb3bcb91b765ebf32676238b961b61103ae032eeb045a",
     "content/lyrics/w-0073.txt": "cba6d047559c1cb85345598c176ce736f2ea5177384f901caaf5f71176d82f94",
     "content/stories/w-0073.txt": "28d990605134755e7341b3f0ad5bbfc45e8a7307a688cc53ccabe073fd54990c",
     "content/lyrics/w-0074.txt": "1bcf7f28adf134f0bd31267eca9aba4c0c645699560e0f2da250fc84161236eb",
-    "content/stories/w-0074.txt": "4a6a69cacca843c1f7d744499f4bb384a520e94bfec99b523e0de6efcaf7f1a0",
+    "content/stories/w-0074.txt": "d368a8f87cd6d17845e1b246b6c4ba9c690b8fe66bd4043f25181cfd8bb90974",
     "content/lyrics/w-0075.txt": "acaca60f8f9eadaac65f8724852dad591d16af4408f6c4272b17a7ae3735aff4",
     "content/stories/w-0075.txt": "3f75617499a05a9e56616196a4e2876b211c5cd7bf4e66953f3669fd0bf37516",
-    "content/lyrics/w-0076.txt": "0e2b03d7e0ce3874b7baa3cd379c78be7e686efc4988fad6326f9df88a4fe73b",
+    "content/lyrics/w-0076.txt": "aab54225be46176d21873f81c70db46d932da87453bd9a175f68a147c443cb4d",
     "content/stories/w-0076.txt": "ad217eaeeab7a994819af831c7e90605b5da603a66e75bcc96f5789c1749ec7e",
     "content/lyrics/w-0077.txt": "dee7fd6e635cc44e1187862e25600566d751c751735b1ccd001ecea590b38e1f",
     "content/stories/w-0077.txt": "362489f5fbca1521d63e88837672a56021d88ceefe798713555f1fa0d4aa9083",
@@ -348,7 +349,7 @@ CONTENT_SHA256 = {
     "content/stories/w-0079.txt": "ecac51b6d8adcbaeed275d3014fd9629266cd7b0ec7544212383af4395285e2f",
     "content/lyrics/w-0080.txt": "ed948bf3a6a01aa07817f803e18332f5bb1064b7fecc0ae557a0133e4bb00c6f",
     "content/stories/w-0080.txt": "c1338d0c58c48b4d20587dadccc90666ff82222faf109d80ff07ca48c8f4a1da",
-    "content/lyrics/w-0081.txt": "181486988e085fef1ef30b9cab171396e85356b642bc2e313d4170b729f8a56f",
+    "content/lyrics/w-0081.txt": "31b7a16a67dcf1088b83c55349a798d8d18661ff7d36fc0f2dc768a20c56ae0c",
     "content/stories/w-0081.txt": "3d65bb309204adb93390a1ee151e2a66969b8a0a4689c970d83fb07c3b30f885",
 }
 
