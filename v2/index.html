@@ -1705,6 +1705,18 @@
             color: var(--text);
         }
 
+        .career-linkedin {
+            margin: 40px 0 0;
+        }
+
+        /* Büyük harf yok: TR sayfada "LİNKEDİN" olmasın; uzun DE metni dar ekranda satır kırabilir. */
+        .career-linkedin .button {
+            padding: 10px 24px;
+            letter-spacing: 1px;
+            text-align: center;
+            text-transform: none;
+        }
+
         @media (max-width: 900px) {
             .career-grid {
                 grid-template-columns: 1fr;
@@ -2276,6 +2288,8 @@
                             </section>
                         </div>
                     </div>
+                    <p class="career-linkedin"><a class="button button-secondary" data-external-link="linkedin"
+                            data-external-label="Ünal Büyüksungur LinkedIn profilini aç">LinkedIn'de tam profil</a></p>
                 </section>
                 <ul class="social-links" aria-label="Sosyal medya bağlantıları">
                     <li><a class="social-link" data-external-link="linkedin"

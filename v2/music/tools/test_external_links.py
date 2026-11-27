@@ -19,7 +19,7 @@ PAGES = {
 }
 
 EXPECTED = {
-    "linkedin": "https://www.linkedin.com/in/ünal-büyüksungur-9ba3489b",
+    "linkedin": "https://www.linkedin.com/in/%C3%BCnal-b%C3%BCy%C3%BCksungur-9ba3489b",
     "instagram": "https://www.instagram.com/unalbuyuksungurmusic/",
     "facebook": "https://www.facebook.com/unalbsungur/",
     "youtube": "https://www.youtube.com/@UnalBuyuksungurMusic",

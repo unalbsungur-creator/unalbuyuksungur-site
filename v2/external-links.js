@@ -4,7 +4,7 @@
     "use strict";
 
     var LINKS = Object.freeze({
-        linkedin: Object.freeze({ platform: "LinkedIn", display: "Ünal Büyüksungur", url: "https://www.linkedin.com/in/ünal-büyüksungur-9ba3489b" }),
+        linkedin: Object.freeze({ platform: "LinkedIn", display: "Ünal Büyüksungur", url: "https://www.linkedin.com/in/%C3%BCnal-b%C3%BCy%C3%BCksungur-9ba3489b" }),
         instagram: Object.freeze({ platform: "Instagram", display: "@unalbuyuksungurmusic", url: "https://www.instagram.com/unalbuyuksungurmusic/" }),
         facebook: Object.freeze({ platform: "Facebook", display: "Ünal Büyüksungur", url: "https://www.facebook.com/unalbsungur/" }),
         youtube: Object.freeze({ platform: "YouTube", display: "@UnalBuyuksungurMusic", url: "https://www.youtube.com/@UnalBuyuksungurMusic" }),
@@ -28,14 +28,18 @@
         shopierVideoKlip: Object.freeze({ platform: "Shopier", display: "Video Klip", url: "https://www.shopier.com/unalbuyuksungur/52905482" })
     });
 
+    // Görev 250: erişilebilir adın eki sayfa dilindedir (i18n "music.newTab" ile aynı metinler).
+    var NEW_TAB = Object.freeze({ tr: " (yeni sekmede açılır)", en: " (opens in a new tab)", de: " (öffnet in neuem Tab)" });
+
     function applyExternalLinks(root) {
+        var newTab = NEW_TAB[document.documentElement.lang] || NEW_TAB.tr;
         (root || document).querySelectorAll("a[data-external-link]").forEach(function (anchor) {
             var link = LINKS[anchor.getAttribute("data-external-link")];
             if (!link) return;
             anchor.href = link.url;
             anchor.target = "_blank";
             anchor.rel = "noopener noreferrer";
-            anchor.setAttribute("aria-label", (anchor.getAttribute("data-external-label") || link.platform + " — " + link.display) + " (yeni sekmede açılır)");
+            anchor.setAttribute("aria-label", (anchor.getAttribute("data-external-label") || link.platform + " — " + link.display) + newTab);
             anchor.querySelectorAll("[data-external-platform]").forEach(function (node) { node.textContent = link.platform; });
             anchor.querySelectorAll("[data-external-display]").forEach(function (node) { node.textContent = link.display; });
         });

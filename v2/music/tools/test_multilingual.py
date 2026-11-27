@@ -585,6 +585,24 @@ class MultilingualTests(unittest.TestCase):
                     for tr_text in ("Kariyer", "Haziran", "Kasım", "ana dil", "Yetkinlikler"):
                         self.assertNotIn(">" + tr_text, career)
 
+    def test_home_career_linkedin_button(self):
+        """Görev 250: Kariyer bloğunun sonunda 3 dilde LinkedIn düğmesi; adres yalnız external-links.js anahtarından."""
+        expected = {"tr": ("LinkedIn'de tam profil", "Ünal Büyüksungur LinkedIn profilini aç"),
+                    "en": ("Full profile on LinkedIn", "Open Ünal Büyüksungur's LinkedIn profile"),
+                    "de": ("Vollständiges Profil auf LinkedIn", "LinkedIn-Profil von Ünal Büyüksungur öffnen")}
+        script = (ROOT / "v2/external-links.js").read_text(encoding="utf-8")
+        _, messages = render_site.load_messages(SOURCES.__getitem__)
+        for locale, (text, label) in expected.items():
+            page = self.pages["v2/" + ("" if locale == "tr" else locale + "/") + "index.html"].decode("utf-8")
+            career = page.split('id="kariyer"', 1)[1].split('class="social-links"', 1)[0]
+            with self.subTest(locale=locale):
+                buttons = re.findall(r'<a class="button button-secondary" data-external-link="linkedin"\s+'
+                                     r'data-external-label="([^"]+)">([^<]+)</a>', career)
+                self.assertEqual([(html.unescape(a), html.unescape(b)) for a, b in buttons], [(label, text)])
+                self.assertGreater(career.index('class="career-linkedin"'), career.index('id="egitim-baslik"'))
+                self.assertNotIn("linkedin.com", page)
+                self.assertIn(f'{locale}: "{messages[locale]["music.newTab"]}"', script)
+
     def test_turkish_only_pages_and_links(self):
         """Görev 221: blog ve yazı sayfaları yalnız TR; EN/DE sayfaları TR sayfalarına bağlanır.
         Görev 231: gizlilik üç dillidir; EN/DE sayfaları kendi dilindeki gizlilik sayfasına bağlanır."""
