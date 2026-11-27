@@ -603,6 +603,26 @@ class MultilingualTests(unittest.TestCase):
                 self.assertNotIn("linkedin.com", page)
                 self.assertIn(f'{locale}: "{messages[locale]["music.newTab"]}"', script)
 
+    def test_brand_names_are_not_turkish_uppercased(self):
+        """Görev 251: CSS ile büyük harfe çevrilen marka adları lang="en" taşır (LİNKEDİN/TİKTOK olmasın)."""
+        home = self.pages["v2/index.html"].decode("utf-8")
+        platforms = re.findall(r"<span\b([^>]*\bdata-external-platform\b[^>]*)>([^<]+)</span>", home)
+        self.assertEqual([name for _, name in platforms],
+                         ["Spotify", "YouTube Music", "Apple Music", "YouTube",
+                          "LinkedIn", "Instagram", "Facebook", "TikTok"])
+        for attributes, name in platforms:
+            self.assertIn('lang="en"', attributes, name)
+        for marked in ('<span class="card-tags" lang="en">Shopier · Etsy</span>',
+                       '<span class="badge" lang="en">Shopier</span>', '<span class="badge" lang="en">Etsy</span>'):
+            self.assertIn(marked, home)
+        catalog = self.pages["v2/music/index.html"].decode("utf-8")
+        self.assertEqual(len(re.findall(r'data-external-platform lang="en">', catalog)), 4)
+        self.assertIn('<p class="studio-eyebrow" lang="en">UNAI Music Studio</p>',
+                      self.pages["v2/studio/video/index.html"].decode("utf-8"))
+        self.assertIn('<p class="footer-brand" lang="en">',
+                      (ROOT / "v2/perspective/index.html").read_text(encoding="utf-8"))
+        self.assertIn('"w-0075": "en"', (ROOT / "v2/music/work/work.js").read_text(encoding="utf-8"))
+
     def test_turkish_only_pages_and_links(self):
         """Görev 221: blog ve yazı sayfaları yalnız TR; EN/DE sayfaları TR sayfalarına bağlanır.
         Görev 231: gizlilik üç dillidir; EN/DE sayfaları kendi dilindeki gizlilik sayfasına bağlanır."""

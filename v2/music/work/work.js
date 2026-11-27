@@ -354,8 +354,8 @@
     // adı ("… Version") ayrıca en işaretlenir; Türkçe sürüm adı ("Pop Versiyon") eserin dilinde kalır.
     var ENGLISH_VERSION = /\bVersion\b/;
     // Katalog dili tr olup Türkçe yazıma uymayan özel adlar; yalnızca breadcrumb dönüşümünü etkiler, katalogdaki
-    // language değişmez. "Fishka" (izci kampı parolası) Türkçe kuralla FİSHKA olurdu.
-    var CRUMB_LANGS = { "w-0029": "en" };
+    // language değişmez. "Fishka" (izci kampı parolası) Türkçe kuralla FİSHKA, "Next Point TR" (marka) NEXT POİNT olurdu.
+    var CRUMB_LANGS = { "w-0029": "en", "w-0075": "en" };
 
     function renderCrumbTitle(work, version) {
         var lang = CRUMB_LANGS[work.id] || work.data.language;
