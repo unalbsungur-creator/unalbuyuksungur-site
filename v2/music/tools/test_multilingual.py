@@ -362,7 +362,8 @@ class MultilingualTests(unittest.TestCase):
         self.assertLess(kvkk.index('id="acik-riza"'), kvkk.index('<nav class="legal-links"'))
 
     def test_coming_soon_songs(self):
-        """Görev 236: bağlantısı ve videosu olmayan 10 yeni kayıt "Yakında yayında" rozetiyle; kural catalog.json'dan."""
+        """Görev 236: bağlantısı ve videosu olmayan kayıt "Yakında yayında" rozeti alır (kural catalog.json'dan);
+        Görev 249'dan beri böyle kayıt yok."""
         _, messages = render_site.load_messages(SOURCES.__getitem__)
         self.assertEqual({loc: messages[loc]["music.comingSoon"] for loc in ("tr", "en", "de")},
                          {"tr": "Yakında yayında", "en": "Coming soon", "de": "Bald verfügbar"})
@@ -370,7 +371,7 @@ class MultilingualTests(unittest.TestCase):
                          {"tr": "İngilizce", "en": "English", "de": "Englisch"})
         soon = [r["id"] for r in CATALOG["recordings"] if "videos" not in r
                 and not any(v for k, v in r["links"].items() if k != "other") and not r["links"]["other"]]
-        self.assertEqual(soon, [f"r-{n:04d}" for n in range(69, 82)])  # Görev 246: +3 eser
+        self.assertEqual(soon, [])  # Görev 249: 13 eserin videosu yayımlandı
         self.assertEqual([w["id"] for w in CATALOG["works"] if w["language"] == "en"], ["w-0076", "w-0081"])  # Rise and Shine, Next Point TR (English)
         for rel in ("v2/music/catalog.js", "v2/music/work/work.js"):
             js = (ROOT / rel).read_text(encoding="utf-8")
@@ -380,16 +381,16 @@ class MultilingualTests(unittest.TestCase):
         self.assertIn('<p class="work-soon" id="work-soon" hidden></p>',
                       (ROOT / "v2/music/work/index.html").read_text(encoding="utf-8"))
         page = self.pages["v2/en/music/work/w-0076.html"].decode("utf-8")
-        self.assertIn("Rise and Shine is an English work by Ünal Büyüksungur. Explore its original lyrics and story.", page)  # Görev 247: videosuz → "video" yok
-        self.assertIn("Bu Oda ist ein türkisches Werk von Ünal Büyüksungur. Originaltext und Geschichte entdecken.",
+        self.assertIn("Rise and Shine is an English work by Ünal Büyüksungur. Explore its original lyrics, story and music video.", page)
+        self.assertIn("Bu Oda ist ein türkisches Werk von Ünal Büyüksungur. Originaltext, Geschichte und Musikvideo entdecken.",
                       self.pages["v2/de/music/work/w-0072.html"].decode("utf-8"))
 
     def test_gorev_246_new_works_lyrics_and_stories(self):
         """Görev 246: Gıybet + Next Point TR (Deutsch/English) üç dilde üretilir; 13 eserde söz ve hikâye dolu."""
         works = {w["id"]: w for w in CATALOG["works"]}
         self.assertEqual([(works[w]["title"], works[w]["slug"], works[w]["language"], works[w]["releaseStatus"]) for w in ("w-0079", "w-0080", "w-0081")],
-                         [("Gıybet", "giybet", "tr", "unreleased"), ("Next Point TR (Deutsch)", "next-point-tr-deutsch", "de", "unreleased"),
-                          ("Next Point TR (English)", "next-point-tr-english", "en", "unreleased")])
+                         [("Gıybet", "giybet", "tr", "unknown"), ("Next Point TR (Deutsch)", "next-point-tr-deutsch", "de", "unknown"),
+                          ("Next Point TR (English)", "next-point-tr-english", "en", "unknown")])
         for wid in ("w-0079", "w-0080", "w-0081"):
             for prefix in ("v2/music/work/", "v2/en/music/work/", "v2/de/music/work/"):
                 self.assertIn(f"{prefix}{wid}.html", self.pages)
@@ -402,7 +403,7 @@ class MultilingualTests(unittest.TestCase):
         self.assertLessEqual({frozenset(("w-0075", "w-0080")), frozenset(("w-0075", "w-0081"))}, relations)
 
     def test_meta_description_mentions_video_only_with_video(self):
-        """Görev 247: EN/DE eser açıklamasında "music video"/"Musikvideo" yalnız videosu olan eserde; boş durum korunur."""
+        """Görev 247: eser açıklamasında video ifadesi videosu olan eserde (Görev 249'dan beri 13 yeni eser dahil)."""
         with_video = next(r["workId"] for r in CATALOG["recordings"] if r.get("videos"))
         self.assertIn("Explore its original lyrics, story and music video.",
                       self.pages[f"v2/en/music/work/{with_video}.html"].decode("utf-8"))
@@ -412,11 +413,16 @@ class MultilingualTests(unittest.TestCase):
             for locale, phrase in (("en", "music video"), ("de", "Musikvideo")):
                 page = self.pages[f"v2/{locale}/music/work/{wid}.html"].decode("utf-8")
                 desc = re.search(r'<meta name="description" content="([^"]*)"', page).group(1)
-                self.assertNotIn(phrase, desc, (wid, locale))
-        self.assertIn("Explore its original lyrics and story.", self.pages["v2/en/music/work/w-0079.html"].decode("utf-8"))
-        # Söz/hikâye/video hiçbiri yoksa: "Yakında" (katalogda böyle eser kalmadı; kural kopya katalogla denenir).
+                self.assertIn(phrase, desc, (wid, locale))
+            page = self.pages[f"v2/music/work/{wid}.html"].decode("utf-8")
+            self.assertIn("video klibi", re.search(r'<meta name="description" content="([^"]*)"', page).group(1), wid)
+        # Videosuz ve boş durumlar katalogda kalmadı; kurallar kopya katalogla denenir.
         import copy
         empty = copy.deepcopy(CATALOG)
+        del next(r for r in empty["recordings"] if r["workId"] == "w-0079")["videos"]
+        pages = render_site.render(empty, SOURCES)  # videosuz → "video" yok
+        self.assertIn("Explore its original lyrics and story.", pages["v2/en/music/work/w-0079.html"].decode("utf-8"))
+        # Söz/hikâye/video hiçbiri yoksa: "Yakında".
         work = next(w for w in empty["works"] if w["id"] == "w-0079")
         work["lyrics"], work["story"] = {"status": "missing", "file": None}, {"status": "missing", "file": None}
         pages = render_site.render(empty, SOURCES)
@@ -710,7 +716,7 @@ class MultilingualTests(unittest.TestCase):
     def test_work_creative_content_unchanged(self):
         ids = {w["id"]: w for w in CATALOG["works"]}
         videos = [r["videos"][0]["videoId"] for r in CATALOG["recordings"] if "videos" in r]
-        self.assertEqual((len(ids), len(videos), len(set(videos))), (81, 68, 68))  # Görev 236: 10 videosuz
+        self.assertEqual((len(ids), len(videos), len(set(videos))), (81, 81, 81))  # Görev 249: hepsinde ana video
         for work_id, work in ids.items():
             for locale in ("tr", "en", "de"):
                 prefix = "" if locale == "tr" else locale + "/"
@@ -748,6 +754,56 @@ class MultilingualTests(unittest.TestCase):
                             self.assertNotIn(messages["tr"]["music.eyebrow." + key], rendered)
         self.assertEqual(render_site.lookup({"tr": messages["tr"], "en": {}}, "en", "music.eyebrow.video"),
                          messages["tr"]["music.eyebrow.video"])
+
+    def test_gorev_249_cekip_gittin_story(self):
+        story = (ROOT / "v2/music/content/stories/w-0024.txt").read_text(encoding="utf-8")
+        self.assertEqual(story, "Platonik aşkımdan geriye kalanlar. Hiç söyleyemediğim bir sevginin, karşılık "
+                         "beklemeden büyüyüp bir gün sessizce uzaklara gidişinin şarkısı. Pişmanlık yok; yalnızca "
+                         "o günlerin güzelliği ve bir başına kalakalmanın tuhaf sessizliği var.\n")
+
+    @unittest.skipUnless(shutil.which("node"), "Node.js required for work-page behavior smoke")
+    def test_gorev_249_second_video_player(self):
+        """Görev 249: ana video önce; ikinci video başlıklı ayrı tıkla-yükle oynatıcı; tek videoda görünüm aynı."""
+        _, messages = render_site.load_messages(SOURCES.__getitem__)
+        self.assertEqual({loc: messages[loc]["music.anotherVideo"] for loc in ("tr", "en", "de")},
+                         {"tr": "Diğer video", "en": "Another video", "de": "Weiteres Video"})
+        source = (ROOT / "v2/music/work/work.js").read_text(encoding="utf-8")
+        providers = source[source.index("var VIDEO_PROVIDERS = {"):source.index("var TEXTS = {")]
+        video_code = source[source.index("function videosFor("):source.index("function renderRelated(")]
+        recordings = [r for r in CATALOG["recordings"] if r["id"] in ("r-0079", "r-0080")]
+        node = r'''
+            const vm = require('node:vm');
+            const recordings = JSON.parse(process.argv[2]);
+            const el = (tag, attrs = {}, children = []) => ({tag, attrs, children: children.filter(Boolean),
+                listeners: {}, classList: {add() {}}, focus() {},
+                appendChild(c) { this.children.push(c); }, replaceChildren(...c) { this.children = c; },
+                addEventListener(name, fn) { this.listeners[name] = fn; }});
+            const dom = {videoSection: {hidden: true}, video: el('div')};
+            const context = {dom, el, coverImage: () => el('img'), tr: (key, fallback) => fallback};
+            vm.runInNewContext(process.argv[1] + '\nthis.run = renderVideo;', context);
+            const all = (n, name) => (n.attrs.className === name ? [n] : []).concat(
+                ...n.children.filter(c => typeof c === 'object').map(c => all(c, name)));
+            const result = recordings.map(recording => {
+                context.run({covers: {}}, recording);
+                const players = all(dom.video, 'video-player');
+                const before = all(dom.video, 'video-player').filter(p => p.children[0].tag === 'iframe').length;
+                const sources = players.map(p => { p.children[0].listeners.click(); return p.children[0].attrs.src; });
+                return {before, sources, titles: all(dom.video, 'video-extra-title').map(h => h.attrs.text),
+                        notes: all(dom.video, 'video-note').length, top: dom.video.children.map(c => c.attrs.className)};
+            });
+            console.log(JSON.stringify(result));
+        '''
+        run = subprocess.run(["node", "-e", node, providers + video_code, json.dumps(recordings)],
+                             capture_output=True, text=True, encoding="utf-8")
+        self.assertEqual(run.returncode, 0, run.stderr)
+        single, double = json.loads(run.stdout)
+        embed = "https://www.youtube-nocookie.com/embed/{}?autoplay=1&rel=0&playsinline=1"
+        self.assertEqual(single, {"before": 0, "sources": [embed.format("4-QF9T_Es-0")], "titles": [], "notes": 1,
+                                  "top": ["video-player", "video-actions"]})
+        self.assertEqual(double, {"before": 0,
+                                  "sources": [embed.format("GCt5jw8-AY8"), embed.format("yP1fETMk4Cc")],
+                                  "titles": ["Diğer video"], "notes": 1,
+                                  "top": ["video-player", "video-actions", "video-extra"]})
 
     @unittest.skipUnless(shutil.which("node"), "Node.js required for work-page behavior smoke")
     def test_listen_links_are_recording_specific_safe_and_conditional(self):

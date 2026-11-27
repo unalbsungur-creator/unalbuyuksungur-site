@@ -568,6 +568,22 @@
     color: var(--muted);
 }
 
+/* Görev 249: ikinci video, ana oynatıcının altında kendi başlığıyla. */
+.video-extra {
+    margin-top: 40px;
+    padding-top: 28px;
+    border-top: 1px solid var(--line-soft);
+}
+
+.video-extra-title {
+    margin: 0 0 16px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold-soft);
+}
+
 .related-works {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));

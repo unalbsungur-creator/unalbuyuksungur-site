@@ -502,34 +502,23 @@
         dom.listen.replaceChildren.apply(dom.listen, children);
     }
 
-    // Seçili kaydın ilk geçerli videosu; yoksa null. Geçersiz kayıtlar sessizce atlanır (doğrulayıcı FAIL verir).
-    function videoFor(recording) {
+    // Seçili kaydın ilk geçerli videosu ana videodur; diğerleri katalog sırasıyla altında gösterilir.
+    // Geçersiz kayıtlar sessizce atlanır (doğrulayıcı FAIL verir).
+    function videosFor(recording) {
         var videos = Array.isArray(recording.videos) ? recording.videos : [];
         return videos.filter(function (video) {
             var provider = video && Object.prototype.hasOwnProperty.call(VIDEO_PROVIDERS, video.provider) ? VIDEO_PROVIDERS[video.provider] : null;
             return provider && typeof video.videoId === "string" && provider.id.test(video.videoId) &&
                 Object.prototype.hasOwnProperty.call(VIDEO_TYPES, video.videoType);
-        })[0] || null;
+        });
     }
 
     // Sayfa açılışında yalnızca yerel kapak ve oynat düğmesi çizilir; YouTube'a hiçbir istek gitmez.
     // Oynatıcı (iframe) kullanıcı oynat düğmesine basınca oluşturulur. YouTube'da İzle bağlantısı her zaman
     // görünür: gömme engellenirse ya da video sahibi gömmeye izin vermiyorsa video oradan izlenebilir.
-    function renderVideo(work, recording) {
-        var video = videoFor(recording);
-        if (!video) {
-            dom.videoSection.hidden = true;
-            dom.video.replaceChildren();
-            dom.video.__key = null;
-            return;
-        }
-        var key = video.provider + ":" + video.videoId;
-        dom.videoSection.hidden = false;
-        if (dom.video.__key === key) return; // aynı video zaten çizili (oynuyor olabilir)
-        dom.video.__key = key;
-
+    function videoNodes(work, recording, video, extraTitle) {
         var provider = VIDEO_PROVIDERS[video.provider];
-        var label = video.title || recording.title;
+        var label = (video.title || recording.title) + (extraTitle ? " — " + extraTitle : "");
         var player = el("div", { className: "video-player" });
         var play = el("button", { className: "video-play", type: "button" }, [
             coverImage(work.covers[recording.coverId], { minWidth: 800, sizes: "(min-width: 900px) 58vw, calc(100vw - 40px)", alt: "", lazy: true }),
@@ -552,7 +541,7 @@
         });
         player.appendChild(play);
 
-        dom.video.replaceChildren(
+        return [
             player,
             el("div", { className: "video-actions" }, [
                 el("a", {
@@ -562,9 +551,32 @@
                     rel: "noopener noreferrer",
                     text: tr("music.youtubeWatch", provider.watchLabel)
                 }, [el("span", { className: "visually-hidden", text: tr("music.newTab", " (yeni sekmede açılır)") })]),
-                el("p", { className: "video-note", text: tr("music.videoLoads", "Oynat düğmesine bastığınızda video YouTube üzerinden yüklenir.") })
+                // Yükleme notu yalnızca ana videonun altında bir kez yazılır.
+                extraTitle ? null : el("p", { className: "video-note", text: tr("music.videoLoads", "Oynat düğmesine bastığınızda video YouTube üzerinden yüklenir.") })
             ])
-        );
+        ];
+    }
+
+    function renderVideo(work, recording) {
+        var videos = videosFor(recording);
+        if (!videos.length) {
+            dom.videoSection.hidden = true;
+            dom.video.replaceChildren();
+            dom.video.__key = null;
+            return;
+        }
+        var key = videos.map(function (video) { return video.provider + ":" + video.videoId; }).join(",");
+        dom.videoSection.hidden = false;
+        if (dom.video.__key === key) return; // aynı videolar zaten çizili (oynuyor olabilir)
+        dom.video.__key = key;
+
+        var children = videoNodes(work, recording, videos[0], null);
+        var extraTitle = tr("music.anotherVideo", "Diğer video");
+        videos.slice(1).forEach(function (video) {
+            children.push(el("div", { className: "video-extra" },
+                [el("h3", { className: "video-extra-title", text: extraTitle })].concat(videoNodes(work, recording, video, extraTitle))));
+        });
+        dom.video.replaceChildren.apply(dom.video, children);
     }
 
     function renderRelated(work, returnState) {

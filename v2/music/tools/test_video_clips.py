@@ -63,9 +63,12 @@ class CatalogVideoTests(unittest.TestCase):
         self.assertEqual(recording["videos"], [FIRST_VIDEO])
         self.assertNotIn("videos", work, "video eser (Work) düzeyinde değil, kayıt düzeyinde tutulur")
 
-    def test_each_recording_has_at_most_one_video(self):
+    def test_only_next_point_recordings_have_a_second_video(self):
+        """Görev 249: Next Point TR'nin üç dil sürümünde iki video; diğer kayıtlarda en fazla bir."""
+        double = [rid for rid, r in RECORDINGS.items() if len(r.get("videos", [])) > 1]
+        self.assertEqual(double, ["r-0075", "r-0080", "r-0081"])
         for recording in RECORDINGS.values():
-            self.assertLessEqual(len(recording.get("videos", [])), 1, recording["id"])
+            self.assertLessEqual(len(recording.get("videos", [])), 2, recording["id"])
 
     def test_video_does_not_touch_listen_links_or_content(self):
         for recording in RECORDINGS.values():

@@ -19,7 +19,7 @@ sys.dont_write_bytecode = True  # v2/ altında __pycache__ oluşmasın (herkese 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from validate_catalog import video_problems  # noqa: E402
-from verify_content_integrity import CONTENT_SHA256, VIDEO_DECISIONS  # noqa: E402
+from verify_content_integrity import CONTENT_SHA256, RELEASED_VIDEOS, VIDEO_DECISIONS  # noqa: E402
 
 MUSIC_ROOT = Path(__file__).resolve().parent.parent
 CATALOG = json.loads((MUSIC_ROOT / "data" / "catalog.json").read_text(encoding="utf-8"))
@@ -130,7 +130,8 @@ class PlaylistTableTests(unittest.TestCase):
 
 class CatalogVideoTests(unittest.TestCase):
     def test_catalog_has_64_preserved_and_four_final_videos(self):
-        on_catalog = {rid: r["videos"] for rid, r in RECORDINGS.items() if "videos" in r}
+        later = {"r-" + wid[2:] for wid in RELEASED_VIDEOS}  # Görev 249 videoları ayrı testte
+        on_catalog = {rid: r["videos"] for rid, r in RECORDINGS.items() if "videos" in r and rid not in later}
         expected = {rid: VIDEO(vid) for order, vid, _, rid in PLAYLIST if order != 29}
         expected.update({rid: VIDEO(vid) for _, rid, vid in APPROVED_NEW})
         expected.update({rid: VIDEO(vid) for _, rid, vid in APPROVED_FINAL})
@@ -158,9 +159,26 @@ class CatalogVideoTests(unittest.TestCase):
                 self.assertEqual(RECORDINGS[rid]["workId"], wid)
                 self.assertEqual(RECORDINGS[rid]["coverId"], covers[rid])
                 self.assertEqual(RECORDINGS[rid]["videos"], VIDEO(vid))
-        # Görev 236: yalnız 10 yeni "Yakında" kaydı videosuz.
-        self.assertEqual([rid for rid, r in RECORDINGS.items() if "videos" not in r],
-                         [f"r-{n:04d}" for n in range(69, 82)])
+        # Görev 249: videosuz kayıt kalmadı.
+        self.assertEqual([rid for rid, r in RECORDINGS.items() if "videos" not in r], [])
+
+    def test_gorev_249_videos_and_order(self):
+        """Görev 249: 13 eserin onaylı videoları; listedeki ilk video ana videodur."""
+        expected = {
+            "w-0079": ["4-QF9T_Es-0"], "w-0069": ["3qO4L4JnOGA"], "w-0071": ["aNjH7KHagUc"],
+            "w-0070": ["f4bQFhpkDDM"], "w-0076": ["vDPk7O-kOk8"], "w-0077": ["aU_1hNIKmOs"],
+            "w-0073": ["0nUCctcTVk8"], "w-0078": ["E-Xb6dutaFc"], "w-0072": ["f0GQQ_X0QMY"],
+            "w-0074": ["Z3RikkbpQUM"], "w-0075": ["2CUqXnjGJ6A", "gV8eQxtqb6g"],
+            "w-0080": ["GCt5jw8-AY8", "yP1fETMk4Cc"], "w-0081": ["5LjMSIcekCY", "Wgwx9GLASsQ"],
+        }
+        self.assertEqual({wid: list(ids) for wid, ids in RELEASED_VIDEOS.items()}, expected)
+        for wid, ids in expected.items():
+            recording = RECORDINGS["r-" + wid[2:]]
+            with self.subTest(work=wid):
+                self.assertEqual(recording["workId"], wid)
+                self.assertEqual(recording["videos"], [VIDEO(vid)[0] for vid in ids])
+                self.assertEqual(WORKS[wid]["releaseStatus"], "unknown")
+        self.assertEqual(video_problems(RECORDINGS), [])
 
     def test_counts_preserved(self):
         self.assertEqual((len(WORKS), len(RECORDINGS), len(CATALOG["covers"])), (81, 81, 81))  # Görev 236

@@ -209,7 +209,32 @@ BLANK_COLLAPSED = (
     "content/lyrics/w-0060.txt",
     "content/lyrics/w-0063.txt",
 )
-COMING_SOON_UPDATED_AT = "2026-11-23"
+COMING_SOON_UPDATED_AT = "2026-11-27"
+# Görev 249: bu 13 eserin videoları yayımlandı (sahip onaylı kimlikler). eser -> videolar; sıra önemli: ilki ana
+# videodur. releaseStatus videolu diğer 68 eserle aynı ("unknown"); "Yakında yayında" rozeti video ile kalkar.
+RELEASED_VIDEOS = {
+    "w-0069": ("3qO4L4JnOGA",),
+    "w-0070": ("f4bQFhpkDDM",),
+    "w-0071": ("aNjH7KHagUc",),
+    "w-0072": ("f0GQQ_X0QMY",),
+    "w-0073": ("0nUCctcTVk8",),
+    "w-0074": ("Z3RikkbpQUM",),
+    "w-0075": ("2CUqXnjGJ6A", "gV8eQxtqb6g"),
+    "w-0076": ("vDPk7O-kOk8",),
+    "w-0077": ("aU_1hNIKmOs",),
+    "w-0078": ("E-Xb6dutaFc",),
+    "w-0079": ("4-QF9T_Es-0",),
+    "w-0080": ("GCt5jw8-AY8", "yP1fETMk4Cc"),
+    "w-0081": ("5LjMSIcekCY", "Wgwx9GLASsQ"),
+}
+# Görev 249: sahibin yeniden yazdığı hikâye (Görev 21 manifest özeti eski metne aittir; yeni özet CONTENT_SHA256'da).
+STORY_REWRITTEN = ("content/stories/w-0024.txt",)
+
+
+def video_list(ids):
+    return [{"provider": "youtube", "videoId": v, "videoType": "official-music-video"} for v in ids]
+
+
 GERMAN_ENGLISH_COLLECTION = {"title": "Almanca ve İngilizce Şarkılar",
                              "description": "Almanca ve İngilizce seslendirilen eserler."}
 EMPTY_LINKS = {"spotify": None, "youtube": None, "youtubeMusic": None, "appleMusic": None, "other": []}
@@ -315,7 +340,7 @@ CONTENT_SHA256 = {
     "content/stories/w-0021.txt": "a42327a250fd1e130bd014d99af701c0457791b16684368acf23c144b493f025",
     "content/stories/w-0022.txt": "9906cd80bc74addd45c124267d8db3a9c26fb17e53dc08b48aefebc241c044a4",
     "content/stories/w-0023.txt": "0600f8c7058f73d6727619fa545b55eeeccc39d39bb098f7d5440e51de317edd",
-    "content/stories/w-0024.txt": "2a59926f84f2fda323066e20cfae34909f19e767813679173ec054dcfb47f117",
+    "content/stories/w-0024.txt": "9def236ed3b0fdfd7d067f6b86d9347b4dc710079a3f7b9eaeb5fa0dd7b03fcf",
     "content/stories/w-0025.txt": "64f1775d37b54db7720ca6a17352cfbcf23cf172df712ed317add36c163a7413",
     "content/stories/w-0026.txt": "db3c230c0023a0f63eaf323b31918631e41eb5076da40cc527cf43928da1de9b",
     "content/stories/w-0027.txt": "67ae58c5a743c86234446982416923f2d498eddbf21017eaf841a23f84e4c672",
@@ -448,19 +473,19 @@ def apply_later_decisions(data):
 
 
 def add_coming_soon(data, catalog):
-    """Görev 236: 10 yeni "Yakında" eserini ve kaydını kararlardan üretir. Kapak kayıtları (kaynak SHA-256, WebP)
+    """Görev 236/246/249: 13 yeni eseri ve kaydını (videolarıyla) kararlardan üretir. Kapak kayıtları (kaynak SHA-256, WebP)
     validate_catalog'da arşiv dosyasıyla doğrulanır (16, 19, 24, 26); burada yalnız güncel katalogdan alınır."""
     data = json.loads(json.dumps(data))
     covers = {c["id"]: c for c in catalog["covers"]}
     for wid, (title, slug, language) in COMING_SOON.items():
         number = wid[2:]
         data["works"].append({"id": wid, "title": title, "titleStatus": "confirmed", "workingTitle": None,
-                              "slug": slug, "language": language, "releaseStatus": "unreleased",
+                              "slug": slug, "language": language, "releaseStatus": "unknown",
                               "lyrics": {"status": "published", "file": f"content/lyrics/{wid}.txt"},
                               "story": {"status": "published", "file": f"content/stories/{wid}.txt"}})
         data["recordings"].append({"id": "r-" + number, "workId": wid, "title": title, "versionLabel": None,
                                    "genres": [], "isOriginal": None, "coverId": "c-" + number, "releaseDate": None,
-                                   "links": dict(EMPTY_LINKS, other=[])})
+                                   "links": dict(EMPTY_LINKS, other=[]), "videos": video_list(RELEASED_VIDEOS[wid])})
         if "c-" + number in covers:
             data["covers"].append(covers["c-" + number])
     data["updatedAt"] = COMING_SOON_UPDATED_AT
@@ -524,18 +549,18 @@ def repo_checks(report, catalog):
         if work is None or recording is None or cid not in covers:
             problems.append(f"{wid}/{rid}/{cid} katalogda yok")
             continue
-        if (work["title"], work["slug"], work["language"], work["titleStatus"], work["releaseStatus"]) !=                 (title, slug, language, "confirmed", "unreleased"):
+        if (work["title"], work["slug"], work["language"], work["titleStatus"], work["releaseStatus"]) !=                 (title, slug, language, "confirmed", "unknown"):
             problems.append(f"{wid}: başlık/slug/dil/durum beklenenden farklı")
         if work["lyrics"] != {"status": "published", "file": f"content/lyrics/{wid}.txt"} or                 work["story"] != {"status": "published", "file": f"content/stories/{wid}.txt"}:
             problems.append(f"{wid}: söz/hikâye Görev 246'da yayımlanmış ve kendi dosyasına bağlı olmalı")
         if (recording["workId"], recording["coverId"], recording["title"], recording["genres"], recording["isOriginal"],
                 recording["releaseDate"], recording["versionLabel"]) != (wid, cid, title, [], None, None, None):
             problems.append(f"{rid}: tür/tarih/orijinallik uydurulmamalı")
-        if recording["links"] != EMPTY_LINKS or "videos" in recording or "lyrics" in recording:
-            problems.append(f"{rid}: bağlantı/video henüz yok olmalı ('Yakında')")
+        if recording["links"] != EMPTY_LINKS or "lyrics" in recording:
+            problems.append(f"{rid}: dinleme bağlantısı henüz yok olmalı; kayda özel söz olmamalı")
         if covers[cid]["sourceFileName"] != f"{title}.jpg":
             problems.append(f"{cid}: kaynak kapak {covers[cid]['sourceFileName']!r}")
-    report.check("Görev 236/246: 13 'Yakında' eser — kapak + söz + hikâye (Görev 246); tür/tarih/bağlantı/video boş", problems)
+    report.check("Görev 236/246/249: 13 yeni eser — kapak + söz + hikâye; tür/tarih/dinleme bağlantısı boş", problems)
 
     referenced = {w[f]["file"] for w in works.values() for f in ("lyrics", "story") if w[f]["file"]}
     on_disk = {p.relative_to(MUSIC_ROOT).as_posix() for p in (MUSIC_ROOT / "content").rglob("*") if p.is_file()}
@@ -610,16 +635,18 @@ def repo_checks(report, catalog):
 
     # Kayıt videoları onaylı kararlarla birebir: yanlış/eksik/fazla/yinelenen video ya da yanlış kayıt (versiyon) FAIL.
     problems = []
+    approved = {rid: (vid,) for rid, vid in VIDEO_DECISIONS.items()}
+    approved.update({"r-" + wid[2:]: ids for wid, ids in RELEASED_VIDEOS.items()})
+    all_ids = [v for ids in approved.values() for v in ids]
     for rid, recording in sorted(recordings.items()):
-        expected = ([{"provider": "youtube", "videoId": VIDEO_DECISIONS[rid], "videoType": "official-music-video"}]
-                    if rid in VIDEO_DECISIONS else None)
+        expected = video_list(approved[rid]) if rid in approved else None
         if recording.get("videos") != expected:
             problems.append(f"{rid}: videos = {recording.get('videos')!r}, beklenen {expected!r}")
-    problems += [f"{rid}: onaylı kayıt katalogda yok" for rid in VIDEO_DECISIONS if rid not in recordings]
-    if len(set(VIDEO_DECISIONS.values())) != len(VIDEO_DECISIONS):
+    problems += [f"{rid}: onaylı kayıt katalogda yok" for rid in approved if rid not in recordings]
+    if len(set(all_ids)) != len(all_ids):
         problems.append("onaylı kararlarda yinelenen video kimliği")
-    report.check(f"Kayıt videoları onaylı {len(VIDEO_DECISIONS)} kararla birebir; videosuz "
-                 f"{len(recordings) - len(VIDEO_DECISIONS)} kayıtta alan yok", problems)
+    report.check(f"Kayıt videoları onaylı kararlarla birebir ({len(approved)} kayıtta {len(all_ids)} video, sıra "
+                 f"dahil); videosuz {len(recordings) - len(approved)} kayıt", problems)
 
 
 def archive_checks(report, catalog, archive):
@@ -646,7 +673,7 @@ def archive_checks(report, catalog, archive):
         return body(f).replace(corrected, old) if f == file else body(f)
     manifest = json.loads((reports / "task-21" / "content-import-manifest.json").read_text(encoding="utf-8"))
     problems = [e["file"] for e in manifest["lyrics"] + manifest["stories"]
-                if e["file"] not in BLANK_COLLAPSED
+                if e["file"] not in BLANK_COLLAPSED + STORY_REWRITTEN
                 and hashlib.sha256(as_imported(e["file"]).encode("utf-8")).hexdigest() != e["sha256"]]
     if len(manifest["lyrics"]) + len(manifest["stories"]) != 130:
         problems.append("Görev 21 manifesti 130 kayıt içermiyor")
@@ -654,7 +681,8 @@ def archive_checks(report, catalog, archive):
     word_story = sections[aglama]["story"]
     if old not in word_story or body(file) != word_story.replace(old, corrected):
         problems.append("Ağlama hikâyesi Word metninden yalnızca onaylı ifadeyle ayrılmıyor")
-    report.check("130 dosya Görev 21 aktarım manifestiyle aynı; tek fark Ağlama düzeltmesi (Word'e göre de tek ifade)",
+    report.check("130 dosya Görev 21 aktarım manifestiyle aynı; farklar yalnız onaylı: Ağlama düzeltmesi, fazla boş "
+                 "satırlar (Görev 248), Çekip Gittin hikâyesi (Görev 249)",
                  problems)
 
     s = sections
@@ -708,7 +736,8 @@ def archive_checks(report, catalog, archive):
     expected = add_coming_soon(expected, catalog)
     problems += [key for key in sorted(set(expected) | set(catalog)) if expected.get(key) != catalog.get(key)]
     report.check("Katalog = Görev 25 öncesi yedek + ayırma kararı + onaylı 49 eski ve 16 yeni video "
-                 "+ 6 onaylı Spotify bağlantısı + yenilenen Biliyorum ve Anneler Günü kapakları + Görev 236'da 10 'Yakında' eser (başka fark yok)",
+                 "+ 6 onaylı Spotify bağlantısı + yenilenen Biliyorum ve Anneler Günü kapakları + 13 yeni eser ve videoları "
+                 "(Görev 236/246/249) (başka fark yok)",
                  problems)
 
     backup = {}

@@ -123,12 +123,12 @@ class RenderPagesTests(unittest.TestCase):
     # --- Gerçek katalog ---
 
     def test_inventory(self):
-        # Görev 236: 68 eser + 10 "Yakında" eser (videosuz).
+        # Görev 249: 81 eserin hepsinde video var.
         self.assertEqual(len(CATALOG["works"]), 81)
         self.assertEqual(len(CATALOG["recordings"]), 81)
         self.assertEqual(len(CATALOG["covers"]), 81)
         with_video = sum(1 for r in CATALOG["recordings"] if r.get("videos"))
-        self.assertEqual((with_video, 81 - with_video), (68, 13))
+        self.assertEqual((with_video, 81 - with_video), (81, 0))
 
     def test_68_pages_with_expected_paths(self):
         ids = sorted(w["id"] for w in CATALOG["works"])

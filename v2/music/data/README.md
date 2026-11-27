@@ -136,8 +136,9 @@ Video, belirli bir müzik kaydını temsil ettiği için kaydın (Recording) ist
   kimlik aynıdır.
 - İzin verilen değerler: `provider` = `youtube`; `videoId` = tam 11 karakter `A–Z a–z 0–9 _ -`; `videoType` =
   `official-music-video`. `title` isteğe bağlıdır; yoksa kaydın başlığı kullanılır.
-- Bir video yalnızca bir kayda bağlanır. Dizi ileride bir kayda birden fazla video (ör. canlı performans) eklemeye izin
-  verir; bunun için önce `videoType` listesi şema, doğrulayıcı ve `work/work.js` içinde birlikte genişletilir.
+- Bir video yalnızca bir kayda bağlanır. Bir kaydın birden fazla videosu olabilir (Görev 249): dizideki **ilk video
+  ana videodur**, diğerleri eser sayfasında altında "Diğer video" başlığıyla gösterilir. Yeni bir `videoType` (ör. canlı
+  performans) için liste şema, doğrulayıcı, `render_pages.py` ve `work/work.js` içinde birlikte genişletilir.
 - Gizlilik ve performans: sayfa açılışında YouTube'a istek gitmez; kapak olarak kaydın kendi WebP kapağı gösterilir.
   YouTube oynatıcısı yalnızca ziyaretçi "Oynat" düğmesine basınca yüklenir. `youtube-nocookie.com` çerezsiz başlatma
   sağlar ama tam anonimlik sağlamaz.

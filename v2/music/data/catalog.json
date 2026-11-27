@@ -1,7 +1,7 @@
 {
   "$schema": "./schema.json",
   "catalogVersion": 1,
-  "updatedAt": "2026-11-23",
+  "updatedAt": "2026-11-27",
   "artist": "Ünal Büyüksungur",
   "source": {
     "coversDir": "UNAL_MUSIC_ARCHIVE/covers",
@@ -1172,7 +1172,7 @@
       "workingTitle": null,
       "slug": "alisamadim",
       "language": "tr",
-      "releaseStatus": "unreleased",
+      "releaseStatus": "unknown",
       "lyrics": {
         "status": "published",
         "file": "content/lyrics/w-0069.txt"
@@ -1189,7 +1189,7 @@
       "workingTitle": null,
       "slug": "anlat",
       "language": "tr",
-      "releaseStatus": "unreleased",
+      "releaseStatus": "unknown",
       "lyrics": {
         "status": "published",
         "file": "content/lyrics/w-0070.txt"
@@ -1206,7 +1206,7 @@
       "workingTitle": null,
       "slug": "benden-sonra",
       "language": "tr",
-      "releaseStatus": "unreleased",
+      "releaseStatus": "unknown",
       "lyrics": {
         "status": "published",
         "file": "content/lyrics/w-0071.txt"
@@ -1223,7 +1223,7 @@
       "workingTitle": null,
       "slug": "bu-oda",
       "language": "tr",
-      "releaseStatus": "unreleased",
+      "releaseStatus": "unknown",
       "lyrics": {
         "status": "published",
         "file": "content/lyrics/w-0072.txt"
@@ -1240,7 +1240,7 @@
       "workingTitle": null,
       "slug": "gel-sevgilim",
       "language": "tr",
-      "releaseStatus": "unreleased",
+      "releaseStatus": "unknown",
       "lyrics": {
         "status": "published",
         "file": "content/lyrics/w-0073.txt"
@@ -1257,7 +1257,7 @@
       "workingTitle": null,
       "slug": "haci",
       "language": "tr",
-      "releaseStatus": "unreleased",
+      "releaseStatus": "unknown",
       "lyrics": {
         "status": "published",
         "file": "content/lyrics/w-0074.txt"
@@ -1274,7 +1274,7 @@
       "workingTitle": null,
       "slug": "next-point-tr",
       "language": "tr",
-      "releaseStatus": "unreleased",
+      "releaseStatus": "unknown",
       "lyrics": {
         "status": "published",
         "file": "content/lyrics/w-0075.txt"
@@ -1291,7 +1291,7 @@
       "workingTitle": null,
       "slug": "rise-and-shine",
       "language": "en",
-      "releaseStatus": "unreleased",
+      "releaseStatus": "unknown",
       "lyrics": {
         "status": "published",
         "file": "content/lyrics/w-0076.txt"
@@ -1308,7 +1308,7 @@
       "workingTitle": null,
       "slug": "ruyama-bile-girmedin",
       "language": "tr",
-      "releaseStatus": "unreleased",
+      "releaseStatus": "unknown",
       "lyrics": {
         "status": "published",
         "file": "content/lyrics/w-0077.txt"
@@ -1325,7 +1325,7 @@
       "workingTitle": null,
       "slug": "sonunda-gidiyorum",
       "language": "tr",
-      "releaseStatus": "unreleased",
+      "releaseStatus": "unknown",
       "lyrics": {
         "status": "published",
         "file": "content/lyrics/w-0078.txt"
@@ -1342,7 +1342,7 @@
       "workingTitle": null,
       "slug": "giybet",
       "language": "tr",
-      "releaseStatus": "unreleased",
+      "releaseStatus": "unknown",
       "lyrics": {
         "status": "published",
         "file": "content/lyrics/w-0079.txt"
@@ -1359,7 +1359,7 @@
       "workingTitle": null,
       "slug": "next-point-tr-deutsch",
       "language": "de",
-      "releaseStatus": "unreleased",
+      "releaseStatus": "unknown",
       "lyrics": {
         "status": "published",
         "file": "content/lyrics/w-0080.txt"
@@ -1376,7 +1376,7 @@
       "workingTitle": null,
       "slug": "next-point-tr-english",
       "language": "en",
-      "releaseStatus": "unreleased",
+      "releaseStatus": "unknown",
       "lyrics": {
         "status": "published",
         "file": "content/lyrics/w-0081.txt"
@@ -3047,7 +3047,14 @@
         "youtubeMusic": null,
         "appleMusic": null,
         "other": []
-      }
+      },
+      "videos": [
+        {
+          "provider": "youtube",
+          "videoId": "3qO4L4JnOGA",
+          "videoType": "official-music-video"
+        }
+      ]
     },
     {
       "id": "r-0070",
@@ -3064,7 +3071,14 @@
         "youtubeMusic": null,
         "appleMusic": null,
         "other": []
-      }
+      },
+      "videos": [
+        {
+          "provider": "youtube",
+          "videoId": "f4bQFhpkDDM",
+          "videoType": "official-music-video"
+        }
+      ]
     },
     {
       "id": "r-0071",
@@ -3081,7 +3095,14 @@
         "youtubeMusic": null,
         "appleMusic": null,
         "other": []
-      }
+      },
+      "videos": [
+        {
+          "provider": "youtube",
+          "videoId": "aNjH7KHagUc",
+          "videoType": "official-music-video"
+        }
+      ]
     },
     {
       "id": "r-0072",
@@ -3098,7 +3119,14 @@
         "youtubeMusic": null,
         "appleMusic": null,
         "other": []
-      }
+      },
+      "videos": [
+        {
+          "provider": "youtube",
+          "videoId": "f0GQQ_X0QMY",
+          "videoType": "official-music-video"
+        }
+      ]
     },
     {
       "id": "r-0073",
@@ -3115,7 +3143,14 @@
         "youtubeMusic": null,
         "appleMusic": null,
         "other": []
-      }
+      },
+      "videos": [
+        {
+          "provider": "youtube",
+          "videoId": "0nUCctcTVk8",
+          "videoType": "official-music-video"
+        }
+      ]
     },
     {
       "id": "r-0074",
@@ -3132,7 +3167,14 @@
         "youtubeMusic": null,
         "appleMusic": null,
         "other": []
-      }
+      },
+      "videos": [
+        {
+          "provider": "youtube",
+          "videoId": "Z3RikkbpQUM",
+          "videoType": "official-music-video"
+        }
+      ]
     },
     {
       "id": "r-0075",
@@ -3149,7 +3191,19 @@
         "youtubeMusic": null,
         "appleMusic": null,
         "other": []
-      }
+      },
+      "videos": [
+        {
+          "provider": "youtube",
+          "videoId": "2CUqXnjGJ6A",
+          "videoType": "official-music-video"
+        },
+        {
+          "provider": "youtube",
+          "videoId": "gV8eQxtqb6g",
+          "videoType": "official-music-video"
+        }
+      ]
     },
     {
       "id": "r-0076",
@@ -3166,7 +3220,14 @@
         "youtubeMusic": null,
         "appleMusic": null,
         "other": []
-      }
+      },
+      "videos": [
+        {
+          "provider": "youtube",
+          "videoId": "vDPk7O-kOk8",
+          "videoType": "official-music-video"
+        }
+      ]
     },
     {
       "id": "r-0077",
@@ -3183,7 +3244,14 @@
         "youtubeMusic": null,
         "appleMusic": null,
         "other": []
-      }
+      },
+      "videos": [
+        {
+          "provider": "youtube",
+          "videoId": "aU_1hNIKmOs",
+          "videoType": "official-music-video"
+        }
+      ]
     },
     {
       "id": "r-0078",
@@ -3200,7 +3268,14 @@
         "youtubeMusic": null,
         "appleMusic": null,
         "other": []
-      }
+      },
+      "videos": [
+        {
+          "provider": "youtube",
+          "videoId": "E-Xb6dutaFc",
+          "videoType": "official-music-video"
+        }
+      ]
     },
     {
       "id": "r-0079",
@@ -3217,7 +3292,14 @@
         "youtubeMusic": null,
         "appleMusic": null,
         "other": []
-      }
+      },
+      "videos": [
+        {
+          "provider": "youtube",
+          "videoId": "4-QF9T_Es-0",
+          "videoType": "official-music-video"
+        }
+      ]
     },
     {
       "id": "r-0080",
@@ -3234,7 +3316,19 @@
         "youtubeMusic": null,
         "appleMusic": null,
         "other": []
-      }
+      },
+      "videos": [
+        {
+          "provider": "youtube",
+          "videoId": "GCt5jw8-AY8",
+          "videoType": "official-music-video"
+        },
+        {
+          "provider": "youtube",
+          "videoId": "yP1fETMk4Cc",
+          "videoType": "official-music-video"
+        }
+      ]
     },
     {
       "id": "r-0081",
@@ -3251,7 +3345,19 @@
         "youtubeMusic": null,
         "appleMusic": null,
         "other": []
-      }
+      },
+      "videos": [
+        {
+          "provider": "youtube",
+          "videoId": "5LjMSIcekCY",
+          "videoType": "official-music-video"
+        },
+        {
+          "provider": "youtube",
+          "videoId": "Wgwx9GLASsQ",
+          "videoType": "official-music-video"
+        }
+      ]
     }
   ],
   "covers": [
