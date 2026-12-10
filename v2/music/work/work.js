@@ -222,6 +222,8 @@
         if (query) result.set("q", query);
         if (catalog.collections.some(function (c) { return c.slug === collection; })) result.set("koleksiyon", collection);
         if (catalog.works.some(function (w) { return w.language === language; })) result.set("dil", language);
+        var sort = params.get("sira") || "";
+        if (["yeni", "az", "za"].indexOf(sort) !== -1) result.set("sira", sort);
         return result;
     }
 
@@ -689,6 +691,8 @@
         var version = versionLabel(work);
         dom.title.textContent = version ? version.title : work.title;
         dom.soon.textContent = tr("music.comingSoon", "Yakında yayında");
+        dom.fresh.textContent = tr("music.newBadge", "YENİ");
+        dom.fresh.hidden = !window.UNAL_FRESH.isNew(work.data.addedAt);
         dom.title.setAttribute("lang", work.data.language);
         dom.lyrics.setAttribute("lang", work.data.language);
         // Story translations are not part of this task. The existing story asset is the Turkish fallback.
@@ -782,6 +786,7 @@
             titleNote: document.getElementById("work-title-note"),
             version: document.getElementById("work-version"),
             soon: document.getElementById("work-soon"),
+            fresh: document.getElementById("work-new"),
             crumbTitle: document.getElementById("crumb-title"),
             crumbCatalog: document.getElementById("crumb-catalog"),
             facts: document.getElementById("work-facts"),

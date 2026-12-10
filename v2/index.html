@@ -152,6 +152,69 @@
             transform: scaleX(1);
         }
 
+        /* ---------- Yeni şarkı şeridi (Görev 253): menünün altında, içeriği kaydırmaz ---------- */
+
+        .new-song {
+            position: fixed;
+            top: var(--header-height);
+            right: 0;
+            left: 0;
+            z-index: 40;
+            display: flex;
+            align-items: center;
+            height: 36px;
+            padding: 0 8px 0 var(--gutter);
+            background: rgba(23, 35, 56, 0.96);
+            border-bottom: 1px solid var(--line);
+            font-size: 13px;
+        }
+
+        .new-song[hidden] {
+            display: none;
+        }
+
+        .new-song-text {
+            flex: 1;
+            min-width: 0;
+            margin: 0;
+        }
+
+        .new-song-text a {
+            display: flex;
+            justify-content: center;
+            gap: 0.4em;
+            white-space: nowrap;
+            text-decoration: none;
+        }
+
+        .new-song-label,
+        .new-song-cta {
+            flex: none;
+            color: var(--gold);
+        }
+
+        .new-song-title {
+            min-width: 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .new-song-close {
+            flex: none;
+            width: 36px;
+            height: 36px;
+            border: 0;
+            background: none;
+            color: var(--muted);
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        .new-song a:focus-visible,
+        .new-song-close:focus-visible {
+            outline-offset: -2px;
+        }
+
         /* ---------- Hero ---------- */
 
         .hero {
@@ -1772,6 +1835,8 @@
         </nav>
     </header>
 
+    <!-- NEW_SONG -->
+
     <main id="icerik">
         <section class="hero" id="ust" aria-labelledby="hero-baslik">
             <picture>
@@ -2371,6 +2436,8 @@
         })();
     </script>
     <script src="site-nav.js"></script>
+    <script src="music/freshness.js"></script>
+    <script src="new-song.js"></script>
 </body>
 
 </html>

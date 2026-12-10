@@ -683,6 +683,10 @@ input {
     border: 0;
 }
 
+.filter-group--sort {
+    grid-column: 1 / -1;
+}
+
 .chips {
     display: flex;
     flex-wrap: wrap;
@@ -790,6 +794,25 @@ input {
     font-size: 11px;
     letter-spacing: 1.2px;
     text-transform: uppercase;
+}
+
+/* Görev 253: "YENİ" rozeti — kapağın sol üstü; "Yakında yayında" varsa sol alta iner. */
+.new-badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--gold);
+    color: #0B101B;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+}
+
+.soon-badge ~ .new-badge {
+    top: auto;
+    bottom: 10px;
 }
 
 .version-badge {

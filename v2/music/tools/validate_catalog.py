@@ -18,6 +18,7 @@ Kullanım:
 """
 
 import argparse
+import datetime
 import hashlib
 import json
 import re
@@ -292,6 +293,20 @@ TYPE_CHECKS = {
     "boolean": lambda v: isinstance(v, bool),
     "null": lambda v: v is None,
 }
+
+
+def added_at_problems(works):
+    """Kontrol 38 (Görev 253): her eserde gerçek bir takvim günü olan addedAt (YYYY-MM-DD) var."""
+    problems = []
+    for wid, work in works.items():
+        value = work.get("addedAt")
+        try:
+            valid = bool(re.fullmatch(r"\d{4}-\d{2}-\d{2}", value or "")) and bool(datetime.date.fromisoformat(value))
+        except (TypeError, ValueError):
+            valid = False
+        if not valid:
+            problems.append(f"[ADD-DATE] {wid}: geçerli addedAt yok ({value!r})")
+    return problems
 
 
 def schema_errors(value, schema, root, path="$"):
@@ -837,6 +852,9 @@ def run(catalog, schema, archive, music_root):
     # 37. Kayıt videoları
     report.check(37, "Kayıt videoları geçerli (izin verilen sağlayıcı, video kimliği ve tür; tekrar yok)",
                  video_problems(recordings))
+
+    # 38. Eklenme tarihi
+    report.check(38, "Her eserde geçerli eklenme tarihi (addedAt) var", added_at_problems(works))
 
     # Bilgi amaçlı özet
     print(f"Katalog: {len(works)} Work, {len(recordings)} Recording, "

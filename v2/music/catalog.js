@@ -18,6 +18,9 @@
     var EMPTY_HINT = tr("music.noResultsHint", "Farklı bir dil veya koleksiyon seçebilir ya da filtreleri temizleyebilirsiniz.");
 
     var collator = new Intl.Collator("tr", { sensitivity: "base", numeric: true });
+    // Görev 253: sıralama ve "YENİ" rozeti (freshness.js). A–Z sırası sayfanın dilinde.
+    var PAGE_LOCALE = (window.UNAL_UI && window.UNAL_UI.locale) || "tr";
+    var SORTS = [["yeni", tr("music.sortNewest", "En yeni")], ["az", "A–Z"], ["za", "Z–A"]];
 
     /* ---------- Yardımcılar ---------- */
 
@@ -151,6 +154,7 @@
                 id: work.id,
                 data: work,
                 title: title,
+                addedAt: work.addedAt,
                 titleConfirmed: work.titleStatus === "confirmed",
                 language: work.language,
                 recordings: recordings,
@@ -190,7 +194,21 @@
 
     /* ---------- Filtre durumu ---------- */
 
-    var state = { query: "", collection: "", language: "" };
+    // sort "": varsayılan — koleksiyonda koleksiyonun kendi sırası, diğer görünümde en yeni.
+    var state = { query: "", collection: "", language: "", sort: "" };
+
+    function sortMode() { return state.sort || (state.collection ? "" : "yeni"); }
+
+    function setSort(value) { state.sort = value === "yeni" && !state.collection ? "" : value; }
+
+    function stateParams() {
+        var params = new URLSearchParams();
+        if (state.query) params.set("q", state.query);
+        if (state.collection) params.set("koleksiyon", state.collection);
+        if (state.language) params.set("dil", state.language);
+        if (state.sort) params.set("sira", state.sort);
+        return params;
+    }
 
     function readStateFromUrl(index) {
         var params = new URLSearchParams(window.location.search);
@@ -199,17 +217,15 @@
         state.query = params.get("q") || "";
         state.collection = index.collectionsBySlug[collection] ? collection : "";
         state.language = index.languages.indexOf(language) !== -1 ? language : "";
+        var sort = params.get("sira") || "";
+        setSort(SORTS.some(function (s) { return s[0] === sort; }) ? sort : "");
     }
 
     // mode: "push" yeni geçmiş kaydı açar (koleksiyon kartı), "replace" mevcut kaydı günceller
     // (araç çubuğu), "none" URL'ye dokunmaz (geri/ileri). Aynı URL geçmişe tekrar eklenmez.
     function writeStateToUrl(mode) {
         if (mode === "none") return;
-        var params = new URLSearchParams();
-        if (state.query) params.set("q", state.query);
-        if (state.collection) params.set("koleksiyon", state.collection);
-        if (state.language) params.set("dil", state.language);
-        var search = params.toString();
+        var search = stateParams().toString();
         var url = window.location.pathname + (search ? "?" + search : "") + window.location.hash;
         if (url === window.location.pathname + window.location.search + window.location.hash) return;
         if (mode === "push") window.history.pushState(null, "", url);
@@ -219,11 +235,7 @@
     // Eser detay sayfası: work/?id=w-0001. Geçerli filtreler de eklenir ki
     // detay sayfasındaki "kataloğa dön" bağlantısı aynı görünüme geri getirsin.
     function detailUrl(workId) {
-        var params = new URLSearchParams();
-        if (state.query) params.set("q", state.query);
-        if (state.collection) params.set("koleksiyon", state.collection);
-        if (state.language) params.set("dil", state.language);
-        var rest = params.toString();
+        var rest = stateParams().toString();
         return DETAIL_URL + encodeURIComponent(workId) + ".html" + (rest ? "?" + rest : "");
     }
 
@@ -233,21 +245,25 @@
 
     function filterWorks(index) {
         var query = normalize(state.query);
-        var visible = index.works.filter(function (work) {
+        var visible = orderedWorks(index).filter(function (work) {
             return matchesQuery(work, query)
                 && (!state.language || work.language === state.language)
                 && (!state.collection || work.collections.some(function (m) {
                     return m.collection.slug === state.collection;
                 }));
         });
-        if (state.collection) {
-            // Koleksiyon seçiliyken koleksiyonun kendi sırası kullanılır (ör. Koç → Balık).
-            var position = function (work) {
-                return work.collections.filter(function (m) { return m.collection.slug === state.collection; })[0].index;
-            };
-            visible.sort(function (a, b) { return position(a) - position(b); });
-        }
         return visible;
+    }
+
+    function orderedWorks(index) {
+        var mode = sortMode();
+        if (mode) return window.UNAL_FRESH.sortWorks(index.works, mode, PAGE_LOCALE);
+        // Koleksiyon seçiliyken koleksiyonun kendi sırası kullanılır (ör. Koç → Balık).
+        var position = function (work) {
+            var member = work.collections.filter(function (m) { return m.collection.slug === state.collection; })[0];
+            return member ? member.index : Infinity;
+        };
+        return index.works.slice().sort(function (a, b) { return position(a) - position(b); });
     }
 
     /* ---------- Çizim ---------- */
@@ -310,6 +326,9 @@
     }
 
     function renderFilters(index) {
+        SORTS.forEach(function (sort) {
+            dom.sortFilter.appendChild(chip(sort[1], null, "sort", sort[0]));
+        });
         dom.collectionFilter.appendChild(chip(tr("music.everything", "Tümü"), index.works.length, "collection", ""));
         index.collections.forEach(function (collection) {
             dom.collectionFilter.appendChild(chip(collection.title, collection.members.length, "collection", collection.slug));
@@ -343,7 +362,8 @@
                 lazy: position >= EAGER_CARDS
             }),
             versions > 1 ? el("span", { className: "version-badge", text: versions + " " + tr("music.versions", "Versiyon") }) : null,
-            work.recordings.every(isComingSoon) ? el("span", { className: "soon-badge", text: tr("music.comingSoon", "Yakında yayında") }) : null
+            work.recordings.every(isComingSoon) ? el("span", { className: "soon-badge", text: tr("music.comingSoon", "Yakında yayında") }) : null,
+            window.UNAL_FRESH.isNew(work.addedAt) ? el("span", { className: "new-badge", text: tr("music.newBadge", "YENİ") }) : null
         ]);
 
         var card = el("article", { className: "work-card" }, [
@@ -364,7 +384,7 @@
 
     function renderWorks(index) {
         dom.cards = {};
-        index.works.forEach(function (work, position) {
+        orderedWorks(index).forEach(function (work, position) {
             var item = workCard(work, position);
             dom.cards[work.id] = item;
             dom.workGrid.appendChild(item);
@@ -377,7 +397,7 @@
         visible.forEach(function (work) { visibleIds[work.id] = true; });
 
         // Kartlar bir kez oluşturulur; filtreleme yalnızca görünürlüğü ve sırayı değiştirir.
-        var ordered = state.collection ? visible.concat(index.works.filter(function (w) { return !visibleIds[w.id]; })) : index.works;
+        var ordered = orderedWorks(index);
         ordered.forEach(function (work) {
             var item = dom.cards[work.id];
             item.hidden = !visibleIds[work.id];
@@ -387,7 +407,8 @@
 
         dom.chips().forEach(function (button) {
             var value = button.getAttribute("data-value");
-            var active = button.getAttribute("data-group") === "collection" ? state.collection : state.language;
+            var group = button.getAttribute("data-group");
+            var active = group === "collection" ? state.collection : group === "sort" ? sortMode() : state.language;
             button.setAttribute("aria-pressed", String(value === active));
         });
         dom.collectionGrid.querySelectorAll(".collection-card").forEach(function (card) {
@@ -461,8 +482,15 @@
             var button = event.target.closest(".chip");
             if (!button) return;
             var value = button.getAttribute("data-value");
-            if (button.getAttribute("data-group") === "collection") state.collection = value;
-            else state.language = value;
+            var group = button.getAttribute("data-group");
+            if (group === "sort") setSort(value);
+            else if (group === "language") state.language = value;
+            else {
+                state.collection = value;
+                // Koleksiyon kendi sırasıyla açılır; koleksiyondan çıkınca seçili sıralama korunur.
+                if (value) state.sort = "";
+                else setSort(state.sort);
+            }
             updateView(index);
         });
 
@@ -471,6 +499,7 @@
             state.query = "";
             state.collection = "";
             state.language = "";
+            setSort(state.sort);
             dom.search.value = "";
             updateView(index);
         }
@@ -492,6 +521,7 @@
             window.clearTimeout(searchTimer);
             state.collection = button.getAttribute("data-collection");
             state.language = "";
+            state.sort = "";
             state.query = "";
             dom.search.value = "";
             updateView(index, "push");
@@ -579,6 +609,7 @@
             search: document.getElementById("search-input"),
             collectionFilter: document.getElementById("collection-filter"),
             languageFilter: document.getElementById("language-filter"),
+            sortFilter: document.getElementById("sort-filter"),
             resultCount: document.getElementById("result-count"),
             clearButton: document.getElementById("clear-filters"),
             state: document.getElementById("catalog-state"),

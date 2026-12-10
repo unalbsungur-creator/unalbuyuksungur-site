@@ -27,6 +27,10 @@
 - `False`: video sayfasındaki üç Shopier butonu (`shopierSarkiVideo`, `shopierSarkiPlusVideo`, `shopierVideoKlip`) "Çok yakında" etiketli pasif butondur; üretilen HTML'de shopier.com geçmez, "Siparişler çok yakında açılıyor" notu eklenir, footer'daki yasal metin bağlantısı gizlenir.
 - Değiştirirken `test_multilingual.py` içindeki `assertIs(render_site.VIDEO_ORDERS_OPEN, True)` satırını da güncelleyin; testler + production build çalıştırılıp `develop/v2-digital-world`'e push edilir. Kaynak sayfa her zaman açık hâli taşır.
 
+## Yeni eser ekleme
+- Her eser `v2/music/data/catalog.json` içinde `addedAt` (`"YYYY-MM-DD"`) taşır. Yeni eser eklenirken `addedAt`, eserin eklendiği gün olarak girilir; sonradan değiştirilmez.
+- Bu tarih "En yeni" sıralamasını, 30 günlük "YENİ" rozetini ve ana sayfadaki yeni şarkı şeridini belirler (`v2/music/freshness.js`). `validate_catalog` eksik/geçersiz tarihte FAIL verir.
+
 ## Stüdyo yorumları
 - Kaynak: `v2/studio/reviews.json` (JSON dizi). Boş dizi (`[]`) iken stüdyo sayfasında "Yorumlar" bölümü hiç üretilmez; ilk yorum eklenince build bölümü SSS'nin hemen önüne, üç dilde ekler. Dosya yalnız build girdisidir, ayrıca yayımlanmaz.
 - Her yorum tam olarak şu alanları taşır: `name` (ad + soyadın baş harfi, ör. `"Ayşe K."`), `text` (müşterinin kendi sözleri, çevrilmez), `package` (ör. `"Özel Şarkı"`, `"Özel Şarkı Plus"`), `date` (`"YYYY-MM-DD"`), `promo` (`true` = tanıtım amaçlı ücretsiz/indirimli sipariş; "Tanıtım siparişi" / "Promotional order" / "Werbebestellung" rozeti görünür), `lang` (`"tr"`, `"en"` veya `"de"`; yorum metninin dili).

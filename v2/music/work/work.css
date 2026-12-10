@@ -213,6 +213,23 @@
     display: none;
 }
 
+/* Görev 253: "YENİ" rozeti */
+.work-new {
+    display: inline-block;
+    margin: 16px 8px 0 0;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: var(--gold);
+    color: #0B101B;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+}
+
+.work-new[hidden] {
+    display: none;
+}
+
 .work-note {
     margin: 16px 0 0;
     padding-left: 14px;

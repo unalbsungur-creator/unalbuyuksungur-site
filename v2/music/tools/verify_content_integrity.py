@@ -234,6 +234,15 @@ RELEASED_VIDEOS = {
 STORY_REWRITTEN = ("content/stories/w-0024.txt",)
 
 
+# Görev 253: eklenme tarihi — ilk 68 eser deponun ilk müzik arşivi commit'i (ad46f9c), sonrakiler sahip kararı.
+def added_at(work_id):
+    number = int(work_id[2:])
+    for last, date in ((68, "2026-10-20"), (78, "2026-11-11"), (81, "2026-11-23"), (82, "2026-12-10")):
+        if number <= last:
+            return date
+    return None
+
+
 def video_list(ids):
     return [{"provider": "youtube", "videoId": v, "videoType": "official-music-video"} for v in ids]
 
@@ -494,6 +503,8 @@ def add_coming_soon(data, catalog):
         if "c-" + number in covers:
             data["covers"].append(covers["c-" + number])
     data["updatedAt"] = COMING_SOON_UPDATED_AT
+    for work in data["works"]:
+        work["addedAt"] = added_at(work["id"])
     # Görev 238: almanca-sarkilar koleksiyonu "Almanca ve İngilizce Şarkılar" oldu; Rise and Shine (w-0076) eklendi.
     for collection in data["collections"]:
         if collection["slug"] == "almanca-sarkilar":
@@ -633,6 +644,9 @@ def repo_checks(report, catalog):
     if len(images) != 246:
         problems.append(f"{len(images)} WebP (beklenen 246)")
     report.check("246 WebP geçerli ve kapaklarda referanslı; her kaydın kendi kapağı var", problems)
+
+    report.check("Görev 253: 82 eserin addedAt değeri onaylı tarihlerle aynı",
+                 [f"{wid}: {w.get('addedAt')!r}" for wid, w in works.items() if w.get("addedAt") != added_at(wid)])
 
     ids = [o["id"] for o in catalog["openIssues"]]
     problems = [] if ids == EXPECTED_OPEN_ISSUES else [f"açık konular: {ids}"]

@@ -64,6 +64,7 @@ SITE_FILES = (
     # Görev 231: tüm header'lardaki "Müzik Stüdyosu" alt menüsünün ortak stili ve davranışı
     "v2/site-nav.css",
     "v2/site-nav.js",
+    "v2/new-song.js",
     "v2/i18n/config.json",
     "v2/i18n/tr.json",
     "v2/i18n/en.json",
@@ -88,6 +89,7 @@ SITE_FILES = (
     "v2/music/index.html",
     "v2/music/catalog.css",
     "v2/music/catalog.js",
+    "v2/music/freshness.js",
     "v2/music/work/index.html",
     "v2/music/work/work.css",
     "v2/music/work/work.js",

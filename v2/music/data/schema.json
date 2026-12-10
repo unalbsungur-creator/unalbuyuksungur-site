@@ -45,7 +45,7 @@
     },
     "work": {
       "type": "object",
-      "required": ["id", "title", "titleStatus", "workingTitle", "slug", "language", "releaseStatus", "lyrics", "story"],
+      "required": ["id", "title", "titleStatus", "workingTitle", "slug", "language", "releaseStatus", "addedAt", "lyrics", "story"],
       "additionalProperties": false,
       "properties": {
         "id": { "$ref": "#/$defs/workId" },
@@ -55,6 +55,7 @@
         "slug": { "type": ["string", "null"], "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
         "language": { "enum": ["tr", "de", "en"] },
         "releaseStatus": { "enum": ["unknown", "unreleased", "released"] },
+        "addedAt": { "type": "string", "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$" },
         "lyrics": { "$ref": "#/$defs/textAsset" },
         "story": { "$ref": "#/$defs/textAsset" }
       }

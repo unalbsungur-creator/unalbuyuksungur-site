@@ -241,6 +241,37 @@ def music_showcase(text, catalog, locale, messages):
     return text.replace(marker, "\n".join(cards))
 
 
+def new_song_bar(text, catalog, locale, messages):
+    """Görev 253: ana sayfa duyuru şeridi — en son addedAt'e sahip eser(ler). Gizli üretilir; 30 günlük süre ve
+    kapatma tercihi tarayıcıda denetlenir (new-song.js)."""
+    def t(key):
+        return html.escape(lookup(messages, locale, key), quote=True)
+
+    dates = [w.get("addedAt") for w in catalog["works"]]
+    if not all(isinstance(d, str) and REVIEW_DATE.fullmatch(d) for d in dates):
+        raise LocaleError("[HOME-NEW] her eserde addedAt (YYYY-MM-DD) olmalı")
+    latest = max(dates)
+    works = sorted((w for w in catalog["works"] if w["addedAt"] == latest), key=lambda w: w["id"])
+    if not all(WORK_ID.fullmatch(w["id"]) for w in works):
+        raise LocaleError("[HOME-NEW] geçersiz eser kimliği")
+    single = len(works) == 1
+    href = f"music/work/{works[0]['id']}.html" if single else "music/#katalog"
+    titles = html.escape(", ".join(w["title"] for w in works), quote=False)
+    lang = f' lang="{works[0]["language"]}"' if single else ""
+    newline = "\r\n" if "\r\n" in text else "\n"
+    bar = newline.join([
+        f'    <aside class="new-song" id="new-song" data-added="{latest}" '
+        f'data-works="{",".join(w["id"] for w in works)}" hidden>',
+        f'        <p class="new-song-text" role="status"><a href="{href}">'
+        f'<span class="new-song-label">{t("home.newSong" if single else "home.newSongs")}</span> '
+        f'<span class="new-song-title"{lang}>{titles}</span> '
+        f'<span class="new-song-cta">{t("home.newSongListen")}</span></a></p>',
+        f'        <button class="new-song-close" type="button" aria-label="{t("home.newSongClose")}">'
+        '<span aria-hidden="true">×</span></button>',
+        "    </aside>"])
+    return replace_once(text, "    <!-- NEW_SONG -->", bar)
+
+
 def studio_samples(text, catalog, locale, messages, samples=STUDIO_SAMPLES, prefix="../", need_video=False):
     """Görev 239: stüdyo "Örnek dinle" kartları (statik HTML): kapak, başlık, katalogdaki dinleme bağlantıları,
     YouTube videosu varsa tıkla-yükle oynatıcı ve eser sayfası bağlantısı.
@@ -407,6 +438,7 @@ def render_page(text, locale, surface, messages, config, work=None, profile="pre
         if catalog is None:
             raise LocaleError("[HOME-FEATURED] the home page needs the catalog")
         text = music_showcase(text, catalog, locale, messages)
+        text = new_song_bar(text, catalog, locale, messages)
     if surface == "studio" and locale == "tr":
         text = faq_json_ld(text)
     seo_route = {"home": "", "catalog": "music/", "work": "music/work/", "studio": "studio/",
@@ -485,11 +517,14 @@ def render_page(text, locale, surface, messages, config, work=None, profile="pre
         changes = {
             "home": {"images/": "../images/", "external-links.js": "../external-links.js",
                      "i18n/": "../i18n/", "blog/": "../blog/", "site-nav.": "../site-nav.",
-                     "music/images/": "../music/images/"},
+                     "music/images/": "../music/images/", "music/freshness.js": "../music/freshness.js",
+                     "new-song.js": "../new-song.js"},
             "catalog": {"catalog.css": "../../music/catalog.css", "catalog.js": "../../music/catalog.js",
+                        "freshness.js": "../../music/freshness.js",
                         "../images/": "../../images/", "../external-links.js": "../../external-links.js",
                         "../i18n/": "../../i18n/", "../site-nav.": "../../site-nav."},
             "work": {"../catalog.css": "../../../music/catalog.css", "work.css": "../../../music/work/work.css",
+                      "../freshness.js": "../../../music/freshness.js",
                       "work.js": "../../../music/work/work.js", "../../external-links.js": "../../../external-links.js",
                       "../../images/": "../../../images/", "../../i18n/": "../../../i18n/",
                       "../../site-nav.": "../../../site-nav."},
