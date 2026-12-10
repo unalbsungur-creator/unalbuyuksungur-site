@@ -282,7 +282,7 @@
     "privacy.title": "Datenschutz | Ünal Büyüksungur",
     "privacy.meta": "Datenschutzhinweise für Ünal Büyüksungur Digital World.",
     "privacy.p1": "Diese Website enthält keine Formulare, die personenbezogene Daten erfassen. Sie verwendet keine Cookies oder Analysedienste.",
-    "privacy.p2": "Ihre Spracheinstellung wird nur in Ihrem Browser (localStorage) gespeichert und nicht an den Server übermittelt.",
+    "privacy.p2": "Ihre Spracheinstellung wird nur in Ihrem Browser (localStorage) gespeichert und nicht an den Server übermittelt. Wenn Sie die Hinweisleiste zu neuen Songs auf der Startseite schließen, wird diese Auswahl nur in Ihrem Browser gespeichert; sie wird nicht an unseren Server gesendet und nicht zu Ihrer Identifizierung verwendet.",
     "privacy.p3": "Auf den Werkseiten und den Seiten des Musikstudios werden YouTube-Videos erst geladen, wenn Sie auf Abspielen drücken; sobald Sie ein Video abspielen, gelten die Datenschutzregeln von YouTube (youtube-nocookie.com). Die Perspective-Seite lädt Schriften von Google Fonts. Für eingebettete YouTube-Inhalte und externe Links (Spotify, Apple Music, Instagram, Shopier, Etsy, Blogspot usw.) gelten deren eigene Datenschutzrichtlinien.",
     "privacy.contact": "Kontakt",
     "privacy.contact1": "Sie erreichen mich über",

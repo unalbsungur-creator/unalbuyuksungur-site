@@ -402,6 +402,13 @@ class MultilingualTests(unittest.TestCase):
         relations = {frozenset((r["source"], r["target"])) for r in CATALOG["relations"] if r["type"] == "adaptation"}
         self.assertLessEqual({frozenset(("w-0075", "w-0080")), frozenset(("w-0075", "w-0081"))}, relations)
 
+    def test_privacy_mentions_new_song_bar_preference(self):
+        """Görev 254: gizlilik sayfası üç dilde duyuru şeridini kapatma tercihinden söz eder."""
+        for path, sentence in (("v2/privacy/index.html", "Ana sayfadaki yeni şarkı duyurusunu kapatırsanız, bu tercih yalnızca tarayıcınızda saklanır; sunucumuza gönderilmez ve sizi tanımlamak için kullanılmaz."),
+                               ("v2/en/privacy/index.html", "If you close the new-song announcement on the home page, this choice is stored only in your browser; it is not sent to our server and is not used to identify you."),
+                               ("v2/de/privacy/index.html", "Wenn Sie die Hinweisleiste zu neuen Songs auf der Startseite schließen, wird diese Auswahl nur in Ihrem Browser gespeichert; sie wird nicht an unseren Server gesendet und nicht zu Ihrer Identifizierung verwendet.")):
+            self.assertIn(sentence, self.pages[path].decode("utf-8"), path)
+
     def test_gorev_252_telve(self):
         """Görev 252: Telve üç dilde üretilir; videolu, söz ve hikâye dolu, "Yakında" rozeti kuralına girmez."""
         work = next(w for w in CATALOG["works"] if w["id"] == "w-0082")

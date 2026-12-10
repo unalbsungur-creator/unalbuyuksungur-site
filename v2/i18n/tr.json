@@ -282,7 +282,7 @@
     "privacy.title": "Gizlilik | Ünal Büyüksungur",
     "privacy.meta": "Ünal Büyüksungur Digital World gizlilik bilgisi.",
     "privacy.p1": "Bu sitede kişisel veri toplayan bir form bulunmaz. Site çerez ya da analiz (analytics) aracı kullanmaz.",
-    "privacy.p2": "Dil tercihiniz yalnızca tarayıcınızda (localStorage) saklanır; sunucuya gönderilmez.",
+    "privacy.p2": "Dil tercihiniz yalnızca tarayıcınızda (localStorage) saklanır; sunucuya gönderilmez. Ana sayfadaki yeni şarkı duyurusunu kapatırsanız, bu tercih yalnızca tarayıcınızda saklanır; sunucumuza gönderilmez ve sizi tanımlamak için kullanılmaz.",
     "privacy.p3": "Eser sayfalarında ve Müzik Stüdyosu sayfalarında YouTube videoları, siz oynat düğmesine basana kadar yüklenmez; oynattığınızda YouTube'un (youtube-nocookie.com) gizlilik kuralları geçerli olur. Perspective sayfası yazı tiplerini Google Fonts'tan yükler. Gömülü YouTube içerikleri ve dış bağlantılar (Spotify, Apple Music, Instagram, Shopier, Etsy, Blogspot vb.) kendi gizlilik politikalarına tabidir.",
     "privacy.contact": "İletişim",
     "privacy.contact1": "İletişim için",
