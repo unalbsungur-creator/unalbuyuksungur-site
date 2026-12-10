@@ -170,6 +170,7 @@ class CatalogVideoTests(unittest.TestCase):
             "w-0073": ["0nUCctcTVk8"], "w-0078": ["E-Xb6dutaFc"], "w-0072": ["f0GQQ_X0QMY"],
             "w-0074": ["Z3RikkbpQUM"], "w-0075": ["2CUqXnjGJ6A", "gV8eQxtqb6g"],
             "w-0080": ["GCt5jw8-AY8", "yP1fETMk4Cc"], "w-0081": ["5LjMSIcekCY", "Wgwx9GLASsQ"],
+            "w-0082": ["Ae3IyHSuUNk"],  # Görev 252: Telve
         }
         self.assertEqual({wid: list(ids) for wid, ids in RELEASED_VIDEOS.items()}, expected)
         for wid, ids in expected.items():
@@ -181,7 +182,7 @@ class CatalogVideoTests(unittest.TestCase):
         self.assertEqual(video_problems(RECORDINGS), [])
 
     def test_counts_preserved(self):
-        self.assertEqual((len(WORKS), len(RECORDINGS), len(CATALOG["covers"])), (81, 81, 81))  # Görev 236
+        self.assertEqual((len(WORKS), len(RECORDINGS), len(CATALOG["covers"])), (82, 82, 82))  # Görev 236
 
     def test_galatasaray_marsi_goes_to_sonsuza_kadar(self):
         _, vid, wid, rid = by_order(7)
@@ -223,7 +224,7 @@ class ContentIntegrityTests(unittest.TestCase):
 
     def test_cover_webp_hashes(self):
         images = [image for cover in CATALOG["covers"] for image in cover["webImages"]]
-        self.assertEqual(len(images), 243)  # Görev 236
+        self.assertEqual(len(images), 246)  # Görev 236
         for image in images:
             self.assertEqual(hashlib.sha256((MUSIC_ROOT / image["path"]).read_bytes()).hexdigest(), image["sha256"], image["path"])
 

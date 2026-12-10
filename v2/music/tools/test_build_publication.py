@@ -114,17 +114,17 @@ class BuildPublicationTests(unittest.TestCase):
     def test_output_is_exactly_the_allowlist(self):
         manifest = self.build()
         web = expected_web_files()
-        self.assertEqual(len(web), 451)  # Görev 242: proje görselleri 6 -> 7;  # Görev 236: +30 WebP. V1 favicon, V2 favicon ile aynı paket yoluna düşer (alias)
-        self.assertEqual(len(PAGES), 81)  # Görev 236: +10 "Yakında" eser
+        self.assertEqual(len(web), 456)  # Görev 242: proje görselleri 6 -> 7;  # Görev 236: +30 WebP. V1 favicon, V2 favicon ile aynı paket yoluna düşer (alias)
+        self.assertEqual(len(PAGES), 82)  # Görev 236: +10 "Yakında" eser
         generated = {"_headers", "_redirects", "robots.txt"}
         self.assertEqual(set(self.tree()), published(web) | published(ALL_PAGES) | generated)
-        self.assertEqual(len(self.tree()), 722)  # Görev 242: +1 proje görseli; Görev 240: + video sayfası (TR/EN/DE)
+        self.assertEqual(len(self.tree()), 730)  # Görev 242: +1 proje görseli; Görev 240: + video sayfası (TR/EN/DE)
         self.assertEqual([n for n in self.tree() if n.startswith(("v2/", "legacy/"))], [])
-        self.assertEqual((manifest["webFiles"], manifest["copiedFiles"], manifest["renderedPages"]), (719, 450, 269))
-        self.assertEqual(manifest["totalOutputFiles"], 722)
+        self.assertEqual((manifest["webFiles"], manifest["copiedFiles"], manifest["renderedPages"]), (727, 455, 272))
+        self.assertEqual(manifest["totalOutputFiles"], 730)
         self.assertEqual(manifest["profile"], "preview")
-        self.assertEqual(manifest["groups"], {"site": 39, "data": 2, "lyrics": 77, "stories": 77, "webp": 243,
-                                               "legacyImages": 12, "pages": 269})
+        self.assertEqual(manifest["groups"], {"site": 39, "data": 2, "lyrics": 78, "stories": 78, "webp": 246,
+                                               "legacyImages": 12, "pages": 272})
         self.assertEqual([(a["path"], a["source"], a["sameAs"]) for a in manifest["aliases"]],
                          [("images/favicon.jpg.jpeg", "v2/legacy/v1-images/favicon.jpg.jpeg",
                            "v2/images/favicon.jpg.jpeg")])
@@ -215,7 +215,7 @@ class BuildPublicationTests(unittest.TestCase):
     def test_output_bytes_identical_to_source(self):
         manifest = self.build()
         tree = self.tree()
-        self.assertEqual(len(manifest["files"]), 450)
+        self.assertEqual(len(manifest["files"]), 455)
         self.assertEqual(tree["images/favicon.jpg.jpeg"], (REPO / "images/favicon.jpg.jpeg").read_bytes())
         for entry in manifest["files"]:
             source = (REPO / entry["source"]).read_bytes()
@@ -286,9 +286,9 @@ class BuildPublicationTests(unittest.TestCase):
     def test_catalog_and_page_references_resolve(self):
         self.build()
         names = set(self.tree())
-        self.assertEqual(len(CATALOG["works"]), 81)  # Görev 236: +10 "Yakında" (söz/hikâye yok)
-        self.assertEqual(len(CATALOG["recordings"]), 81)
-        self.assertEqual(len(CATALOG["covers"]), 81)
+        self.assertEqual(len(CATALOG["works"]), 82)  # Görev 236: +10 "Yakında" (söz/hikâye yok)
+        self.assertEqual(len(CATALOG["recordings"]), 82)
+        self.assertEqual(len(CATALOG["covers"]), 82)
         for work in CATALOG["works"]:
             for key in ("lyrics", "story"):
                 if work[key]["status"] != "published":
@@ -329,7 +329,7 @@ class BuildPublicationTests(unittest.TestCase):
         """Görev 220: ana alan adında noindex yok (yalnız pages.dev), robots/sitemap üretilir, URL'ler köktedir."""
         manifest = self.build(profile="production")
         tree = self.tree()
-        self.assertEqual((manifest["profile"], manifest["totalOutputFiles"]), ("production", 723))  # Görev 236: +30 WebP, +30 eser sayfası
+        self.assertEqual((manifest["profile"], manifest["totalOutputFiles"]), ("production", 731))  # Görev 236: +30 WebP, +30 eser sayfası
         headers = tree["_headers"].decode("utf-8")
         self.assertTrue(headers.startswith(bp.MARKER + "\n"))
         self.assertIn("https://unalbuyuksungur-v2.pages.dev/*\n  X-Robots-Tag: noindex\n", headers)
@@ -510,12 +510,12 @@ class BuildPublicationTests(unittest.TestCase):
 
     def test_cli_exit_codes(self):
         run = [sys.executable, "-I", str(SCRIPT), "--root", str(self.root), "--out", "_site"]
-        ok = subprocess.run(run + ["--expect-count", "719"], capture_output=True, text=True, encoding="utf-8")
+        ok = subprocess.run(run + ["--expect-count", "727"], capture_output=True, text=True, encoding="utf-8")
         self.assertEqual(ok.returncode, 0, ok.stderr)
-        self.assertIn("450/450", ok.stdout)
-        self.assertIn("üretilen sayfa 269 (preview)", ok.stdout)
+        self.assertIn("455/455", ok.stdout)
+        self.assertIn("üretilen sayfa 272 (preview)", ok.stdout)
         manifest = json.loads((self.root / "_site-manifest.json").read_text(encoding="utf-8"))
-        self.assertEqual(manifest["totalOutputFiles"], 722)
+        self.assertEqual(manifest["totalOutputFiles"], 730)
         bad = subprocess.run(run + ["--profile", "staging"], capture_output=True, text=True, encoding="utf-8")
         self.assertEqual(bad.returncode, 2)  # argparse: geçersiz profil seçimi
         (self.root / "v2/music/catalog.css").unlink()

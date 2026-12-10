@@ -52,11 +52,11 @@ class MultilingualTests(unittest.TestCase):
 
     def test_static_locales_and_metadata(self):
         ids = {w["id"] for w in CATALOG["works"]}
-        self.assertEqual(len(ids), 81)  # Görev 236: 68 + 10 "Yakında"
+        self.assertEqual(len(ids), 82)  # Görev 236: 68 + 10 "Yakında"
         # Turkish: 81 works + 4 rendered shells (Görev 220; privacy since Görev 231) + 4 Turkish-only pages
         # (Görev 221: blog, posts) + 5 draft legal pages (Görev 226); EN/DE: 81 works + 5 shells each.
         # Görev 240: + video sayfası (TR/EN/DE).
-        self.assertEqual(len(self.pages), 269)  # Görev 246: +3 eser × 3 dil
+        self.assertEqual(len(self.pages), 272)  # Görev 252: +1 eser × 3 dil
         for locale in ("en", "de"):
             home = self.pages[f"v2/{locale}/index.html"].decode("utf-8")
             catalog = self.pages[f"v2/{locale}/music/index.html"].decode("utf-8")
@@ -401,6 +401,19 @@ class MultilingualTests(unittest.TestCase):
                 self.assertTrue(text.strip() and not text.startswith(("Hikayesi", "Story", "Geschichte")), wid)
         relations = {frozenset((r["source"], r["target"])) for r in CATALOG["relations"] if r["type"] == "adaptation"}
         self.assertLessEqual({frozenset(("w-0075", "w-0080")), frozenset(("w-0075", "w-0081"))}, relations)
+
+    def test_gorev_252_telve(self):
+        """Görev 252: Telve üç dilde üretilir; videolu, söz ve hikâye dolu, "Yakında" rozeti kuralına girmez."""
+        work = next(w for w in CATALOG["works"] if w["id"] == "w-0082")
+        recording = next(r for r in CATALOG["recordings"] if r["workId"] == "w-0082")
+        self.assertEqual((work["title"], work["slug"], work["language"], work["releaseStatus"]), ("Telve", "telve", "tr", "unknown"))
+        self.assertEqual([v["videoId"] for v in recording["videos"]], ["Ae3IyHSuUNk"])
+        for field in ("lyrics", "story"):
+            self.assertEqual(work[field]["status"], "published")
+            self.assertTrue((ROOT / "v2/music" / work[field]["file"]).read_text(encoding="utf-8").strip())
+        for prefix, phrase in (("", "video klibi"), ("en/", "music video"), ("de/", "Musikvideo")):
+            page = self.pages[f"v2/{prefix}music/work/w-0082.html"].decode("utf-8")
+            self.assertIn(phrase, re.search(r'<meta name="description" content="([^"]*)"', page).group(1), prefix)
 
     def test_meta_description_mentions_video_only_with_video(self):
         """Görev 247: eser açıklamasında video ifadesi videosu olan eserde (Görev 249'dan beri 13 yeni eser dahil)."""
@@ -754,7 +767,7 @@ class MultilingualTests(unittest.TestCase):
     def test_work_creative_content_unchanged(self):
         ids = {w["id"]: w for w in CATALOG["works"]}
         videos = [r["videos"][0]["videoId"] for r in CATALOG["recordings"] if "videos" in r]
-        self.assertEqual((len(ids), len(videos), len(set(videos))), (81, 81, 81))  # Görev 249: hepsinde ana video
+        self.assertEqual((len(ids), len(videos), len(set(videos))), (82, 82, 82))  # Görev 249: hepsinde ana video
         for work_id, work in ids.items():
             for locale in ("tr", "en", "de"):
                 prefix = "" if locale == "tr" else locale + "/"

@@ -62,7 +62,7 @@ class WorkRecordingTests(unittest.TestCase):
             self.assertTrue(text.endswith("\n") and not text.endswith("\n\n") and not text.startswith("\n"), name)
 
     def test_every_work_has_exactly_one_recording(self):
-        self.assertEqual((len(WORKS), len(RECORDINGS)), (81, 81))  # Görev 236: +10 "Yakında"
+        self.assertEqual((len(WORKS), len(RECORDINGS)), (82, 82))  # Görev 236: +10 "Yakında"
         for work_id in WORKS:
             self.assertEqual(len(recordings_of(work_id)), 1, work_id)
         for recording in RECORDINGS.values():

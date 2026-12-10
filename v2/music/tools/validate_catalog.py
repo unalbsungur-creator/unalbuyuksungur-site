@@ -123,7 +123,7 @@ ID_BASELINE = (
 )
 BASELINE_WORK_COUNT = 68
 # Görev 236: arşive 10 yeni kapak eklendi (w/r/c-0069 … 0078, "Yakında" durumunda); arşivdeki toplam kapak sayısı.
-ARCHIVE_COVER_COUNT = 81
+ARCHIVE_COVER_COUNT = 82
 
 
 # --- Dosya yardımcıları ------------------------------------------------------

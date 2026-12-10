@@ -170,6 +170,8 @@ COMING_SOON = {
     "w-0079": ("Gıybet", "giybet", "tr"),
     "w-0080": ("Next Point TR (Deutsch)", "next-point-tr-deutsch", "de"),
     "w-0081": ("Next Point TR (English)", "next-point-tr-english", "en"),
+    # Görev 252: yeni eser (kapak + söz + hikâye + video).
+    "w-0082": ("Telve", "telve", "tr"),
 }
 # Görev 246: söz ve hikâyesi yayımlanan "Yakında" eserleri (10 mevcut + 3 yeni = tümü); dosya içeriği CONTENT_SHA256'da sabitlenir.
 CONTENT_ADDED = tuple(COMING_SOON)
@@ -209,7 +211,7 @@ BLANK_COLLAPSED = (
     "content/lyrics/w-0060.txt",
     "content/lyrics/w-0063.txt",
 )
-COMING_SOON_UPDATED_AT = "2026-11-27"
+COMING_SOON_UPDATED_AT = "2026-12-10"
 # Görev 249: bu 13 eserin videoları yayımlandı (sahip onaylı kimlikler). eser -> videolar; sıra önemli: ilki ana
 # videodur. releaseStatus videolu diğer 68 eserle aynı ("unknown"); "Yakında yayında" rozeti video ile kalkar.
 RELEASED_VIDEOS = {
@@ -226,6 +228,7 @@ RELEASED_VIDEOS = {
     "w-0079": ("4-QF9T_Es-0",),
     "w-0080": ("GCt5jw8-AY8", "yP1fETMk4Cc"),
     "w-0081": ("5LjMSIcekCY", "Wgwx9GLASsQ"),
+    "w-0082": ("Ae3IyHSuUNk",),  # Görev 252: Telve
 }
 # Görev 249: sahibin yeniden yazdığı hikâye (Görev 21 manifest özeti eski metne aittir; yeni özet CONTENT_SHA256'da).
 STORY_REWRITTEN = ("content/stories/w-0024.txt",)
@@ -409,6 +412,8 @@ CONTENT_SHA256 = {
     "content/stories/w-0080.txt": "c1338d0c58c48b4d20587dadccc90666ff82222faf109d80ff07ca48c8f4a1da",
     "content/lyrics/w-0081.txt": "3ed470ca8926652a5ccd502407b22a6ce413b5d8443344a29737d8616e478c50",
     "content/stories/w-0081.txt": "3d65bb309204adb93390a1ee151e2a66969b8a0a4689c970d83fb07c3b30f885",
+    "content/lyrics/w-0082.txt": "83db5dedb22bbef262e3e9dbd045f6770e9a8bbbf3dbe7e70f2cfbf499c63b89",
+    "content/stories/w-0082.txt": "c2bfe6ffcd2986f1d2893353c10275ed7d8b38e3264f8a75b32bc4f5bdd27acb",
 }
 
 
@@ -473,7 +478,7 @@ def apply_later_decisions(data):
 
 
 def add_coming_soon(data, catalog):
-    """Görev 236/246/249: 13 yeni eseri ve kaydını (videolarıyla) kararlardan üretir. Kapak kayıtları (kaynak SHA-256, WebP)
+    """Görev 236/246/249/252: 14 yeni eseri ve kaydını (videolarıyla) kararlardan üretir. Kapak kayıtları (kaynak SHA-256, WebP)
     validate_catalog'da arşiv dosyasıyla doğrulanır (16, 19, 24, 26); burada yalnız güncel katalogdan alınır."""
     data = json.loads(json.dumps(data))
     covers = {c["id"]: c for c in catalog["covers"]}
@@ -503,8 +508,8 @@ def repo_checks(report, catalog):
     recordings = {r["id"]: r for r in catalog["recordings"]}
     covers = {c["id"]: c for c in catalog["covers"]}
 
-    counts = {"Work": (len(works), 81), "Recording": (len(recordings), 81), "CoverAsset": (len(covers), 81)}
-    report.check("Katalog: 81 Work, 81 Recording, 81 CoverAsset (68 + Görev 236'da 10 + Görev 246'da 3 yeni)",
+    counts = {"Work": (len(works), 82), "Recording": (len(recordings), 82), "CoverAsset": (len(covers), 82)}
+    report.check("Katalog: 82 Work, 82 Recording, 82 CoverAsset (68 + Görev 236'da 10 + Görev 246'da 3 + Görev 252'de 1 yeni)",
                  [f"{k}: {got} (beklenen {want})" for k, (got, want) in counts.items() if got != want])
 
     problems = []
@@ -526,7 +531,7 @@ def repo_checks(report, catalog):
     for js in (MUSIC_ROOT / "work" / "work.js", MUSIC_ROOT / "catalog.js"):
         if "DEFAULT_RECORDINGS" in js.read_text(encoding="utf-8"):
             problems.append(f"{js.name}: tek kayıtlı eserlerde DEFAULT_RECORDINGS gereksiz")
-    report.check("Eser–kayıt: 81 eserin her birinde tam 1 kayıt; ayrılan 8 eser doğru kayıt, başlık ve slug'da", problems)
+    report.check("Eser–kayıt: 82 eserin her birinde tam 1 kayıt; ayrılan 8 eser doğru kayıt, başlık ve slug'da", problems)
 
     problems = []
     for wid, work in works.items():
@@ -560,7 +565,7 @@ def repo_checks(report, catalog):
             problems.append(f"{rid}: dinleme bağlantısı henüz yok olmalı; kayda özel söz olmamalı")
         if covers[cid]["sourceFileName"] != f"{title}.jpg":
             problems.append(f"{cid}: kaynak kapak {covers[cid]['sourceFileName']!r}")
-    report.check("Görev 236/246/249: 13 yeni eser — kapak + söz + hikâye; tür/tarih/dinleme bağlantısı boş", problems)
+    report.check("Görev 236/246/249/252: 14 yeni eser — kapak + söz + hikâye; tür/tarih/dinleme bağlantısı boş", problems)
 
     referenced = {w[f]["file"] for w in works.values() for f in ("lyrics", "story") if w[f]["file"]}
     on_disk = {p.relative_to(MUSIC_ROOT).as_posix() for p in (MUSIC_ROOT / "content").rglob("*") if p.is_file()}
@@ -572,10 +577,10 @@ def repo_checks(report, catalog):
     problems += [f"emekli dosya yok veya değişmiş: {f}" for f, h in RETIRED_CONTENT.items()
                  if f not in on_disk or sha256(MUSIC_ROOT / f) != h]
     problems += [f"geçersiz yol: {f}" for f in sorted(on_disk) if not CONTENT_PATH.match(f)]
-    if (len(lyrics), len(stories), len(referenced)) != (79, 77, 154):
+    if (len(lyrics), len(stories), len(referenced)) != (80, 78, 156):
         problems.append(f"{len(lyrics)} söz / {len(stories)} hikâye dosyası, {len(referenced)} bağlı dosya "
-                        "(beklenen 79 / 77, 154)")
-    report.check("content/: 79 söz + 77 hikâye dosyası; 154'ü bağlı, 2 eski versiyon sözü değişmeden duruyor", problems)
+                        "(beklenen 80 / 78, 156)")
+    report.check("content/: 80 söz + 78 hikâye dosyası; 156'sı bağlı, 2 eski versiyon sözü değişmeden duruyor", problems)
 
     problems = []
     for f in sorted(on_disk):
@@ -595,7 +600,7 @@ def repo_checks(report, catalog):
     problems = [f"{f}: değişmiş" for f, h in CONTENT_SHA256.items() if (MUSIC_ROOT / f).is_file() and sha256(MUSIC_ROOT / f) != h]
     problems += [f"{f}: tabloda yok" for f in sorted(on_disk - set(CONTENT_SHA256))]
     problems += [f"{f}: dosya yok" for f in sorted(set(CONTENT_SHA256) - on_disk)]
-    report.check("156 onaylı söz/hikâye dosyası bayt bayt aynı (SHA-256)", problems)
+    report.check("158 onaylı söz/hikâye dosyası bayt bayt aynı (SHA-256)", problems)
 
     def text(f):
         return (MUSIC_ROOT / f).read_text(encoding="utf-8")
@@ -625,9 +630,9 @@ def repo_checks(report, catalog):
         head = (MUSIC_ROOT / p).read_bytes()[:12]
         if head[:4] != b"RIFF" or head[8:12] != b"WEBP":
             problems.append(f"{p}: WebP başlığı yok")
-    if len(images) != 243:
-        problems.append(f"{len(images)} WebP (beklenen 243)")
-    report.check("243 WebP geçerli ve kapaklarda referanslı; her kaydın kendi kapağı var", problems)
+    if len(images) != 246:
+        problems.append(f"{len(images)} WebP (beklenen 246)")
+    report.check("246 WebP geçerli ve kapaklarda referanslı; her kaydın kendi kapağı var", problems)
 
     ids = [o["id"] for o in catalog["openIssues"]]
     problems = [] if ids == EXPECTED_OPEN_ISSUES else [f"açık konular: {ids}"]

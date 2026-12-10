@@ -119,10 +119,10 @@ class ExternalLinksTests(unittest.TestCase):
 
     def test_preserved_catalog_invariants(self):
         catalog = (ROOT / "v2/music/data/catalog.json").read_text(encoding="utf-8")
-        # Görev 249: 13 eserin videoları eklendi (3'ünde ikişer): 68 + 16.
-        self.assertEqual(len(re.findall(r'"id": "w-\d{4}"', catalog)), 81)
-        self.assertEqual(len(re.findall(r'"id": "r-\d{4}"', catalog)), 81)
-        self.assertEqual(len(re.findall(r'"videoId": "[A-Za-z0-9_-]{11}"', catalog)), 84)
+        # Görev 249: 13 eserin videoları eklendi (3'ünde ikişer): 68 + 16. Görev 252: +1 (Telve).
+        self.assertEqual(len(re.findall(r'"id": "w-\d{4}"', catalog)), 82)
+        self.assertEqual(len(re.findall(r'"id": "r-\d{4}"', catalog)), 82)
+        self.assertEqual(len(re.findall(r'"videoId": "[A-Za-z0-9_-]{11}"', catalog)), 85)
 
 
 if __name__ == "__main__":

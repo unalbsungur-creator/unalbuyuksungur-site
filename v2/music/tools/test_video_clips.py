@@ -53,7 +53,7 @@ def codes(problems):
 
 class CatalogVideoTests(unittest.TestCase):
     def test_counts_preserved(self):
-        self.assertEqual((len(WORKS), len(RECORDINGS), len(CATALOG["covers"])), (81, 81, 81))  # Görev 236
+        self.assertEqual((len(WORKS), len(RECORDINGS), len(CATALOG["covers"])), (82, 82, 82))  # Görev 236
 
     def test_first_video_on_cok_sevince_insani_recording(self):
         work = WORKS["w-0025"]

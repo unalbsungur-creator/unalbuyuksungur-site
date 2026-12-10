@@ -1,7 +1,7 @@
 {
   "$schema": "./schema.json",
   "catalogVersion": 1,
-  "updatedAt": "2026-11-27",
+  "updatedAt": "2026-12-10",
   "artist": "Ünal Büyüksungur",
   "source": {
     "coversDir": "UNAL_MUSIC_ARCHIVE/covers",
@@ -1384,6 +1384,23 @@
       "story": {
         "status": "published",
         "file": "content/stories/w-0081.txt"
+      }
+    },
+    {
+      "id": "w-0082",
+      "title": "Telve",
+      "titleStatus": "confirmed",
+      "workingTitle": null,
+      "slug": "telve",
+      "language": "tr",
+      "releaseStatus": "unknown",
+      "lyrics": {
+        "status": "published",
+        "file": "content/lyrics/w-0082.txt"
+      },
+      "story": {
+        "status": "published",
+        "file": "content/stories/w-0082.txt"
       }
     }
   ],
@@ -3355,6 +3372,30 @@
         {
           "provider": "youtube",
           "videoId": "Wgwx9GLASsQ",
+          "videoType": "official-music-video"
+        }
+      ]
+    },
+    {
+      "id": "r-0082",
+      "workId": "w-0082",
+      "title": "Telve",
+      "versionLabel": null,
+      "genres": [],
+      "isOriginal": null,
+      "coverId": "c-0082",
+      "releaseDate": null,
+      "links": {
+        "spotify": null,
+        "youtube": null,
+        "youtubeMusic": null,
+        "appleMusic": null,
+        "other": []
+      },
+      "videos": [
+        {
+          "provider": "youtube",
+          "videoId": "Ae3IyHSuUNk",
           "videoType": "official-music-video"
         }
       ]
@@ -6193,6 +6234,41 @@
           "height": 1200,
           "bytes": 279000,
           "sha256": "1ab278b62cb3b7346c84ae3f6f9516aeeaab45582588599b33dbf21304c400f3"
+        }
+      ]
+    },
+    {
+      "id": "c-0082",
+      "sourceFileName": "Telve.jpg",
+      "format": "jpeg",
+      "width": 3000,
+      "height": 3000,
+      "bytes": 1529778,
+      "sha256": "694ae525fdabdeedca8759fcb3e67e688faca47a5b9cea6dad1d8ddee7a770af",
+      "webImages": [
+        {
+          "path": "images/c-0082-400.webp",
+          "format": "webp",
+          "width": 400,
+          "height": 400,
+          "bytes": 34624,
+          "sha256": "e95df039d7239af64d6c47807235ce51da0f061caa0ce2cb1f11d114ad805463"
+        },
+        {
+          "path": "images/c-0082-800.webp",
+          "format": "webp",
+          "width": 800,
+          "height": 800,
+          "bytes": 106352,
+          "sha256": "3b138753aacf6ba19c6de17c41949e447bd9ffba02e39f7d5a6d7a65e9988221"
+        },
+        {
+          "path": "images/c-0082-1200.webp",
+          "format": "webp",
+          "width": 1200,
+          "height": 1200,
+          "bytes": 189872,
+          "sha256": "0ee511e46cacf78dea1edc447737497aa4df32332201c13a357f4c60a6e59b96"
         }
       ]
     }
