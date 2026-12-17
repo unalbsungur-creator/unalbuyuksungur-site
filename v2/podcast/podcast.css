@@ -11,6 +11,17 @@
     display: none;
 }
 
+.podcast-series {
+    margin: 0 0 4px;
+    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.work-grid > li[hidden] {
+    display: none;
+}
+
 .work-cover.podcast-cover {
     aspect-ratio: 16 / 9;
 }

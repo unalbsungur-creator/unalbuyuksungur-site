@@ -1,4 +1,4 @@
-/* Görev 255: Podcast — sıralama (freshness.js) ve tıkla-yükle YouTube paneli. Kartlar build sırasında üretilir;
+/* Görev 255–256: Podcast — seri filtresi, sıralama (freshness.js) ve tıkla-yükle YouTube paneli. Kartlar build sırasında üretilir;
    panel açılmadan YouTube'a hiçbir istek gitmez. JavaScript yoksa kart bağlantısı YouTube'a gider. */
 (function () {
     "use strict";
@@ -6,26 +6,57 @@
     var grid = document.getElementById("podcast-grid");
     var toolbar = document.getElementById("podcast-toolbar");
     var panel = document.getElementById("podcast-panel");
-    var locale = (window.UNAL_UI && window.UNAL_UI.locale) || "tr";
     var player = panel.querySelector('[data-panel="player"]');
+    var seriesFilter = document.getElementById("series-filter");
+    var sortFilter = document.getElementById("sort-filter");
     var opener = null;
 
+    // Kartlar sayfada seri sırasıyla gelir; "Seri sırası" bu ilk diziye döner.
     var episodes = Array.prototype.map.call(grid.children, function (item) {
         return { id: item.getAttribute("data-id"), title: item.querySelector(".work-open").textContent,
-                 addedAt: item.getAttribute("data-date"), node: item };
+                 series: item.getAttribute("data-series"), node: item };
     });
 
+    function press(group, chosen) {
+        group.querySelectorAll(".chip").forEach(function (chip) {
+            chip.setAttribute("aria-pressed", String(chip === chosen));
+        });
+    }
+
+    // Geçersiz ya da boş anahtar "Tümü" sayılır. Seçim ?seri= olarak adrese ve dil bağlantılarına yansır.
+    function showSeries(key) {
+        var chips = Array.prototype.slice.call(seriesFilter.querySelectorAll(".chip"));
+        var chosen = chips.filter(function (chip) { return chip.getAttribute("data-series") === key; })[0];
+        if (!chosen) { key = ""; chosen = chips[0]; }
+        episodes.forEach(function (episode) { episode.node.hidden = Boolean(key) && episode.series !== key; });
+        press(seriesFilter, chosen);
+
+        var params = new URLSearchParams(window.location.search);
+        if (key) params.set("seri", key);
+        else params.delete("seri");
+        var query = params.toString();
+        window.history.replaceState(null, "", window.location.pathname + (query ? "?" + query : "") + window.location.hash);
+        if (window.UNAL_UI) {
+            document.querySelectorAll(".language-switcher a[data-locale]").forEach(function (link) {
+                link.href = window.UNAL_UI.destination(link.getAttribute("data-locale"));
+            });
+        }
+    }
+
     toolbar.hidden = false;
-    toolbar.addEventListener("click", function (event) {
+    seriesFilter.addEventListener("click", function (event) {
+        var chip = event.target.closest(".chip");
+        if (chip) showSeries(chip.getAttribute("data-series"));
+    });
+    sortFilter.addEventListener("click", function (event) {
         var chip = event.target.closest(".chip");
         if (!chip) return;
-        window.UNAL_FRESH.sortWorks(episodes, chip.getAttribute("data-sort"), locale).forEach(function (episode) {
-            grid.appendChild(episode.node);
-        });
-        toolbar.querySelectorAll(".chip").forEach(function (other) {
-            other.setAttribute("aria-pressed", String(other === chip));
-        });
+        // A–Z her dilde Türkçe harf sırasıyla, bölüm adına göre.
+        var ordered = chip.getAttribute("data-sort") === "az" ? window.UNAL_FRESH.sortWorks(episodes, "az", "tr") : episodes;
+        ordered.forEach(function (episode) { grid.appendChild(episode.node); });
+        press(sortFilter, chip);
     });
+    showSeries(new URLSearchParams(window.location.search).get("seri") || "");
 
     grid.addEventListener("click", function (event) {
         var link = event.target.closest(".work-open");
@@ -36,14 +67,17 @@
         opener = link;
 
         var card = link.closest("li");
-        panel.querySelector("h2").textContent = link.textContent;
+        var heading = panel.querySelector("h2");
+        var name = card.querySelector(".podcast-series").textContent + " — " + link.textContent;
+        heading.textContent = name;
+        heading.lang = card.querySelector(".podcast-series").lang;
         panel.querySelector('[data-panel="meta"]').innerHTML = card.querySelector(".work-meta").innerHTML;
         panel.querySelector('[data-panel="summary"]').textContent = card.querySelector(".podcast-summary").textContent;
         panel.querySelector('[data-panel="watch"]').href = link.href;
 
         var frame = document.createElement("iframe");
         frame.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&rel=0&playsinline=1";
-        frame.title = link.textContent + " (YouTube)";
+        frame.title = name + " (YouTube)";
         frame.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
         frame.referrerPolicy = "strict-origin-when-cross-origin";
         frame.allowFullscreen = true;

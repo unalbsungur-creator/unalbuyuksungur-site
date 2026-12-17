@@ -2,786 +2,879 @@
   {
     "id": "p-0001",
     "youtubeId": "gaGNw_96Yk0",
-    "title": "Hiçbir Şey Göründüğü Gibi Değildir / ELMA",
+    "youtubeTitle": "Hiçbir Şey Göründüğü Gibi Değildir / ELMA",
+    "series": "hicbir-sey",
+    "episodeTitle": "Elma",
+    "title": "Hiçbir Şey Göründüğü Gibi Değildir / Elma",
     "publishedAt": "2021-02-26",
     "duration": 45,
-    "summary": "Hiçbir Şey Göründüğü Gibi Değildir serisinden: önyargılarımızı ne kadar azaltırsak vicdanın o kadar rahat edeceği üzerine.",
+    "summary": "Önyargılarımızı ne kadar azaltırsak vicdanın o kadar rahat edeceği üzerine.",
     "webImages": [
       {
         "path": "thumbs/p-0001-400.webp",
         "width": 400,
         "height": 225,
         "format": "webp",
-        "bytes": 10730,
-        "sha256": "fd4f0da4697a7c45b4d7649b0cbf0d38780bc1232bc19d94f3776b3d3a60f513"
+        "bytes": 8928,
+        "sha256": "cddd12c62805f792f5aeccf80b72362401c6bae98cf55fc0abe4381feb5afe0f"
       },
       {
         "path": "thumbs/p-0001-800.webp",
         "width": 800,
         "height": 450,
         "format": "webp",
-        "bytes": 22966,
-        "sha256": "ad5f457453ac0b91589aa9488d4daeaccd647d8fe0b2fda4c7df9d0ac42c8330"
+        "bytes": 20322,
+        "sha256": "92f8ed6bf3368d81ad295ddca81c762e9951f1c371729ffb38f74481af2a44e0"
       }
     ]
   },
   {
     "id": "p-0002",
     "youtubeId": "ae52SDNrAD8",
+    "youtubeTitle": "Hiçbir Şey Göründüğü Gibi Değildir / Kusuru önce kendinde ara",
+    "series": "hicbir-sey",
+    "episodeTitle": "Kusuru önce kendinde ara",
     "title": "Hiçbir Şey Göründüğü Gibi Değildir / Kusuru önce kendinde ara",
     "publishedAt": "2021-02-28",
     "duration": 117,
-    "summary": "Hiçbir Şey Göründüğü Gibi Değildir serisinden: herkesin dünyayı değiştirmeyi düşünüp kendisini değiştirmeyi düşünmemesi üzerine.",
+    "summary": "Herkesin dünyayı değiştirmeyi düşünüp kendisini değiştirmeyi düşünmemesi üzerine.",
     "webImages": [
       {
         "path": "thumbs/p-0002-400.webp",
         "width": 400,
         "height": 225,
         "format": "webp",
-        "bytes": 10008,
-        "sha256": "c4fef5de5f7dc7d711dafb797edfacda4e3007067887d737db9b34b6603168b2"
+        "bytes": 10582,
+        "sha256": "81709f62dbf0ae4b429b1ba115fbfdbcdaccdacd35b9046c10c5e6d0d6c1c206"
       },
       {
         "path": "thumbs/p-0002-800.webp",
         "width": 800,
         "height": 450,
         "format": "webp",
-        "bytes": 24030,
-        "sha256": "422ee949b68863c857e91e8329a27e61438dbee840e27cb79ee016183b94400c"
+        "bytes": 25106,
+        "sha256": "e1f3f66c2c21c0ad9fb44be84ba8ed5be723a0af7bce9036659ffae1869ec489"
       }
     ]
   },
   {
     "id": "p-0003",
     "youtubeId": "aPLYUgYGLHQ",
+    "youtubeTitle": "Hiçbir Şey Göründüğü Gibi Değildir / Başkalarının fikirleri",
+    "series": "hicbir-sey",
+    "episodeTitle": "Başkalarının fikirleri",
     "title": "Hiçbir Şey Göründüğü Gibi Değildir / Başkalarının fikirleri",
     "publishedAt": "2021-02-28",
     "duration": 124,
-    "summary": "Hiçbir Şey Göründüğü Gibi Değildir serisinden: başkalarının fikirleri ve insanın kendini işine vermesi üzerine.",
+    "summary": "Başkalarının fikirleri ve insanın kendini işine vermesi üzerine.",
     "webImages": [
       {
         "path": "thumbs/p-0003-400.webp",
         "width": 400,
         "height": 225,
         "format": "webp",
-        "bytes": 9760,
-        "sha256": "bfad19daf9c6d60ae6f0ff30019cfa49f5faac972decfe71eed94ddb1f27e37c"
+        "bytes": 10428,
+        "sha256": "2984b04551f6d615f2ba5ceb4b89364cf8e29b1f761dc271cbad470e9b1ee5f8"
       },
       {
         "path": "thumbs/p-0003-800.webp",
         "width": 800,
         "height": 450,
         "format": "webp",
-        "bytes": 24142,
-        "sha256": "f62a863506600e919a9800bcb9fa24865d0de42412c71063992da08a04c584ea"
+        "bytes": 25590,
+        "sha256": "20e8d0bb0094c80436871da40688e5491eb2c11b0a1a4e3585da121e24621ddb"
       }
     ]
   },
   {
     "id": "p-0004",
     "youtubeId": "FncQLDI43C0",
+    "youtubeTitle": "Hiçbir Şey Göründüğü Gibi Değildir / Kavanoz",
+    "series": "hicbir-sey",
+    "episodeTitle": "Kavanoz",
     "title": "Hiçbir Şey Göründüğü Gibi Değildir / Kavanoz",
     "publishedAt": "2021-02-28",
     "duration": 159,
-    "summary": "Hiçbir Şey Göründüğü Gibi Değildir serisinden: hayatımızdaki önceliklerin önemi üzerine.",
+    "summary": "Hayatımızdaki önceliklerin önemi üzerine.",
     "webImages": [
       {
         "path": "thumbs/p-0004-400.webp",
         "width": 400,
         "height": 225,
         "format": "webp",
-        "bytes": 8320,
-        "sha256": "4ce552fcee8955e9c44e0cb4e93469c7f649fe8d19c783f60a5a6bd1f3f2d8f0"
+        "bytes": 8952,
+        "sha256": "72588ad84ba7f2b78d618d91385bd96b3635e5c571e5f450f3088acca7cc19ef"
       },
       {
         "path": "thumbs/p-0004-800.webp",
         "width": 800,
         "height": 450,
         "format": "webp",
-        "bytes": 20788,
-        "sha256": "53a441ef3330533c922be684c69adf202d166ea73ad6f7fd9faa43f99b7ffe67"
+        "bytes": 21890,
+        "sha256": "7c636e100b7bbd1daff01608698cf44bd837388d3f6a934b682f3178d2273662"
       }
     ]
   },
   {
     "id": "p-0005",
     "youtubeId": "JY0Auy8879A",
+    "youtubeTitle": "Hiçbir Şey Göründüğü Gibi Değildir / Mutluluk nedir ?",
+    "series": "hicbir-sey",
+    "episodeTitle": "Mutluluk nedir?",
     "title": "Hiçbir Şey Göründüğü Gibi Değildir / Mutluluk nedir?",
     "publishedAt": "2021-03-10",
     "duration": 94,
-    "summary": "Hiçbir Şey Göründüğü Gibi Değildir serisinden: mutluluğun, paylaştıkça insana gelen bir şey olması üzerine.",
+    "summary": "Mutluluğun, paylaştıkça insana gelen bir şey olması üzerine.",
     "webImages": [
       {
         "path": "thumbs/p-0005-400.webp",
         "width": 400,
         "height": 225,
         "format": "webp",
-        "bytes": 9964,
-        "sha256": "c169bf5a179ba6432c8d145a6f330ebf3b0cff94d0c93dc7537dc03102331f6d"
+        "bytes": 10654,
+        "sha256": "6aaf7e84508716c44a3160622e382926625ca7e4c2553679a1825e1b66e3c8d7"
       },
       {
         "path": "thumbs/p-0005-800.webp",
         "width": 800,
         "height": 450,
         "format": "webp",
-        "bytes": 24216,
-        "sha256": "ff26b4fcd4d20c22dfea0e6ffe70a0cd0f462bf370d854ced8c1d4f95424158d"
+        "bytes": 25388,
+        "sha256": "6b33de4401cae3ade2d56d8a3218edab86d62847383ebf5a1c31bcb6222c94bc"
       }
     ]
   },
   {
     "id": "p-0006",
     "youtubeId": "vaT8_jGDTAE",
+    "youtubeTitle": "Hiçbir Şey Göründüğü Gibi Değildir / Kıymet",
+    "series": "hicbir-sey",
+    "episodeTitle": "Kıymet",
     "title": "Hiçbir Şey Göründüğü Gibi Değildir / Kıymet",
     "publishedAt": "2021-03-10",
     "duration": 82,
-    "summary": "Hiçbir Şey Göründüğü Gibi Değildir serisinden: kıymet üzerine; “Sen biliyorsan yeter...”",
+    "summary": "Kıymet üzerine; “Sen biliyorsan yeter...”",
     "webImages": [
       {
         "path": "thumbs/p-0006-400.webp",
         "width": 400,
         "height": 225,
         "format": "webp",
-        "bytes": 8842,
-        "sha256": "90b2dec4d30478ea4422b103df13ddd7898968bcdaf71b55c681dcdb35db789f"
+        "bytes": 9446,
+        "sha256": "97a60d83c8c09a0b32595dd74f75f58ee504bfd10618ae9cd7845a642d8fb9e3"
       },
       {
         "path": "thumbs/p-0006-800.webp",
         "width": 800,
         "height": 450,
         "format": "webp",
-        "bytes": 21896,
-        "sha256": "63d8216470199e2e2bd12c579942f2fee419e88be07d08624494f54342d4075b"
+        "bytes": 23276,
+        "sha256": "cc57aea1a5d64adba6ec34257f84a4c4e88d6cfb0d932cb9595dfd304da192f5"
       }
     ]
   },
   {
     "id": "p-0007",
     "youtubeId": "VdxkPOcWVYc",
+    "youtubeTitle": "Hiçbir Şey Göründüğü Gibi Değildir / Denge",
+    "series": "hicbir-sey",
+    "episodeTitle": "Denge",
     "title": "Hiçbir Şey Göründüğü Gibi Değildir / Denge",
     "publishedAt": "2021-03-10",
     "duration": 114,
-    "summary": "Hiçbir Şey Göründüğü Gibi Değildir serisinden: insanın varlığının, başkaları olduğu için değerli olması üzerine.",
+    "summary": "İnsanın varlığının, başkaları olduğu için değerli olması üzerine.",
     "webImages": [
       {
         "path": "thumbs/p-0007-400.webp",
         "width": 400,
         "height": 225,
         "format": "webp",
-        "bytes": 8884,
-        "sha256": "8ca57137f3c91f5f56eb896efc2e0c39688144e138f067b3669cc98588a8475d"
+        "bytes": 9536,
+        "sha256": "3e89cbdfbd686eaeed225f5782c9304fcd5c797f7ba7dc37b53bef35ab94bd53"
       },
       {
         "path": "thumbs/p-0007-800.webp",
         "width": 800,
         "height": 450,
         "format": "webp",
-        "bytes": 21798,
-        "sha256": "96765ff5eb3edf5996d37c098a94ce703febd39577c3138db5867925ece93b74"
+        "bytes": 22934,
+        "sha256": "3fbbfd271db15c6e7321c5b52760b33445dfcae7f239cc72d06746b87bd32eac"
       }
     ]
   },
   {
     "id": "p-0008",
     "youtubeId": "rWS9HeRt8hw",
+    "youtubeTitle": "Hiçbir Şey Göründüğü Gibi Değildir / Korkular",
+    "series": "hicbir-sey",
+    "episodeTitle": "Korkular",
     "title": "Hiçbir Şey Göründüğü Gibi Değildir / Korkular",
     "publishedAt": "2021-03-10",
     "duration": 131,
-    "summary": "Hiçbir Şey Göründüğü Gibi Değildir serisinden: bilinmeyenden duyulan korku ve korkularla yüzleşmenin onları aşmanın en kısa yolu olması üzerine.",
+    "summary": "Bilinmeyenden duyulan korku ve korkularla yüzleşmenin onları aşmanın en kısa yolu olması üzerine.",
     "webImages": [
       {
         "path": "thumbs/p-0008-400.webp",
         "width": 400,
         "height": 225,
         "format": "webp",
-        "bytes": 9148,
-        "sha256": "a5ddd24bcaba632e71ce22b9a263796a873594d2fef85121006e862b6bf0036c"
+        "bytes": 9792,
+        "sha256": "e437557e2cce6485403dc112f1d33451ade9dae2d2442f8b7870c3428b8d660b"
       },
       {
         "path": "thumbs/p-0008-800.webp",
         "width": 800,
         "height": 450,
         "format": "webp",
-        "bytes": 22842,
-        "sha256": "bc7e54e229a707fc671fab99d836a31dde5ac219d5206daaa822ddb1aea4b9e8"
+        "bytes": 23958,
+        "sha256": "f04f645f33e739da872eeeebd3155572cba81b16c65caa7ddaa7f2dc23c50ad4"
       }
     ]
   },
   {
     "id": "p-0009",
     "youtubeId": "Go0CJ_xduYM",
+    "youtubeTitle": "Hiçbir Şey Göründüğü Gibi Değildir / Yolumuzdaki Engeller",
+    "series": "hicbir-sey",
+    "episodeTitle": "Yolumuzdaki Engeller",
     "title": "Hiçbir Şey Göründüğü Gibi Değildir / Yolumuzdaki Engeller",
     "publishedAt": "2021-03-10",
     "duration": 84,
-    "summary": "Hiçbir Şey Göründüğü Gibi Değildir serisinden: her engelin arkasında bir ödül olduğu düşüncesi üzerine.",
+    "summary": "Her engelin arkasında bir ödül olduğu düşüncesi üzerine.",
     "webImages": [
       {
         "path": "thumbs/p-0009-400.webp",
         "width": 400,
         "height": 225,
         "format": "webp",
-        "bytes": 10578,
-        "sha256": "cf4368833c77309fc365e60c2d7d7b6fdc2d68e69221185d09633637afa6b5bb"
+        "bytes": 11276,
+        "sha256": "4f52b706ef33f3d6ecf28d79ab98408e088cb7a06af23d5b63560bd3892b0a7c"
       },
       {
         "path": "thumbs/p-0009-800.webp",
         "width": 800,
         "height": 450,
         "format": "webp",
-        "bytes": 25666,
-        "sha256": "03f723a9f4669060c1678d2d1485bd9778cf0346274378f2a9ca1537722321bd"
+        "bytes": 27126,
+        "sha256": "58e2f51392f6275160b4a528c7089944b77eabc44ff3f94ead86fd4b30defce5"
       }
     ]
   },
   {
     "id": "p-0010",
     "youtubeId": "smu0g8xNN8w",
+    "youtubeTitle": "Hiçbir Şey Göründüğü Gibi Değildir / Doğru Söz",
+    "series": "hicbir-sey",
+    "episodeTitle": "Doğru Söz",
     "title": "Hiçbir Şey Göründüğü Gibi Değildir / Doğru Söz",
     "publishedAt": "2021-03-10",
     "duration": 221,
-    "summary": "Hiçbir Şey Göründüğü Gibi Değildir serisinden: doğru sözün her zaman bir bedeli olduğu üzerine.",
+    "summary": "Doğru sözün her zaman bir bedeli olduğu üzerine.",
     "webImages": [
       {
         "path": "thumbs/p-0010-400.webp",
         "width": 400,
         "height": 225,
         "format": "webp",
-        "bytes": 9396,
-        "sha256": "0f96f6cd89016ff921827563e271efc0fb417339b9c174d974fa7252279ff391"
+        "bytes": 10090,
+        "sha256": "8082986f59312b87a6e7ed282536fc93df08b79e7782a6d08713c31086e4a309"
       },
       {
         "path": "thumbs/p-0010-800.webp",
         "width": 800,
         "height": 450,
         "format": "webp",
-        "bytes": 23274,
-        "sha256": "4a0ed9db8de67fa3742bf40d6763c5a6a558ff79a864081ef95aa0b647057ca1"
+        "bytes": 24466,
+        "sha256": "a535a2dc0300ba2edf472b3cb9d97ce2765c9fc82db76e3fa1cef59588de38f4"
       }
     ]
   },
   {
     "id": "p-0011",
     "youtubeId": "lTkej3uMgtQ",
+    "youtubeTitle": "Hayata Olumlu Bak / Yaşlı adam ve atı",
+    "series": "hayata-olumlu-bak",
+    "episodeTitle": "Yaşlı adam ve atı",
     "title": "Hayata Olumlu Bak / Yaşlı adam ve atı",
     "publishedAt": "2021-04-30",
     "duration": 420,
-    "summary": "Hayata Olumlu Bak serisinden: hayatın, bakış açısına göre herkese farklı görünmesi üzerine.",
+    "summary": "Hayatın, bakış açısına göre herkese farklı görünmesi üzerine.",
     "webImages": [
       {
         "path": "thumbs/p-0011-400.webp",
         "width": 400,
         "height": 225,
         "format": "webp",
-        "bytes": 9112,
-        "sha256": "45646394de3be0f71ca30a6ab81d4b68140fcb142c4144eafabbc738824d6ef0"
+        "bytes": 9776,
+        "sha256": "b6608db45548afe11f9395940e1c2ec5962e6dfdf0f6c37ce85758cdf414dad8"
       },
       {
         "path": "thumbs/p-0011-800.webp",
         "width": 800,
         "height": 450,
         "format": "webp",
-        "bytes": 21600,
-        "sha256": "2646eb676710fef27adcf51a185bf2a29835681c4b5010dde2f9c111f3f9290c"
+        "bytes": 22784,
+        "sha256": "4e38cddd519e504b06c7ec944a2168a54ffd3a90c52d88b3f1da2e96d1f063de"
       }
     ]
   },
   {
     "id": "p-0012",
     "youtubeId": "Opp7oFLPlhM",
+    "youtubeTitle": "Mizah / Avcı",
+    "series": "mizah",
+    "episodeTitle": "Avcı",
     "title": "Mizah / Avcı",
     "publishedAt": "2021-04-30",
     "duration": 44,
-    "summary": "Mizah serisinden: bir internet araştırmasında Avrupa'da dünyanın en komik fıkrası seçildiği aktarılan fıkra.",
+    "summary": "Bir internet araştırmasında Avrupa'da dünyanın en komik fıkrası seçildiği aktarılan fıkra.",
     "webImages": [
       {
         "path": "thumbs/p-0012-400.webp",
         "width": 400,
         "height": 225,
         "format": "webp",
-        "bytes": 7648,
-        "sha256": "5535d824de989e05a569a4f6bb3dc8a75c5652bf072ba019cefe3a8fe1a1371e"
+        "bytes": 8286,
+        "sha256": "5afb1f320272bd75b0734300723c83848119ffe7e109972205b3793bf16abeb5"
       },
       {
         "path": "thumbs/p-0012-800.webp",
         "width": 800,
         "height": 450,
         "format": "webp",
-        "bytes": 18834,
-        "sha256": "3861166215e6aa01924416d185e4610cbb0ecccf73ae8488bcc6573513e61585"
+        "bytes": 19994,
+        "sha256": "4243e5964a169fc721f54dcc1d3e9ee932e7a0f224fd0b2b0f81f41b6a54afed"
       }
     ]
   },
   {
     "id": "p-0013",
     "youtubeId": "JSDGygpcWTE",
+    "youtubeTitle": "Mizah / Mektup",
+    "series": "mizah",
+    "episodeTitle": "Mektup",
     "title": "Mizah / Mektup",
     "publishedAt": "2021-04-30",
     "duration": 30,
-    "summary": "Mizah serisinden: mektupları yazmadan okuyamayacağımız üzerine bir fıkra.",
+    "summary": "Mektupları yazmadan okuyamayacağımız üzerine bir fıkra.",
     "webImages": [
       {
         "path": "thumbs/p-0013-400.webp",
         "width": 400,
         "height": 225,
         "format": "webp",
-        "bytes": 8106,
-        "sha256": "54e8777a462c2d11402900186af8ed569fb4fc5adf917551727f9bff550ca249"
+        "bytes": 8648,
+        "sha256": "63a54151c900e953687d51e613bf4929f77198e52273ada044772314503920c4"
       },
       {
         "path": "thumbs/p-0013-800.webp",
         "width": 800,
         "height": 450,
         "format": "webp",
-        "bytes": 19586,
-        "sha256": "15c96e3352957b361d448afccf1c34716478223d393982cca395bf6a4f84d83a"
+        "bytes": 20530,
+        "sha256": "89a15ed153a6e25e8ee7af1afe94584d4e610dbcb09f79ec3ffdc7e0b80c7de8"
       }
     ]
   },
   {
     "id": "p-0014",
     "youtubeId": "ZYR34ukE_HA",
+    "youtubeTitle": "Mizah / Patlamış Mısır",
+    "series": "mizah",
+    "episodeTitle": "Patlamış Mısır",
     "title": "Mizah / Patlamış Mısır",
     "publishedAt": "2021-04-30",
     "duration": 57,
-    "summary": "Mizah serisinden: her zaman fark yaratan birinin olduğuna dair bir fıkra.",
+    "summary": "Her zaman fark yaratan birinin olduğuna dair bir fıkra.",
     "webImages": [
       {
         "path": "thumbs/p-0014-400.webp",
         "width": 400,
         "height": 225,
         "format": "webp",
-        "bytes": 9154,
-        "sha256": "95130ff4c315ae2680657f44483739078e19d6dcfbda1c9c414432a5e47f08e9"
+        "bytes": 9952,
+        "sha256": "94ae990db8ca4f872a97727befdcc55081bf390ed023d7c195e4bd639ca06894"
       },
       {
         "path": "thumbs/p-0014-800.webp",
         "width": 800,
         "height": 450,
         "format": "webp",
-        "bytes": 21626,
-        "sha256": "9412abe1683b24c842b1c2b2f34340c87d7383a22461906dab6efbe12b386d55"
+        "bytes": 23076,
+        "sha256": "953e65574a71f23a622f95ce3c0849f193a287e265bb29b84864f8a130e5a732"
       }
     ]
   },
   {
     "id": "p-0015",
     "youtubeId": "fcJZDKCJiCs",
+    "youtubeTitle": "Mizah / At bakıcısı",
+    "series": "mizah",
+    "episodeTitle": "At bakıcısı",
     "title": "Mizah / At bakıcısı",
     "publishedAt": "2021-04-30",
     "duration": 48,
-    "summary": "Mizah serisinden: herkesin en iyi bildiği işi yapması üzerine bir fıkra.",
+    "summary": "Herkesin en iyi bildiği işi yapması üzerine bir fıkra.",
     "webImages": [
       {
         "path": "thumbs/p-0015-400.webp",
         "width": 400,
         "height": 225,
         "format": "webp",
-        "bytes": 8482,
-        "sha256": "f8bf8ca5cb6ddd797fc54ad9804278d55fc640bdfad6405acb9829ba350ac4ce"
+        "bytes": 9114,
+        "sha256": "76199f38ce423b36e5f6c23542dab02d5d7de92e36210c1e1b277c2b091fe346"
       },
       {
         "path": "thumbs/p-0015-800.webp",
         "width": 800,
         "height": 450,
         "format": "webp",
-        "bytes": 20330,
-        "sha256": "2f68e839be0317b96dc5457d1d4e464f471e3fffe1969a765e4a1b57ab01ae73"
+        "bytes": 21518,
+        "sha256": "55e86f314725e2b41677411fb478f858f1bd6b4de1cbd8e78736b54e11e7b31c"
       }
     ]
   },
   {
     "id": "p-0016",
     "youtubeId": "AzG_7-oMdPE",
+    "youtubeTitle": "Mizah / Patates",
+    "series": "mizah",
+    "episodeTitle": "Patates",
     "title": "Mizah / Patates",
     "publishedAt": "2021-04-30",
     "duration": 59,
-    "summary": "Mizah serisinden: başımızı kuma gömerken saklandığımızı sanmamız üzerine bir fıkra.",
+    "summary": "Başımızı kuma gömerken saklandığımızı sanmamız üzerine bir fıkra.",
     "webImages": [
       {
         "path": "thumbs/p-0016-400.webp",
         "width": 400,
         "height": 225,
         "format": "webp",
-        "bytes": 8104,
-        "sha256": "51ae603bdd1452954a348d8e351e28f627eb2242a3cb1daf2f6827e4c6e118f6"
+        "bytes": 8686,
+        "sha256": "0dd1318699796bf0ef5c45899a4017a0428e2159116a47cb1373f04d7440fbdb"
       },
       {
         "path": "thumbs/p-0016-800.webp",
         "width": 800,
         "height": 450,
         "format": "webp",
-        "bytes": 19738,
-        "sha256": "b9be979761b3c2253f29b20685577026554fd481dfc2b4e2466ef6d377c70b36"
+        "bytes": 20822,
+        "sha256": "9be236eb5c30f0cc275d6bbc89ff541345882245d7f120b50a0ef152b9d721e9"
       }
     ]
   },
   {
     "id": "p-0017",
     "youtubeId": "dBarc6-49eA",
+    "youtubeTitle": "Mizah / Hatırla",
+    "series": "mizah",
+    "episodeTitle": "Hatırla",
     "title": "Mizah / Hatırla",
     "publishedAt": "2021-04-30",
     "duration": 60,
-    "summary": "Mizah serisinden: unutmadıysan bildiğini söylemenin kolaylığı üzerine bir fıkra.",
+    "summary": "Unutmadıysan bildiğini söylemenin kolaylığı üzerine bir fıkra.",
     "webImages": [
       {
         "path": "thumbs/p-0017-400.webp",
         "width": 400,
         "height": 225,
         "format": "webp",
-        "bytes": 8312,
-        "sha256": "16fd1443b0165f71ac61ea7ab3754f04aeeadb614c6713d8a5853db65dd74876"
+        "bytes": 8878,
+        "sha256": "65069b81d3e1223dc73e8695aeb790aa061213c0eaab04a5060dbb852afad218"
       },
       {
         "path": "thumbs/p-0017-800.webp",
         "width": 800,
         "height": 450,
         "format": "webp",
-        "bytes": 20052,
-        "sha256": "a5e010f17f3e47e4a333a832ac09b71eaf8e92a1e3263e8e25b037d4cb2ed44e"
+        "bytes": 21218,
+        "sha256": "5149861e128a59853752b9c9e5a3bdd5119228da6c235582372fc8074e1aa70b"
       }
     ]
   },
   {
     "id": "p-0018",
     "youtubeId": "J9Od_uDDHt8",
-    "title": "Mizah / Ateş yok mu",
+    "youtubeTitle": "Mizah / Ateş yok mu",
+    "series": "mizah",
+    "episodeTitle": "Ateş Yok mu?",
+    "title": "Mizah / Ateş Yok mu?",
     "publishedAt": "2021-04-30",
     "duration": 86,
-    "summary": "Mizah serisinden: her şeyin bir madalyonun iki yüzü gibi birbirine bağlı olması üzerine bir fıkra.",
+    "summary": "Her şeyin bir madalyonun iki yüzü gibi birbirine bağlı olması üzerine bir fıkra.",
     "webImages": [
       {
         "path": "thumbs/p-0018-400.webp",
         "width": 400,
         "height": 225,
         "format": "webp",
-        "bytes": 8966,
-        "sha256": "cc8241fabd708e157b537e5692551db2f02b94582ed5e11b33328b3eda60e548"
+        "bytes": 9728,
+        "sha256": "985d3abea205db2b83ce54ba5437136cd76be5d65bb824100bf6d10542230bc0"
       },
       {
         "path": "thumbs/p-0018-800.webp",
         "width": 800,
         "height": 450,
         "format": "webp",
-        "bytes": 21234,
-        "sha256": "cdf3af09a830b1fbf99470727625809caf2c42bcfaa3dbe057634837348ccbec"
+        "bytes": 22754,
+        "sha256": "63fe5a6da9295c75ee85a9f19ee1dbee800f6458206bafd8351097bd2943980f"
       }
     ]
   },
   {
     "id": "p-0019",
     "youtubeId": "ShKnjdF9PRg",
+    "youtubeTitle": "Mizah / Sinema bileti",
+    "series": "mizah",
+    "episodeTitle": "Sinema bileti",
     "title": "Mizah / Sinema bileti",
     "publishedAt": "2021-04-30",
     "duration": 51,
-    "summary": "Mizah serisinden: sinema biletinin önemi üzerine bir fıkra.",
+    "summary": "Sinema biletinin önemi üzerine bir fıkra.",
     "webImages": [
       {
         "path": "thumbs/p-0019-400.webp",
         "width": 400,
         "height": 225,
         "format": "webp",
-        "bytes": 8868,
-        "sha256": "e57f73213601b50b8814d187d13216f3e49b9b5e4fd166d2ab5f45feccebe7d3"
+        "bytes": 9670,
+        "sha256": "6f4e3e1876523e630b5b240200557bcbb51483bb1d947bd6e5a7971958cd4908"
       },
       {
         "path": "thumbs/p-0019-800.webp",
         "width": 800,
         "height": 450,
         "format": "webp",
-        "bytes": 21160,
-        "sha256": "09bacfbe4e27e540e40b6cc0fa9f0531653e6b20b7f6abd5341b0f2f94c12a1f"
+        "bytes": 22684,
+        "sha256": "24441555369e92c0e7d3e52e4f0bcc1b7efddddb137ec20de7a17be035376c9e"
       }
     ]
   },
   {
     "id": "p-0020",
     "youtubeId": "tV9fzCae_M4",
-    "title": "Mizah / İnsanlar kaça ayrılır",
+    "youtubeTitle": "Mizah / İnsanlar kaça ayrılır",
+    "series": "mizah",
+    "episodeTitle": "İnsanlar Kaça Ayrılır?",
+    "title": "Mizah / İnsanlar Kaça Ayrılır?",
     "publishedAt": "2021-04-30",
     "duration": 25,
-    "summary": "Mizah serisinden: insanların inandıkları şeyleri söylemesi ve bunun kendi gerçekleri olması üzerine bir fıkra.",
+    "summary": "İnsanların inandıkları şeyleri söylemesi ve bunun kendi gerçekleri olması üzerine bir fıkra.",
     "webImages": [
       {
         "path": "thumbs/p-0020-400.webp",
         "width": 400,
         "height": 225,
         "format": "webp",
-        "bytes": 10202,
-        "sha256": "82a94e6f7eda4119bebc09b4d8677eace9c90b4508d6e1690608da649ac0017b"
+        "bytes": 10912,
+        "sha256": "94d83a10682f18a18ee24ccf1e6c3ae602198705ed6f79586ab13cdd9951b6e0"
       },
       {
         "path": "thumbs/p-0020-800.webp",
         "width": 800,
         "height": 450,
         "format": "webp",
-        "bytes": 24058,
-        "sha256": "9e76988dd120462fa846a6fc42f8f6585f51281a538c110b4bdb97edbe31346a"
+        "bytes": 25658,
+        "sha256": "3e90eb3d9409bc29bd8a0eeaedbe7b29f78ef13ac6845b0906b58b7c87979eba"
       }
     ]
   },
   {
     "id": "p-0021",
     "youtubeId": "ndagoD7lsTc",
-    "title": "Mizah / Hocam bir şans daha ver",
+    "youtubeTitle": "Mizah / Hocam bir şans daha ver",
+    "series": "mizah",
+    "episodeTitle": "Hocam, Bir Şans Daha Ver",
+    "title": "Mizah / Hocam, Bir Şans Daha Ver",
     "publishedAt": "2021-04-30",
     "duration": 105,
-    "summary": "Mizah serisinden: zor bir ders olan matematik üzerine bir fıkra.",
+    "summary": "Zor bir ders olan matematik üzerine bir fıkra.",
     "webImages": [
       {
         "path": "thumbs/p-0021-400.webp",
         "width": 400,
         "height": 225,
         "format": "webp",
-        "bytes": 10694,
-        "sha256": "5305de937ce24d97174b2cb99f6e219fbba86086c0454f47b1c5260db8b892ab"
+        "bytes": 11442,
+        "sha256": "a1b106813bdfa85ec34ab04c69fe7c4d78d2e188271b9315c710c4eda689aa35"
       },
       {
         "path": "thumbs/p-0021-800.webp",
         "width": 800,
         "height": 450,
         "format": "webp",
-        "bytes": 25194,
-        "sha256": "710e2f3a8a30eb5f24314ce6da987ccc341f035fd8118c7cc5fe99d2652f35c1"
+        "bytes": 26626,
+        "sha256": "327b04951fb3344b7fb89c9ead2ce80a9cd6eebf1b0ad6cf96155f00edf502f8"
       }
     ]
   },
   {
     "id": "p-0022",
     "youtubeId": "tqR-sTJYOOo",
-    "title": "Hayata olumlu Bak / Kişilik",
+    "youtubeTitle": "Hayata olumlu Bak / Kişilik",
+    "series": "hayata-olumlu-bak",
+    "episodeTitle": "Kişilik",
+    "title": "Hayata Olumlu Bak / Kişilik",
     "publishedAt": "2021-04-30",
     "duration": 91,
-    "summary": "Hayata Olumlu Bak serisinden: her şey bir yana, kişiliğin tek başına bir yana olması üzerine.",
+    "summary": "Her şey bir yana, kişiliğin tek başına bir yana olması üzerine.",
     "webImages": [
       {
         "path": "thumbs/p-0022-400.webp",
         "width": 400,
         "height": 225,
         "format": "webp",
-        "bytes": 8224,
-        "sha256": "2a0160c5dbdf3ab5e9a860770774532be80556f46a642302274f0aab0153fa2e"
+        "bytes": 8828,
+        "sha256": "c180879640c15560cf5bfb043b45d256b01bd378b5e87476930fe26bbb0ced7b"
       },
       {
         "path": "thumbs/p-0022-800.webp",
         "width": 800,
         "height": 450,
         "format": "webp",
-        "bytes": 19592,
-        "sha256": "fe078075fa603d99a3416f99cf2e0e6a65365f588bb532ec6db023009edf98a6"
+        "bytes": 20642,
+        "sha256": "16c2a05b5b1e2086cbc5d331044b1fbdb81c4884763a9a0a3d0de7b336c54b36"
       }
     ]
   },
   {
     "id": "p-0023",
     "youtubeId": "9vUaX2JUIrw",
-    "title": "Hayata olumlu Bak / Baltanın Sırrı",
+    "youtubeTitle": "Hayata olumlu Bak / Baltanın Sırrı",
+    "series": "hayata-olumlu-bak",
+    "episodeTitle": "Baltanın Sırrı",
+    "title": "Hayata Olumlu Bak / Baltanın Sırrı",
     "publishedAt": "2021-04-30",
     "duration": 132,
-    "summary": "Hayata Olumlu Bak serisinden: Ebu Hanife'nin “Bilmediklerimi ayaklarımın altına alsaydım, başım göğe değerdi” sözüyle anılan bir hikâye.",
+    "summary": "Ebu Hanife'nin “Bilmediklerimi ayaklarımın altına alsaydım, başım göğe değerdi” sözüyle anılan bir hikâye.",
     "webImages": [
       {
         "path": "thumbs/p-0023-400.webp",
         "width": 400,
         "height": 225,
         "format": "webp",
-        "bytes": 8822,
-        "sha256": "1d26432a2a8e35b6682ae8fe4d2f0e72084489f5afd71c363fc1b83b9beedd6b"
+        "bytes": 9582,
+        "sha256": "8cd430304b0af41afb2fa86d01e3ec4b1854db1941fb21597ea65358b94f4aaf"
       },
       {
         "path": "thumbs/p-0023-800.webp",
         "width": 800,
         "height": 450,
         "format": "webp",
-        "bytes": 21260,
-        "sha256": "0be17803929e84ceab92f046d0f91dafff52799bdfd7270066e55e6a87d63702"
+        "bytes": 22582,
+        "sha256": "2c16c99e2313e7db79d9dfeabcb76356aab19e688ba0bf705c5001f2b415b4f1"
       }
     ]
   },
   {
     "id": "p-0024",
     "youtubeId": "tURjDQP9bBQ",
-    "title": "Hayata olumlu Bak / İyilik zinciri",
+    "youtubeTitle": "Hayata olumlu Bak / İyilik zinciri",
+    "series": "hayata-olumlu-bak",
+    "episodeTitle": "İyilik zinciri",
+    "title": "Hayata Olumlu Bak / İyilik zinciri",
     "publishedAt": "2021-04-30",
     "duration": 372,
-    "summary": "Hayata Olumlu Bak serisinden: yapıp unutulan iyiliğin dönüp sahibini bulması üzerine.",
+    "summary": "Yapıp unutulan iyiliğin dönüp sahibini bulması üzerine.",
     "webImages": [
       {
         "path": "thumbs/p-0024-400.webp",
         "width": 400,
         "height": 225,
         "format": "webp",
-        "bytes": 8878,
-        "sha256": "fb3d16ea66b1ff182b0e78d59f14de504c286847dc4f21e3ca767adea4ca8bbf"
+        "bytes": 9446,
+        "sha256": "a7e30958cf82a9e47160f947ce62f2682c099fc48cc2df859d0f4e1c1a4eefce"
       },
       {
         "path": "thumbs/p-0024-800.webp",
         "width": 800,
         "height": 450,
         "format": "webp",
-        "bytes": 20990,
-        "sha256": "368545b008e452743d8956a1f7942d27cee28cfa956e37f515a03291fd90f289"
+        "bytes": 22340,
+        "sha256": "8afecd2c8ed77ff0366569cfc659de08236d86da60d3a60796231a10aabe86f1"
       }
     ]
   },
   {
     "id": "p-0025",
     "youtubeId": "dYf52j6-GKo",
-    "title": "Hayata olumlu Bak / İyilik ve kötülük",
+    "youtubeTitle": "Hayata olumlu Bak / İyilik ve kötülük",
+    "series": "hayata-olumlu-bak",
+    "episodeTitle": "İyilik ve kötülük",
+    "title": "Hayata Olumlu Bak / İyilik ve kötülük",
     "publishedAt": "2021-04-30",
     "duration": 480,
-    "summary": "Hayata Olumlu Bak serisinden: iyilik ve kötülük üzerine; nasıl düşünürsen öyle yaşarsın.",
+    "summary": "İyilik ve kötülük üzerine; nasıl düşünürsen öyle yaşarsın.",
     "webImages": [
       {
         "path": "thumbs/p-0025-400.webp",
         "width": 400,
         "height": 225,
         "format": "webp",
-        "bytes": 9002,
-        "sha256": "0bb16a35da8247e964b72afaa3f0b39896d17812f951c6a2fb62867fac3852f1"
+        "bytes": 9582,
+        "sha256": "842a8718e1606dcf0d6eff76a5ac6b82d3efc159a56d07e7bc281993ac202f01"
       },
       {
         "path": "thumbs/p-0025-800.webp",
         "width": 800,
         "height": 450,
         "format": "webp",
-        "bytes": 21302,
-        "sha256": "76a4ab5056d2bd8c730415cf81028a6d75f5b1cb6c333094b5719701ae3594ad"
+        "bytes": 22552,
+        "sha256": "f3cb27e2f5c2276a4b3fade10252a34c083d6ec1bff00da92a4b2e9adb7e74e9"
       }
     ]
   },
   {
     "id": "p-0026",
     "youtubeId": "M_mXjQAGpbs",
-    "title": "Hayata olumlu Bak / Etki ve tepki",
+    "youtubeTitle": "Hayata olumlu Bak / Etki ve tepki",
+    "series": "hayata-olumlu-bak",
+    "episodeTitle": "Etki ve tepki",
+    "title": "Hayata Olumlu Bak / Etki ve tepki",
     "publishedAt": "2021-04-30",
     "duration": 187,
-    "summary": "Hayata Olumlu Bak serisinden: etki ve tepki üzerine; Mevlana'nın “Hamdım, piştim, yandım” sözüyle.",
+    "summary": "Etki ve tepki üzerine; Mevlana'nın “Hamdım, piştim, yandım” sözüyle.",
     "webImages": [
       {
         "path": "thumbs/p-0026-400.webp",
         "width": 400,
         "height": 225,
         "format": "webp",
-        "bytes": 8596,
-        "sha256": "6a96691e60e23c893215ab066b6985429dc798efc37086ea853aee77a4a70c81"
+        "bytes": 9222,
+        "sha256": "be01c4425185227030f7314b0417a2b7a0b6ccedbb237c97a6490c4dc6c32bbd"
       },
       {
         "path": "thumbs/p-0026-800.webp",
         "width": 800,
         "height": 450,
         "format": "webp",
-        "bytes": 20420,
-        "sha256": "cd2bdd6bd3e0cf704dce81531d342818d81c80d9d9f21304b6b7facf0aee4ee3"
+        "bytes": 21714,
+        "sha256": "ffe19477e60b60849a2ccb42f4bb0e2bd6c0b777d2f8fdce3192821ca458115d"
       }
     ]
   },
   {
     "id": "p-0027",
     "youtubeId": "7iS8pjY2Kms",
-    "title": "Hayata olumlu Bak / Gönül gözü",
+    "youtubeTitle": "Hayata olumlu Bak / Gönül gözü",
+    "series": "hayata-olumlu-bak",
+    "episodeTitle": "Gönül gözü",
+    "title": "Hayata Olumlu Bak / Gönül gözü",
     "publishedAt": "2021-04-30",
     "duration": 155,
-    "summary": "Hayata Olumlu Bak serisinden: gönül gözü üzerine; neyi görürsen onu yaşarsın.",
+    "summary": "Gönül gözü üzerine; neyi görürsen onu yaşarsın.",
     "webImages": [
       {
         "path": "thumbs/p-0027-400.webp",
         "width": 400,
         "height": 225,
         "format": "webp",
-        "bytes": 8844,
-        "sha256": "6502e5aba87144b062d2708582fb2d0778edad5db83fbe50c76511e2ba757fb9"
+        "bytes": 9444,
+        "sha256": "610bc2ad6c3602c1af9e6061e77f71c0f2d710b3b34a4104e2ab03cfcf32486f"
       },
       {
         "path": "thumbs/p-0027-800.webp",
         "width": 800,
         "height": 450,
         "format": "webp",
-        "bytes": 21128,
-        "sha256": "8d57c2e85e98ff27d0d7b35ac4fdedd124774f38b31f188f5f67706a9c701800"
+        "bytes": 22474,
+        "sha256": "7b69ad62aa6589aa983af9b0a829320ac0e8d9ca04e5fe38dbe60525f1301b4f"
       }
     ]
   },
   {
     "id": "p-0028",
     "youtubeId": "jzE9aZFjR74",
-    "title": "Hayata olumlu Bak / Deniz Yıldızı",
+    "youtubeTitle": "Hayata olumlu Bak / Deniz Yıldızı",
+    "series": "hayata-olumlu-bak",
+    "episodeTitle": "Deniz Yıldızı",
+    "title": "Hayata Olumlu Bak / Deniz Yıldızı",
     "publishedAt": "2021-04-30",
     "duration": 75,
-    "summary": "Hayata Olumlu Bak serisinden: her şeyin bir adım atmakla başlaması üzerine.",
+    "summary": "Her şeyin bir adım atmakla başlaması üzerine.",
     "webImages": [
       {
         "path": "thumbs/p-0028-400.webp",
         "width": 400,
         "height": 225,
         "format": "webp",
-        "bytes": 8608,
-        "sha256": "467bbf815d58d1847cdbea6c066183bc70f17b513ce348c11b3894a2d712d287"
+        "bytes": 9292,
+        "sha256": "e3b57255e51e8376b1b2b313963cf930565a36ce6617a958e2eb5a4750795911"
       },
       {
         "path": "thumbs/p-0028-800.webp",
         "width": 800,
         "height": 450,
         "format": "webp",
-        "bytes": 20790,
-        "sha256": "e3de69d90d4ea867bbdb21b4c8e82ec82789476da0108dc947f1c9bd9cca3480"
+        "bytes": 21974,
+        "sha256": "982b1776abf4bd85eb9e39a5a2af4e70aa0cc0cef600c603cb29cf8c36625ea2"
       }
     ]
   },
   {
     "id": "p-0029",
     "youtubeId": "9x4Pd3o0bXA",
-    "title": "Hayata olumlu Bak / Değer",
+    "youtubeTitle": "Hayata olumlu Bak / Değer",
+    "series": "hayata-olumlu-bak",
+    "episodeTitle": "Değer",
+    "title": "Hayata Olumlu Bak / Değer",
     "publishedAt": "2021-04-30",
     "duration": 105,
-    "summary": "Hayata Olumlu Bak serisinden: değer ve dünyanın en zor işi olarak anılan yapıcı eleştiri üzerine.",
+    "summary": "Değer ve dünyanın en zor işi olarak anılan yapıcı eleştiri üzerine.",
     "webImages": [
       {
         "path": "thumbs/p-0029-400.webp",
         "width": 400,
         "height": 225,
         "format": "webp",
-        "bytes": 8168,
-        "sha256": "56710c0e5ab01772dd737081cd82a8aedadf3033702b17a7a841e73bbe0601e7"
+        "bytes": 8698,
+        "sha256": "538034b89f1803e2dfff50bb14a679143a60b9bed411aacd236b48f540e252bd"
       },
       {
         "path": "thumbs/p-0029-800.webp",
         "width": 800,
         "height": 450,
         "format": "webp",
-        "bytes": 19478,
-        "sha256": "1ac11dac228571923a0f40a161140453c2a27f836b8dfcd1edcec93ff925c1df"
+        "bytes": 20542,
+        "sha256": "bfa9d7a526822d924f689f51edbf01aa262c119d8e6ac7dd521fa97d55ada744"
       }
     ]
   },
   {
     "id": "p-0030",
     "youtubeId": "P4Tu4nsnNzE",
-    "title": "Hayata olumlu Bak / Çatlak kova",
+    "youtubeTitle": "Hayata olumlu Bak / Çatlak kova",
+    "series": "hayata-olumlu-bak",
+    "episodeTitle": "Çatlak kova",
+    "title": "Hayata Olumlu Bak / Çatlak kova",
     "publishedAt": "2021-04-30",
     "duration": 148,
-    "summary": "Hayata Olumlu Bak serisinden: kusur aramak yerine kusuru örtmeyi öğütleyen Mevlana sözüyle anlatılan çatlak kova.",
+    "summary": "Kusur aramak yerine kusuru örtmeyi öğütleyen Mevlana sözüyle anlatılan çatlak kova.",
     "webImages": [
       {
         "path": "thumbs/p-0030-400.webp",
         "width": 400,
         "height": 225,
         "format": "webp",
-        "bytes": 8726,
-        "sha256": "0cafcd55f6e1c75e461227a7c2374ef9e0bc6630a0cd922d20c750e23cc95cc7"
+        "bytes": 9342,
+        "sha256": "094bb996cd94bfe0235d5663049f179eea703e6e4db136e5db4e108347aa472e"
       },
       {
         "path": "thumbs/p-0030-800.webp",
         "width": 800,
         "height": 450,
         "format": "webp",
-        "bytes": 20852,
-        "sha256": "84476e80b34f1c004719796322b3f29c6521be93b4a7f833e41e6979f892315f"
+        "bytes": 22166,
+        "sha256": "d97ffeebae447dafa46c772f1edb7b82e4c9676cb422425eac12b07d3e9b44cb"
       }
     ]
   },
   {
     "id": "p-0031",
     "youtubeId": "5nfV53zyM2k",
+    "youtubeTitle": "Mevlana / Celaleddin Rumi",
+    "series": "mevlana",
+    "episodeTitle": "Celaleddin Rumi",
     "title": "Mevlana / Celaleddin Rumi",
     "publishedAt": "2022-04-14",
     "duration": 445,
@@ -792,23 +885,26 @@
         "width": 400,
         "height": 225,
         "format": "webp",
-        "bytes": 9394,
-        "sha256": "910b0d05a7b7e6e36afe35fe57e2c57c7128e642fb87077162706a3c31b6cab7"
+        "bytes": 10000,
+        "sha256": "42f9910f6942b9ae0a188b61c2034e089e6af8b129cdca9cdb90cc653c96ba64"
       },
       {
         "path": "thumbs/p-0031-800.webp",
         "width": 800,
         "height": 450,
         "format": "webp",
-        "bytes": 22544,
-        "sha256": "d09765d727fee1ba15c626387dc7e0a8df39d7d8b8665a4e3620a0e1aa4266d3"
+        "bytes": 23676,
+        "sha256": "0e14fefc64693c2a3def22145413d9bd71159de9bea5c253f50d22c5ddb9d7fd"
       }
     ]
   },
   {
     "id": "p-0032",
     "youtubeId": "IIDUhTHrDNg",
-    "title": "Mevlana Felsefesi",
+    "youtubeTitle": "Mevlana Felsefesi",
+    "series": "mevlana",
+    "episodeTitle": "Mevlana Felsefesi",
+    "title": "Mevlana / Mevlana Felsefesi",
     "publishedAt": "2022-04-14",
     "duration": 230,
     "summary": "Aşkın, sabrın ve hoşgörünün sembolü olarak Mevlana felsefesi.",
@@ -818,22 +914,25 @@
         "width": 400,
         "height": 225,
         "format": "webp",
-        "bytes": 8820,
-        "sha256": "9b225a9898b6b7d0f4145f96f99ec24624a71ae7be21f37df9f97d90bfa79705"
+        "bytes": 9408,
+        "sha256": "d356c7bb8cf13100a76740c1b6da70349db8cfff7d4f25961aec5dd869164ddb"
       },
       {
         "path": "thumbs/p-0032-800.webp",
         "width": 800,
         "height": 450,
         "format": "webp",
-        "bytes": 21138,
-        "sha256": "fc2cf6dd3e6ed246c239bd0101b53169823d8b3726fce844ef54b7080171eb82"
+        "bytes": 22300,
+        "sha256": "1cd2494080c55d1e26d947448807ea50348279d8c5237329e0a0164fc0099c96"
       }
     ]
   },
   {
     "id": "p-0033",
     "youtubeId": "FlUgY-_9oj0",
+    "youtubeTitle": "Mevlana / Yedi Öğüt",
+    "series": "mevlana",
+    "episodeTitle": "Yedi Öğüt",
     "title": "Mevlana / Yedi Öğüt",
     "publishedAt": "2022-04-14",
     "duration": 535,
@@ -844,22 +943,25 @@
         "width": 400,
         "height": 225,
         "format": "webp",
-        "bytes": 8072,
-        "sha256": "ee718bd0e762e8cf04bb582280a2b80602a4a76b87d583d940bd3ff69e81c62c"
+        "bytes": 8672,
+        "sha256": "8dd9abc171d98cbc26428cfe3762a4c7d8c001cf49a5ac203f27f2a45571d175"
       },
       {
         "path": "thumbs/p-0033-800.webp",
         "width": 800,
         "height": 450,
         "format": "webp",
-        "bytes": 19192,
-        "sha256": "f246fe97a628ce9e3792426a79d3b2ea1d3249e5631c4c3ef23c2c99464eda3a"
+        "bytes": 20438,
+        "sha256": "6153645c5ed4050f7d074661a17dd65a79fca2b1490d273e0ec25610c7618ffa"
       }
     ]
   },
   {
     "id": "p-0034",
     "youtubeId": "-3zhBFDVKkY",
+    "youtubeTitle": "Mevlana / Etme",
+    "series": "mevlana",
+    "episodeTitle": "Etme",
     "title": "Mevlana / Etme",
     "publishedAt": "2022-04-14",
     "duration": 150,
@@ -870,23 +972,26 @@
         "width": 400,
         "height": 225,
         "format": "webp",
-        "bytes": 7446,
-        "sha256": "3aa69b1387b51d4c8b204b577de07700eed49b956e869bca9bd7ce46f71735f0"
+        "bytes": 7904,
+        "sha256": "724afa9e98b52a0e64fa84d3c9dc955997213203c90cb3cedbf70ca91e098962"
       },
       {
         "path": "thumbs/p-0034-800.webp",
         "width": 800,
         "height": 450,
         "format": "webp",
-        "bytes": 17998,
-        "sha256": "8180c35b4c4d0dabc92bc3c45f0bdc2969d007fae5bdfbae4cd221fc17a8f088"
+        "bytes": 19172,
+        "sha256": "219e86ac44b641783487783eb174bdc74a0ab38f9ca8819f345a2d686bf87224"
       }
     ]
   },
   {
     "id": "p-0035",
     "youtubeId": "mz2mcAkXObs",
-    "title": "Mevlana / Mesneviden Hikayeler Bakkal ve Papağan",
+    "youtubeTitle": "Mevlana / Mesneviden Hikayeler Bakkal ve Papağan",
+    "series": "mevlana",
+    "episodeTitle": "Mesnevi'den Hikâyeler: Bakkal ve Papağan",
+    "title": "Mevlana / Mesnevi'den Hikâyeler: Bakkal ve Papağan",
     "publishedAt": "2022-04-14",
     "duration": 200,
     "summary": "Prof. Dr. Hicabi Kırlangıç'ın günümüz Türkçesine çevirdiği Mesnevi'den seçilen hikâyelerden: Bakkal ve Papağan.",
@@ -896,23 +1001,26 @@
         "width": 400,
         "height": 225,
         "format": "webp",
-        "bytes": 8976,
-        "sha256": "aa4993da6a7a26d82d5038b17e9eccfe283876044e5a451ca6e6aad2ef24fc55"
+        "bytes": 9604,
+        "sha256": "0a9b889f127929761d3b6dab792fa36f7c551f14162d1a3ac9df0f1d500e49f7"
       },
       {
         "path": "thumbs/p-0035-800.webp",
         "width": 800,
         "height": 450,
         "format": "webp",
-        "bytes": 21342,
-        "sha256": "9c4871af126c2405d25fd6567acdc407ca3b98de3614d8240e843ab1f299b4ba"
+        "bytes": 22600,
+        "sha256": "18934d11558a521057e2b38c9e62e123320a13e26d9eddf8c400fad709123902"
       }
     ]
   },
   {
     "id": "p-0036",
     "youtubeId": "t7ElpxXG-6E",
-    "title": "Mevlana / Mesneviden Hikayeler Hayvanalrın dilini öğrenen adam",
+    "youtubeTitle": "Mevlana / Mesneviden Hikayeler Hayvanalrın dilini öğrenen adam",
+    "series": "mevlana",
+    "episodeTitle": "Mesnevi'den Hikâyeler: Hayvanların Dilini Öğrenen Adam",
+    "title": "Mevlana / Mesnevi'den Hikâyeler: Hayvanların Dilini Öğrenen Adam",
     "publishedAt": "2022-04-14",
     "duration": 252,
     "summary": "Mesnevi'den bir hikâye: başkalarını zarara uğratmaktan çekinmeyen, sonunda kendisi zarar görür.",
@@ -922,23 +1030,26 @@
         "width": 400,
         "height": 225,
         "format": "webp",
-        "bytes": 10536,
-        "sha256": "db149ca50d41b17bda818c03b4a9fc363a9bf00c7f45ec856aa436440d5b8298"
+        "bytes": 11258,
+        "sha256": "5f919c7c37033e935c7d0357df3f9294b453ce71dd90e4e5d829af96d4eb1d1d"
       },
       {
         "path": "thumbs/p-0036-800.webp",
         "width": 800,
         "height": 450,
         "format": "webp",
-        "bytes": 24850,
-        "sha256": "206291bee04f6a6535f427a73e7af9c6d7f114186ab448d21040c36ef4076fe3"
+        "bytes": 26248,
+        "sha256": "1ee9a5c3b9f940f058a8f4fcefaaa92f3c247a53f9bab4bdfc76c1fac420ec85"
       }
     ]
   },
   {
     "id": "p-0037",
     "youtubeId": "ojYT4p-ofQs",
-    "title": "Mevlana Mesneviden Hikayeler Kuşun öğüdü",
+    "youtubeTitle": "Mevlana Mesneviden Hikayeler Kuşun öğüdü",
+    "series": "mevlana",
+    "episodeTitle": "Mesnevi'den Hikâyeler: Kuşun Öğüdü",
+    "title": "Mevlana / Mesnevi'den Hikâyeler: Kuşun Öğüdü",
     "publishedAt": "2022-04-14",
     "duration": 148,
     "summary": "Mesnevi'den bir hikâye: “Geçmiş olan şeye üzülme” diyen kuşun öğüdü.",
@@ -948,23 +1059,26 @@
         "width": 400,
         "height": 225,
         "format": "webp",
-        "bytes": 8476,
-        "sha256": "027491c2f9edf847b92250a95be68fe37f89ec789a551fe752500052066ea7dc"
+        "bytes": 9160,
+        "sha256": "d76025ae009bc7e5659b7d851a7cf758e6d92a92e37ed02cd989a1c4d3388833"
       },
       {
         "path": "thumbs/p-0037-800.webp",
         "width": 800,
         "height": 450,
         "format": "webp",
-        "bytes": 20436,
-        "sha256": "82e55d63d95e167a1f0fa52cc9f0cdbcfb87e2f3940b9672b121bd5b0e9c2418"
+        "bytes": 21636,
+        "sha256": "0e1819dda378f8b96c0119f300317677aa54a174daf4aaac5185d9ba2de6199c"
       }
     ]
   },
   {
     "id": "p-0038",
     "youtubeId": "PAnMG1-2PAA",
-    "title": "Mevlana / Mesneviden Hikayeler Padişaha su hediye den adam",
+    "youtubeTitle": "Mevlana / Mesneviden Hikayeler Padişaha su hediye den adam",
+    "series": "mevlana",
+    "episodeTitle": "Mesnevi'den Hikâyeler: Padişaha Su Hediye Eden Adam",
+    "title": "Mevlana / Mesnevi'den Hikâyeler: Padişaha Su Hediye Eden Adam",
     "publishedAt": "2022-04-14",
     "duration": 245,
     "summary": "Mesnevi'den bir hikâye: samimiyet her kapıyı açar.",
@@ -974,23 +1088,26 @@
         "width": 400,
         "height": 225,
         "format": "webp",
-        "bytes": 10862,
-        "sha256": "95b6958ea7283c460b6d0dfe4ba459ff48ed1460cbb04d32519e5f555673cadd"
+        "bytes": 11572,
+        "sha256": "208d8122f963e6fb8ea36619b2f08bff52acc58e11317a446c2ce209d469e273"
       },
       {
         "path": "thumbs/p-0038-800.webp",
         "width": 800,
         "height": 450,
         "format": "webp",
-        "bytes": 26010,
-        "sha256": "74671e7e3e644be00b0b0f8b4c86aa6a48e06fd4ea82f1945a3f4bddc600d7fc"
+        "bytes": 27414,
+        "sha256": "00e12d3b075b3919cc9f1ea803fb13ba5d5dc3fe65a2d51fc573327003d207a0"
       }
     ]
   },
   {
     "id": "p-0039",
     "youtubeId": "b38Kmjf_K94",
-    "title": "Mevlana / Mesneviden Hikayeler Fil neye benzer",
+    "youtubeTitle": "Mevlana / Mesneviden Hikayeler Fil neye benzer",
+    "series": "mevlana",
+    "episodeTitle": "Mesnevi'den Hikâyeler: Fil Neye Benzer?",
+    "title": "Mevlana / Mesnevi'den Hikâyeler: Fil Neye Benzer?",
     "publishedAt": "2022-04-14",
     "duration": 88,
     "summary": "Mesnevi'den bir hikâye: bilgi olmadan fikir sahibi olunmaz.",
@@ -1000,23 +1117,26 @@
         "width": 400,
         "height": 225,
         "format": "webp",
-        "bytes": 9464,
-        "sha256": "b25889658c013d344d37df641e576f55f2204561beb8cf5b7362881047bf5226"
+        "bytes": 10078,
+        "sha256": "1100f5b699763f630747c32b1ce079324db4deeae08c261c34f08284cd4937df"
       },
       {
         "path": "thumbs/p-0039-800.webp",
         "width": 800,
         "height": 450,
         "format": "webp",
-        "bytes": 22632,
-        "sha256": "574f6acb0fff53f34621a5375fa9d78d6dd57807a3a052834792c1db5d921f5e"
+        "bytes": 23886,
+        "sha256": "4465331a0380e88f470c9f5f6a310381ca4ac6d15ce3c3e812e6df263a0fff35"
       }
     ]
   },
   {
     "id": "p-0040",
     "youtubeId": "P-wKUE9x1ls",
-    "title": "Mevlana / Mesneviden Hikayeler Oduncunun eşeği",
+    "youtubeTitle": "Mevlana / Mesneviden Hikayeler Oduncunun eşeği",
+    "series": "mevlana",
+    "episodeTitle": "Mesnevi'den Hikâyeler: Oduncunun Eşeği",
+    "title": "Mevlana / Mesnevi'den Hikâyeler: Oduncunun Eşeği",
     "publishedAt": "2022-04-14",
     "duration": 190,
     "summary": "Mesnevi'den bir hikâye: gerçek mutluluk, sahip olduğuna şükretmektir.",
@@ -1026,22 +1146,25 @@
         "width": 400,
         "height": 225,
         "format": "webp",
-        "bytes": 8834,
-        "sha256": "a8ccf077a41798766764dcb47f30652e54ec56cd61845a70f7f5dc1a2354269d"
+        "bytes": 9438,
+        "sha256": "f39799de93c56914e2625ef8933afa7e4ac1e27d004e197da8fe603384f75b55"
       },
       {
         "path": "thumbs/p-0040-800.webp",
         "width": 800,
         "height": 450,
         "format": "webp",
-        "bytes": 21208,
-        "sha256": "f37c40cfd757a5c303701f3ab2bd0df6b930ddfd2fbf811a772b127f12e7fe89"
+        "bytes": 22472,
+        "sha256": "435562649d9b36c446d0578dc1317a4e69052a01f34d5ee9310b02d95072cf25"
       }
     ]
   },
   {
     "id": "p-0041",
     "youtubeId": "6pQtCUGUdZQ",
+    "youtubeTitle": "Tourismus Stories / Vorwort",
+    "series": "tourismus-stories",
+    "episodeTitle": "Vorwort",
     "title": "Tourismus Stories / Vorwort",
     "publishedAt": "2022-04-14",
     "duration": 75,
@@ -1052,23 +1175,26 @@
         "width": 400,
         "height": 225,
         "format": "webp",
-        "bytes": 9646,
-        "sha256": "5ddfbae2854bad2d018a20f72a7a5c749cacc5d3774d28123222e96cbb005d56"
+        "bytes": 8936,
+        "sha256": "a565e3fba151295cd008e95717c5a14e129945e066910234f77b894c92a3a7d5"
       },
       {
         "path": "thumbs/p-0041-800.webp",
         "width": 800,
         "height": 450,
         "format": "webp",
-        "bytes": 21562,
-        "sha256": "fe89c16581debc20cf647fbedfdae2afb443965fb08fec70a646dd0b10b04a13"
+        "bytes": 20636,
+        "sha256": "1cb7956cf7cf93f38e0620e10677e6bc26b66c7431b25910db63b4b1daab4c9a"
       }
     ]
   },
   {
     "id": "p-0042",
     "youtubeId": "T6y8554hUgE",
-    "title": "Tourismus Stories / Faxgeraet",
+    "youtubeTitle": "Tourismus Stories / Faxgeraet",
+    "series": "tourismus-stories",
+    "episodeTitle": "Faxgerät",
+    "title": "Tourismus Stories / Faxgerät",
     "publishedAt": "2022-04-14",
     "duration": 81,
     "summary": "Almanca anlatım: 90'lı yıllarda faks çekmenin bir beceri sayıldığı günlerden bir anı.",
@@ -1078,22 +1204,25 @@
         "width": 400,
         "height": 225,
         "format": "webp",
-        "bytes": 9974,
-        "sha256": "5ab9f1b902beae551542f68e5ddaf10792e8d07bb1352765935a6a01d1832916"
+        "bytes": 9190,
+        "sha256": "b09b210ce07bac86515cae7fd1017a8e7d1d154fc0510cecb3e1d9d1eb5c64a0"
       },
       {
         "path": "thumbs/p-0042-800.webp",
         "width": 800,
         "height": 450,
         "format": "webp",
-        "bytes": 22216,
-        "sha256": "f3df7b61b9c0cc4dbcfe7bb727c347f882bb6774e8516ecb6b3016b3215c02d7"
+        "bytes": 21152,
+        "sha256": "03e29e7dafd129f8b3fa80bc5fe9b16332a2bf4dd8a2c84cc79496475447777a"
       }
     ]
   },
   {
     "id": "p-0043",
     "youtubeId": "iXfE5hecrfA",
+    "youtubeTitle": "Tourismus Stories / Eyjafjallajökull",
+    "series": "tourismus-stories",
+    "episodeTitle": "Eyjafjallajökull",
     "title": "Tourismus Stories / Eyjafjallajökull",
     "publishedAt": "2022-04-14",
     "duration": 163,
@@ -1104,22 +1233,25 @@
         "width": 400,
         "height": 225,
         "format": "webp",
-        "bytes": 10464,
-        "sha256": "f8acb57dcb93395d4c7c816e40dc80d09c810c565aec63d9a0e901938d0e9022"
+        "bytes": 9570,
+        "sha256": "fadd0386b54dedf555ceb24e0f51caee7e8ba28c2a8d6b7964268bcc3b859e15"
       },
       {
         "path": "thumbs/p-0043-800.webp",
         "width": 800,
         "height": 450,
         "format": "webp",
-        "bytes": 23216,
-        "sha256": "0c4de3bc7facf2caddcbc712f767b47960bac1a6505576b4a047c06c752a5f19"
+        "bytes": 22250,
+        "sha256": "1a7a80d768a473143645ffaa77bf4b71a0ac7f53f3313d6aa99a6242681a3ac4"
       }
     ]
   },
   {
     "id": "p-0044",
     "youtubeId": "NQjYY9m9a-Y",
+    "youtubeTitle": "Turizm Anıları / Önsöz",
+    "series": "turizm-anilari",
+    "episodeTitle": "Önsöz",
     "title": "Turizm Anıları / Önsöz",
     "publishedAt": "2022-04-14",
     "duration": 100,
@@ -1130,22 +1262,25 @@
         "width": 400,
         "height": 225,
         "format": "webp",
-        "bytes": 8150,
-        "sha256": "869bf62a64fb61316ac516efd02b53175a3a1a8cea425e8b4aa112231eb4bf6f"
+        "bytes": 8690,
+        "sha256": "f91263832a7e68ae216d7e9adf33fda86ea25ca2b7bab9321abf87eb02fdec70"
       },
       {
         "path": "thumbs/p-0044-800.webp",
         "width": 800,
         "height": 450,
         "format": "webp",
-        "bytes": 19732,
-        "sha256": "f8140579084da7ce6d1bd631bffa303b0c0a8059be3e783ae4994a919a2371ca"
+        "bytes": 20876,
+        "sha256": "739bd0bdfc1fe1635ec061c467bd13c69b48d92b29c17479086986d48248fbe1"
       }
     ]
   },
   {
     "id": "p-0045",
     "youtubeId": "SUz1VchuqhM",
+    "youtubeTitle": "Turizm Anıları / Transferman",
+    "series": "turizm-anilari",
+    "episodeTitle": "Transferman",
     "title": "Turizm Anıları / Transferman",
     "publishedAt": "2022-04-14",
     "duration": 230,
@@ -1156,22 +1291,25 @@
         "width": 400,
         "height": 225,
         "format": "webp",
-        "bytes": 9044,
-        "sha256": "dbb78b21a8e43e3a477b51a20fcc7dd8cadcaa85701719a42df5f524a64d3110"
+        "bytes": 9798,
+        "sha256": "435f274f1914ed9e77fc60627951e0adf09a29bf21ef5980c7a77161951c8de5"
       },
       {
         "path": "thumbs/p-0045-800.webp",
         "width": 800,
         "height": 450,
         "format": "webp",
-        "bytes": 21566,
-        "sha256": "1ba718ec9171744b6b7a2435e75b50b435dac8000876576e1dcf605ff601c103"
+        "bytes": 22880,
+        "sha256": "0699e2915b1b665bbbf23c66a222e325d5a4b7ced8ef96d4720852ca9a3e86c3"
       }
     ]
   },
   {
     "id": "p-0046",
     "youtubeId": "cMR_2M6hsgI",
+    "youtubeTitle": "Turizm Anıları / Double Room",
+    "series": "turizm-anilari",
+    "episodeTitle": "Double Room",
     "title": "Turizm Anıları / Double Room",
     "publishedAt": "2022-04-14",
     "duration": 65,
@@ -1182,22 +1320,25 @@
         "width": 400,
         "height": 225,
         "format": "webp",
-        "bytes": 9012,
-        "sha256": "6275ce5e3c266e5b34f9b22bc3e1ced7d959dc1edfb1b986a949e03e2f4498da"
+        "bytes": 9794,
+        "sha256": "94ed7cfe7dc56a6a7b3b1395fb80e6c10de1681106fb8adfe111daa4bd82343c"
       },
       {
         "path": "thumbs/p-0046-800.webp",
         "width": 800,
         "height": 450,
         "format": "webp",
-        "bytes": 21450,
-        "sha256": "61565ef57f6e6b676e5f1d1f4a5c9c3f8f017d2de1ec9bc5c84501ab77e3a4bc"
+        "bytes": 22776,
+        "sha256": "a25902fe09196196a3841a950dded5d9479f9609ced4786fa2a1d33178862cd1"
       }
     ]
   },
   {
     "id": "p-0047",
     "youtubeId": "G0Cm_dxSqPk",
+    "youtubeTitle": "Turizm Anıları / Faks",
+    "series": "turizm-anilari",
+    "episodeTitle": "Faks",
     "title": "Turizm Anıları / Faks",
     "publishedAt": "2022-04-14",
     "duration": 82,
@@ -1208,22 +1349,25 @@
         "width": 400,
         "height": 225,
         "format": "webp",
-        "bytes": 7834,
-        "sha256": "e7af9ba40256b80eccb51693dffb50af65afb72509e342c56f4438a5843fe404"
+        "bytes": 8494,
+        "sha256": "809d4c3911c73a83a8ee591232353e3b9240d2eebb1e4b438e7a6ff6f1d67d79"
       },
       {
         "path": "thumbs/p-0047-800.webp",
         "width": 800,
         "height": 450,
         "format": "webp",
-        "bytes": 19030,
-        "sha256": "703353a7d8c2b20a22902f6b614fcf195201fd94b13dd73d7d951389e3780663"
+        "bytes": 20198,
+        "sha256": "b300bb3094f4cc32b23696e175171b606059325a926a6fd2f0cbe1ce8887a6c9"
       }
     ]
   },
   {
     "id": "p-0048",
     "youtubeId": "AvQCy2TwyzM",
+    "youtubeTitle": "Turizm Anıları / Topkapı",
+    "series": "turizm-anilari",
+    "episodeTitle": "Topkapı",
     "title": "Turizm Anıları / Topkapı",
     "publishedAt": "2022-04-14",
     "duration": 65,
@@ -1234,22 +1378,25 @@
         "width": 400,
         "height": 225,
         "format": "webp",
-        "bytes": 8152,
-        "sha256": "ad6ad48180381c5211f0e0fdc1edc9348375ddec54cffe96ea63065f5f01cbba"
+        "bytes": 8830,
+        "sha256": "e1cf429e5c0900f7d46cc51e6927d87b9a46f4d16b73fa26e560937034b6c0f3"
       },
       {
         "path": "thumbs/p-0048-800.webp",
         "width": 800,
         "height": 450,
         "format": "webp",
-        "bytes": 19764,
-        "sha256": "d8c4c60d2ac72b34c970a527137d5d18c30d0892cbe842cbe33ed99a3af66f68"
+        "bytes": 20934,
+        "sha256": "0f4551033522a5fff3293152b174c6c6981663aa5cbdf1242ebb84e60c9163ba"
       }
     ]
   },
   {
     "id": "p-0049",
     "youtubeId": "FrVHg6PnCOM",
+    "youtubeTitle": "Turizm Anıları / Kamelvogel",
+    "series": "turizm-anilari",
+    "episodeTitle": "Kamelvogel",
     "title": "Turizm Anıları / Kamelvogel",
     "publishedAt": "2022-04-14",
     "duration": 55,
@@ -1260,22 +1407,25 @@
         "width": 400,
         "height": 225,
         "format": "webp",
-        "bytes": 8840,
-        "sha256": "ee67bf3aa2919716430ff81dd7e573e8718eff20dc0d39efecb249ce3b0bb193"
+        "bytes": 9524,
+        "sha256": "0b3ab22226fd9aebe358266d3d1b12741fd547d063a54f1a4df1ae11348e1544"
       },
       {
         "path": "thumbs/p-0049-800.webp",
         "width": 800,
         "height": 450,
         "format": "webp",
-        "bytes": 21130,
-        "sha256": "d0ea369b8d95b6be5eb42a0484d456558875e538f716abb665a9707d33fe02ae"
+        "bytes": 22482,
+        "sha256": "892b7af2dbe0c733741f550070f0ab70d8f8fd4837d210731de06bea5c1036cd"
       }
     ]
   },
   {
     "id": "p-0050",
     "youtubeId": "12ekj7FHhpQ",
+    "youtubeTitle": "Turizm Anıları / Köy turu",
+    "series": "turizm-anilari",
+    "episodeTitle": "Köy turu",
     "title": "Turizm Anıları / Köy turu",
     "publishedAt": "2022-04-14",
     "duration": 180,
@@ -1286,22 +1436,25 @@
         "width": 400,
         "height": 225,
         "format": "webp",
-        "bytes": 8424,
-        "sha256": "a3dcb3b5b65f2bd3a684af04736c34530f2aed9c940ac87a24fb265b0488fe4e"
+        "bytes": 9012,
+        "sha256": "0fbc1f5a2ef2ea6533ecfad12f9f2945b01a65e41b6ca823f85d64b7b0c6302f"
       },
       {
         "path": "thumbs/p-0050-800.webp",
         "width": 800,
         "height": 450,
         "format": "webp",
-        "bytes": 20074,
-        "sha256": "238b7e3aaf00cb7d68fcf39850f0d3446f927445f8829c07c8c0880b06041501"
+        "bytes": 21306,
+        "sha256": "a8cd526e54e161d411fbcd1855cfd2727193d76a6ee63a6d2a5500bd008c2fd7"
       }
     ]
   },
   {
     "id": "p-0051",
     "youtubeId": "v-a5lDnJRDc",
+    "youtubeTitle": "Turizm Anıları / Otel rehberi",
+    "series": "turizm-anilari",
+    "episodeTitle": "Otel rehberi",
     "title": "Turizm Anıları / Otel rehberi",
     "publishedAt": "2022-04-14",
     "duration": 225,
@@ -1312,22 +1465,25 @@
         "width": 400,
         "height": 225,
         "format": "webp",
-        "bytes": 8902,
-        "sha256": "06320b74ce1706d215397637f77f68551857acf5d66d8224295dfd330cae8a09"
+        "bytes": 9684,
+        "sha256": "a352404fa6388c8e87fb90e54c8de929a563435745fcb1f2730996c8f60b64db"
       },
       {
         "path": "thumbs/p-0051-800.webp",
         "width": 800,
         "height": 450,
         "format": "webp",
-        "bytes": 21084,
-        "sha256": "758ab462cb5399e3dcd13a6c81edf473fdd62828674b9091eed4d61f1ed13b1c"
+        "bytes": 22448,
+        "sha256": "ba90c957399179f4c71bd0d7dbc07521a347c0db94b87198cdfc5cad7453138f"
       }
     ]
   },
   {
     "id": "p-0052",
     "youtubeId": "L8VgcCbiGB8",
+    "youtubeTitle": "Turizm Anıları  Eyjafjallajökull",
+    "series": "turizm-anilari",
+    "episodeTitle": "Eyjafjallajökull",
     "title": "Turizm Anıları / Eyjafjallajökull",
     "publishedAt": "2022-04-14",
     "duration": 235,
@@ -1338,22 +1494,25 @@
         "width": 400,
         "height": 225,
         "format": "webp",
-        "bytes": 9130,
-        "sha256": "9ade89cf95054b681229af08266d776fba09344038c9c085360ce096fb18fad5"
+        "bytes": 9796,
+        "sha256": "a02fbdbe36c0854d4f080d5820dba327d24c6a9269d1e0b450be9e4793d83268"
       },
       {
         "path": "thumbs/p-0052-800.webp",
         "width": 800,
         "height": 450,
         "format": "webp",
-        "bytes": 21462,
-        "sha256": "07303edc490e5724a4543424ebe35ce47c14fd302243b098658547af9d992421"
+        "bytes": 22928,
+        "sha256": "41f91db80183b7b8b7bbdd54f4c226b34f03e0401e20961c3958360684e1df0a"
       }
     ]
   },
   {
     "id": "p-0053",
     "youtubeId": "DYQA3ArrcVI",
+    "youtubeTitle": "Turizm Anıları / Havalimanı",
+    "series": "turizm-anilari",
+    "episodeTitle": "Havalimanı",
     "title": "Turizm Anıları / Havalimanı",
     "publishedAt": "2022-04-14",
     "duration": 307,
@@ -1364,23 +1523,26 @@
         "width": 400,
         "height": 225,
         "format": "webp",
-        "bytes": 8398,
-        "sha256": "67be3bfe9874a5959344801c30e9aae3ad246f1be6a733f6b05e33cc86d306ac"
+        "bytes": 9160,
+        "sha256": "8319b5ab38dd61880659363c6caaced0a82a777e863d9619a5ac7967c1761718"
       },
       {
         "path": "thumbs/p-0053-800.webp",
         "width": 800,
         "height": 450,
         "format": "webp",
-        "bytes": 20342,
-        "sha256": "a48b95e4ddc2114c2522eeccb7ed6bbb9b7cfcbe6b0663e0846cabf3ef515491"
+        "bytes": 21594,
+        "sha256": "f9bf959921025a0930df9ab6d5a5045b86a33a1e419d231edf572efbcd060293"
       }
     ]
   },
   {
     "id": "p-0054",
     "youtubeId": "RcIZAoje49o",
-    "title": "Bir Kedi gördüm / Kedi sahiplenmek",
+    "youtubeTitle": "Bir Kedi gördüm / Kedi sahiplenmek",
+    "series": "bir-kedi-gordum",
+    "episodeTitle": "Kedi sahiplenmek",
+    "title": "Bir Kedi Gördüm / Kedi sahiplenmek",
     "publishedAt": "2022-04-14",
     "duration": 349,
     "summary": "Kedi sahiplenmeden önce dinlenmesi gereken, tamamen tecrübeye dayalı bir anlatım.",
@@ -1390,23 +1552,26 @@
         "width": 400,
         "height": 225,
         "format": "webp",
-        "bytes": 9002,
-        "sha256": "729a99de69c0f9612db41b3016b1a7e78346fbdaf04ab116ee1e133453e55430"
+        "bytes": 9658,
+        "sha256": "7287ec4a27e5379b0eabc8a73d27a6e83c2d15d5e11b0ad8f92a883465fb1a83"
       },
       {
         "path": "thumbs/p-0054-800.webp",
         "width": 800,
         "height": 450,
         "format": "webp",
-        "bytes": 21488,
-        "sha256": "f9dfdc6ba2eb9762d1c00c56e73e76a6f165b30d14b986e573c33da0569e27d4"
+        "bytes": 22694,
+        "sha256": "170ef7a6e97950a7cded8b02e772408dd71c91798a1fa2ce893e4b2f261d0244"
       }
     ]
   },
   {
     "id": "p-0055",
     "youtubeId": "eDpW_zq3Iiw",
-    "title": "Bir Kedi gördüm / Dişi ve Erkek Kedi farklılıkları",
+    "youtubeTitle": "Bir Kedi gördüm / Dişi ve Erkek Kedi farklılıkları",
+    "series": "bir-kedi-gordum",
+    "episodeTitle": "Dişi ve Erkek Kedi farklılıkları",
+    "title": "Bir Kedi Gördüm / Dişi ve Erkek Kedi farklılıkları",
     "publishedAt": "2022-04-14",
     "duration": 253,
     "summary": "Kedi sahiplenmeden önce işe yarayacak bilgiler: dişi ve erkek kedilerin farkları.",
@@ -1416,23 +1581,26 @@
         "width": 400,
         "height": 225,
         "format": "webp",
-        "bytes": 9998,
-        "sha256": "0da01ac3f2af8453c586e8efe0afc776c328ec14d1dbf8644a91342e60f4fe64"
+        "bytes": 10868,
+        "sha256": "1f23f9c983b76182212018fc000c92482c3001424b4b0e2fce16cc75c4c85593"
       },
       {
         "path": "thumbs/p-0055-800.webp",
         "width": 800,
         "height": 450,
         "format": "webp",
-        "bytes": 23558,
-        "sha256": "11d60de3143c6cb92ecc9ad28d3140c96a083968d4b21be06717a2618941d827"
+        "bytes": 24894,
+        "sha256": "5b252f781a1381a266de809a8846a759f1e69f7a7fcb3a389b74f87ff6843b49"
       }
     ]
   },
   {
     "id": "p-0056",
     "youtubeId": "mDbAtF3Z7U0",
-    "title": "Bir Kedi gördüm / Kediler hakkında duymadıklarınız",
+    "youtubeTitle": "Bir Kedi gördüm / Kediler hakkında duymadıklarınız",
+    "series": "bir-kedi-gordum",
+    "episodeTitle": "Kediler hakkında duymadıklarınız",
+    "title": "Bir Kedi Gördüm / Kediler hakkında duymadıklarınız",
     "publishedAt": "2022-04-14",
     "duration": 302,
     "summary": "Hayatımızın içindeki bu sevimli hayvanların bilmediğimiz özellikleri.",
@@ -1442,23 +1610,26 @@
         "width": 400,
         "height": 225,
         "format": "webp",
-        "bytes": 10362,
-        "sha256": "895e5f0fac36bc4056abc3edbe7d0a93af61396f3b76902be9c3a1c407e4f553"
+        "bytes": 11002,
+        "sha256": "ffd8c384caa910d699f86abe30d06e3dbf6700c10b444f0f08e8470c967614a1"
       },
       {
         "path": "thumbs/p-0056-800.webp",
         "width": 800,
         "height": 450,
         "format": "webp",
-        "bytes": 24598,
-        "sha256": "f79ebf4f704c9ff981a61497145c896005d73e0f07229dc11df0b5c1cb7ac968"
+        "bytes": 25858,
+        "sha256": "5c455687ed744f3e94043f8348d173dac9416180793b0859d226d477e7b43247"
       }
     ]
   },
   {
     "id": "p-0057",
     "youtubeId": "SUmfFP75vBY",
-    "title": "Bir Kedi gördüm / Kedi tırnak kesme",
+    "youtubeTitle": "Bir Kedi gördüm / Kedi tırnak kesme",
+    "series": "bir-kedi-gordum",
+    "episodeTitle": "Kedi tırnak kesme",
+    "title": "Bir Kedi Gördüm / Kedi tırnak kesme",
     "publishedAt": "2022-04-14",
     "duration": 145,
     "summary": "Kedi sahiplerinin zorluğunu iyi bildiği bir konu: kedi tırnağı kesmek.",
@@ -1468,23 +1639,26 @@
         "width": 400,
         "height": 225,
         "format": "webp",
-        "bytes": 9076,
-        "sha256": "17de72aff71b620cee3c6993bcb8d44030559db32f65138534be27ef85e79e36"
+        "bytes": 9602,
+        "sha256": "6fee9918babfcd3b66c4bd711095730cdfa71ba6fa732fcf04e33054d92873c1"
       },
       {
         "path": "thumbs/p-0057-800.webp",
         "width": 800,
         "height": 450,
         "format": "webp",
-        "bytes": 21502,
-        "sha256": "d6cbc499cc9d37c5aedb8775c3f0191f31033466c4e8137c8a07ab510f6d3325"
+        "bytes": 22576,
+        "sha256": "c2d3e774bb8b2dee54fe103cafccf36d3496c09d701eeb046b23b18dd859141e"
       }
     ]
   },
   {
     "id": "p-0058",
     "youtubeId": "G5T_YQ4t4yE",
-    "title": "Bir Kedi gördüm / Kedi türleri ve özellikleri 1",
+    "youtubeTitle": "Bir Kedi gördüm / Kedi türleri ve özellikleri 1",
+    "series": "bir-kedi-gordum",
+    "episodeTitle": "Kedi türleri ve özellikleri 1",
+    "title": "Bir Kedi Gördüm / Kedi türleri ve özellikleri 1",
     "publishedAt": "2022-04-14",
     "duration": 253,
     "summary": "Kedi türleri ve özellikleri dizisinin birinci bölümü.",
@@ -1494,23 +1668,26 @@
         "width": 400,
         "height": 225,
         "format": "webp",
-        "bytes": 9366,
-        "sha256": "5c0b72967f34989f2d5277fb26f4811b04bb3506424885a17e4a00d512e1625f"
+        "bytes": 9886,
+        "sha256": "d1eafb4ed8aed4325a51f06fa7afacd378f1c7c979785f4588a47b63d9861f81"
       },
       {
         "path": "thumbs/p-0058-800.webp",
         "width": 800,
         "height": 450,
         "format": "webp",
-        "bytes": 22030,
-        "sha256": "df0dfb7ba5c1f57fdb0b0a93157908d8aec1ab25864b1c2f29ecff17b81ba2ad"
+        "bytes": 23216,
+        "sha256": "37bea936933b08b7c851a8dc1fd5df68a4e5c820e6ccf13fc3c9be42a18d4b65"
       }
     ]
   },
   {
     "id": "p-0059",
     "youtubeId": "cWXnA2tAA1o",
-    "title": "Bir Kedi gördüm / Kedi türleri ve özellikleri 2",
+    "youtubeTitle": "Bir Kedi gördüm / Kedi türleri ve özellikleri 2",
+    "series": "bir-kedi-gordum",
+    "episodeTitle": "Kedi türleri ve özellikleri 2",
+    "title": "Bir Kedi Gördüm / Kedi türleri ve özellikleri 2",
     "publishedAt": "2022-04-14",
     "duration": 214,
     "summary": "Kedi türleri ve özellikleri dizisinin ikinci bölümü.",
@@ -1520,23 +1697,26 @@
         "width": 400,
         "height": 225,
         "format": "webp",
-        "bytes": 9332,
-        "sha256": "fa5e2b1af436ac4bc5652cd7e404a8c492d5f714ed9ee4358564ef0d05281cde"
+        "bytes": 9932,
+        "sha256": "3e423dcf62aeb6fff2414d48649f32c051c9114226ac2b658d5dfe4af3bfbe01"
       },
       {
         "path": "thumbs/p-0059-800.webp",
         "width": 800,
         "height": 450,
         "format": "webp",
-        "bytes": 22058,
-        "sha256": "38a64fd61e8761ed4cee93c612a5a232eb00290bffcdcbf0e1975c2951d7c6ff"
+        "bytes": 23226,
+        "sha256": "9d4401de8f2d0924cfca25fa5c98f76563e4e5808a6f4279fdc742a2d48ea3e4"
       }
     ]
   },
   {
     "id": "p-0060",
     "youtubeId": "vxM6Ps6hWxY",
-    "title": "Bir Kedi gördüm / Kedi türleri ve özellikleri 3",
+    "youtubeTitle": "Bir Kedi gördüm / Kedi türleri ve özellikleri 3",
+    "series": "bir-kedi-gordum",
+    "episodeTitle": "Kedi türleri ve özellikleri 3",
+    "title": "Bir Kedi Gördüm / Kedi türleri ve özellikleri 3",
     "publishedAt": "2022-04-14",
     "duration": 228,
     "summary": "Kedi türleri ve özellikleri dizisinin üçüncü bölümü.",
@@ -1546,23 +1726,26 @@
         "width": 400,
         "height": 225,
         "format": "webp",
-        "bytes": 9246,
-        "sha256": "4327712835c819b25310b7446641ce937e33147ef47326033d63270a0c273d0d"
+        "bytes": 9888,
+        "sha256": "7a561be1888a1cb97bbad88a8e849b07cdb548fe857b4d3ebfedff16511b775e"
       },
       {
         "path": "thumbs/p-0060-800.webp",
         "width": 800,
         "height": 450,
         "format": "webp",
-        "bytes": 22094,
-        "sha256": "bf876c46dac68d3f85552fecfb2f3c0bc57afc90ffd5971b2bc08de1b216e2f6"
+        "bytes": 23010,
+        "sha256": "bf0ba075e1b2ac11b73ee11098a7fd76c76e001be9c020ec055849a8ba10691b"
       }
     ]
   },
   {
     "id": "p-0061",
     "youtubeId": "qWoUFS6ndjo",
-    "title": "Bir Kedi gördüm / Kedi türleri ve özellikleri 4",
+    "youtubeTitle": "Bir Kedi gördüm / Kedi türleri ve özellikleri 4",
+    "series": "bir-kedi-gordum",
+    "episodeTitle": "Kedi türleri ve özellikleri 4",
+    "title": "Bir Kedi Gördüm / Kedi türleri ve özellikleri 4",
     "publishedAt": "2022-04-14",
     "duration": 200,
     "summary": "Kedi türleri ve özellikleri dizisinin dördüncü bölümü.",
@@ -1572,23 +1755,26 @@
         "width": 400,
         "height": 225,
         "format": "webp",
-        "bytes": 9318,
-        "sha256": "cdf265c8b027122f3f1e43683c1be452b7f50ae6b03208eeb77ad75097f9135b"
+        "bytes": 9884,
+        "sha256": "95ad69ef75698a753e88bdc2f5da45bdeec3b6524f0c5d6b6fb06d28eff74e33"
       },
       {
         "path": "thumbs/p-0061-800.webp",
         "width": 800,
         "height": 450,
         "format": "webp",
-        "bytes": 21926,
-        "sha256": "0a2ee76922f245f0dc84d251e07b22fbc93ea38a93aed6836e0059ce49d5bb4a"
+        "bytes": 22864,
+        "sha256": "3b346208552efdafab91d52d5be0014404e4b9efd6f8f2ff17f5e1b1e7f4d0d7"
       }
     ]
   },
   {
     "id": "p-0062",
     "youtubeId": "t7-0uMhNfHM",
-    "title": "Bir Kedi gördüm / Kedi sahiplendim ne almalıyım",
+    "youtubeTitle": "Bir Kedi gördüm / Kedi sahiplendim ne almalıyım",
+    "series": "bir-kedi-gordum",
+    "episodeTitle": "Kedi sahiplendim ne almalıyım",
+    "title": "Bir Kedi Gördüm / Kedi sahiplendim ne almalıyım",
     "publishedAt": "2022-04-14",
     "duration": 216,
     "summary": "Kedi sahiplendikten sonra gereken malzemeler: mama ve su kabından tırmalama ağacına, kedi kumuna kadar.",
@@ -1598,23 +1784,26 @@
         "width": 400,
         "height": 225,
         "format": "webp",
-        "bytes": 9962,
-        "sha256": "408aff8fc4516d6d5f05516a7eeff93eec7ac52a2592d2861330aa25b8d65e30"
+        "bytes": 10662,
+        "sha256": "072ee19d08ee45350385635740bd39c38ff8e01ac454a8e4ec47133e14b5ec26"
       },
       {
         "path": "thumbs/p-0062-800.webp",
         "width": 800,
         "height": 450,
         "format": "webp",
-        "bytes": 23468,
-        "sha256": "3c207357b4b20528f2a94888f9759332895f4631421a456b3cfefb1451d6d07f"
+        "bytes": 24746,
+        "sha256": "533b2d1419a501c8eb3220a564195f1d6d61e2a767d1015ba9f6b94f990a627f"
       }
     ]
   },
   {
     "id": "p-0063",
     "youtubeId": "WwnD4hgdRzo",
-    "title": "Bir Kedi gördüm / Kedi isimleri",
+    "youtubeTitle": "Bir Kedi gördüm / Kedi isimleri",
+    "series": "bir-kedi-gordum",
+    "episodeTitle": "Kedi isimleri",
+    "title": "Bir Kedi Gördüm / Kedi isimleri",
     "publishedAt": "2022-04-14",
     "duration": 195,
     "summary": "Kedilere verilmiş, yaygın olmayan isimler.",
@@ -1624,22 +1813,25 @@
         "width": 400,
         "height": 225,
         "format": "webp",
-        "bytes": 8590,
-        "sha256": "61f898c809426891e084730ebc8cb0cf1d60d0eeaf6dc547cfbfce28ebb991b6"
+        "bytes": 9164,
+        "sha256": "2771e980e7e553e77ac78bae4f0aaae22281613ea2fcca32b8d549855b8ca0e8"
       },
       {
         "path": "thumbs/p-0063-800.webp",
         "width": 800,
         "height": 450,
         "format": "webp",
-        "bytes": 20694,
-        "sha256": "f04be39e830e90c8a32f33bee01f22ad2a2fc3d967c679f7393ba094d4e98fec"
+        "bytes": 21820,
+        "sha256": "f2378b1ec5c64f08eee5c04ffe95123db47d20b3e2f25802fd1aa1d0510c5504"
       }
     ]
   },
   {
     "id": "p-0064",
     "youtubeId": "QZgF2BxbpvY",
+    "youtubeTitle": "Almanca Rehberim / Almancaya Giriş",
+    "series": "almanca-rehberim",
+    "episodeTitle": "Almancaya Giriş",
     "title": "Almanca Rehberim / Almancaya Giriş",
     "publishedAt": "2022-04-14",
     "duration": 91,
@@ -1650,22 +1842,25 @@
         "width": 400,
         "height": 225,
         "format": "webp",
-        "bytes": 10342,
-        "sha256": "2a6914fec771d091808a60ae7b06426d3447ef11ac14fd5c27379384852e09d6"
+        "bytes": 11220,
+        "sha256": "ae35ef7fb687623c97d6a027908997002aa69502b2fbdbc94ff5aaf82b702cb2"
       },
       {
         "path": "thumbs/p-0064-800.webp",
         "width": 800,
         "height": 450,
         "format": "webp",
-        "bytes": 25034,
-        "sha256": "5327776f7e3f8c2d6ce8e35bcea4056aa80a3195acecb25cff24648cc0ec0e16"
+        "bytes": 26408,
+        "sha256": "335e8a2a8a33146b0a2c258e41fc78f4d69ce4400dee08a16532cbfe7a993ae5"
       }
     ]
   },
   {
     "id": "p-0065",
     "youtubeId": "d76XlK24kwc",
+    "youtubeTitle": "Almanca Rehberim / Das Alphabet",
+    "series": "almanca-rehberim",
+    "episodeTitle": "Das Alphabet",
     "title": "Almanca Rehberim / Das Alphabet",
     "publishedAt": "2022-04-14",
     "duration": 214,
@@ -1676,22 +1871,25 @@
         "width": 400,
         "height": 225,
         "format": "webp",
-        "bytes": 10794,
-        "sha256": "ab8df69eca5669fc904aa56f5f87ecbc83526096a43e05a38806ff7073e49b59"
+        "bytes": 11864,
+        "sha256": "0c9f1e8c90e71db8233b8b52f0b044d0046d8cab1b0420e6d4636f816b42b9b4"
       },
       {
         "path": "thumbs/p-0065-800.webp",
         "width": 800,
         "height": 450,
         "format": "webp",
-        "bytes": 25992,
-        "sha256": "0ea3f67e7152ff553c059d2cf58eef9645ffd2af06dcb7853a9f18124621e180"
+        "bytes": 27808,
+        "sha256": "22336d288a9692a3c2249a1a4f1d9fa8436292bed14aae3619cb6bc8d3281d81"
       }
     ]
   },
   {
     "id": "p-0066",
     "youtubeId": "5nKBF3_x_iE",
+    "youtubeTitle": "Almanca Rehberim /Die Zahlen",
+    "series": "almanca-rehberim",
+    "episodeTitle": "Die Zahlen",
     "title": "Almanca Rehberim / Die Zahlen",
     "publishedAt": "2022-04-14",
     "duration": 331,
@@ -1702,22 +1900,25 @@
         "width": 400,
         "height": 225,
         "format": "webp",
-        "bytes": 10738,
-        "sha256": "e151db728b411e81b50638bedef530ce0bfe5ea7313f0b5278b62e12f0811bfd"
+        "bytes": 11604,
+        "sha256": "a278aca25938e197af56d98c25ae9086ff847adc16959c5f2c15713aa8a8d021"
       },
       {
         "path": "thumbs/p-0066-800.webp",
         "width": 800,
         "height": 450,
         "format": "webp",
-        "bytes": 25952,
-        "sha256": "674ac0170cf868ead4148adca29008b96eb8c901f63bdf1a214f22c1d55a04df"
+        "bytes": 27682,
+        "sha256": "ab8f37e8cbced605ff217e224295d8bf37918a83ddd461d0be43afdea7f622ad"
       }
     ]
   },
   {
     "id": "p-0067",
     "youtubeId": "rvlTkYxzs0M",
+    "youtubeTitle": "Almanca Rehberim / Persönliche Informationen",
+    "series": "almanca-rehberim",
+    "episodeTitle": "Persönliche Informationen",
     "title": "Almanca Rehberim / Persönliche Informationen",
     "publishedAt": "2022-04-14",
     "duration": 206,
@@ -1728,22 +1929,25 @@
         "width": 400,
         "height": 225,
         "format": "webp",
-        "bytes": 11736,
-        "sha256": "d379a45039ed4f6996288fe53145ccf9c125a27696b601790bd159769417d9f7"
+        "bytes": 12724,
+        "sha256": "72d6464f463b69cb69bd1234ba3667be484bdc7fba5b5ed9e2b5b99d8ce36374"
       },
       {
         "path": "thumbs/p-0067-800.webp",
         "width": 800,
         "height": 450,
         "format": "webp",
-        "bytes": 28846,
-        "sha256": "908de1054dd70f62ca2358fa4a8c5a995a6bb64cc007f98e13480378d17ca669"
+        "bytes": 30542,
+        "sha256": "59aab8c6e2407eee904e40c3ef537f2b8ba71411c0864e7d69cac10d7f454601"
       }
     ]
   },
   {
     "id": "p-0068",
     "youtubeId": "l56O__5jOY4",
+    "youtubeTitle": "Almanca Rehberim / Familienmitglieder",
+    "series": "almanca-rehberim",
+    "episodeTitle": "Familienmitglieder",
     "title": "Almanca Rehberim / Familienmitglieder",
     "publishedAt": "2022-04-14",
     "duration": 274,
@@ -1754,22 +1958,25 @@
         "width": 400,
         "height": 225,
         "format": "webp",
-        "bytes": 11708,
-        "sha256": "8c91b5ff33e21983fd6947047d0abdb0dda5c8488e287bebf75c45f01fc8dd2a"
+        "bytes": 12892,
+        "sha256": "83de89772513aceb63e677ecfdd3d53a7b622bbc3064d81dfc03491820aae6af"
       },
       {
         "path": "thumbs/p-0068-800.webp",
         "width": 800,
         "height": 450,
         "format": "webp",
-        "bytes": 28058,
-        "sha256": "4bb0a52c8f9c6b868a7fad5baacf6b22ffd2b189c99439f32dd6711ed49e7531"
+        "bytes": 29826,
+        "sha256": "a0461b5c7c98a599f58c5c7eae0d12ee923f80e664ae8d819c4124778547dca7"
       }
     ]
   },
   {
     "id": "p-0069",
     "youtubeId": "VRU9Vb0ptGA",
+    "youtubeTitle": "Almanca Rehberim / Wohnort",
+    "series": "almanca-rehberim",
+    "episodeTitle": "Wohnort",
     "title": "Almanca Rehberim / Wohnort",
     "publishedAt": "2022-04-14",
     "duration": 136,
@@ -1780,22 +1987,25 @@
         "width": 400,
         "height": 225,
         "format": "webp",
-        "bytes": 10914,
-        "sha256": "55e440b4b8f86f651d09f8514a9e58c1a02c5aa8cf14d3967d1ef3a4f25b62bc"
+        "bytes": 11736,
+        "sha256": "cc23e5f0972b775542addbf9d0afc25d6c5c8318612f165471cdf6086a6a6a2c"
       },
       {
         "path": "thumbs/p-0069-800.webp",
         "width": 800,
         "height": 450,
         "format": "webp",
-        "bytes": 25824,
-        "sha256": "9e7b189f53bc91ff971ce01b18a5950271b9aa5787c45e7d922914b50c691fd1"
+        "bytes": 27474,
+        "sha256": "8019b4b87981b39283e62454ca02d2397a3e6db814772b5ff4f84a33e63c6afe"
       }
     ]
   },
   {
     "id": "p-0070",
     "youtubeId": "rAkU5Mp6pwc",
+    "youtubeTitle": "Almanca Rehberim / Meine Wohnung",
+    "series": "almanca-rehberim",
+    "episodeTitle": "Meine Wohnung",
     "title": "Almanca Rehberim / Meine Wohnung",
     "publishedAt": "2022-04-14",
     "duration": 156,
@@ -1806,22 +2016,25 @@
         "width": 400,
         "height": 225,
         "format": "webp",
-        "bytes": 12104,
-        "sha256": "794491f95385717a7d6d39be1308ea5f326df7c54e1ef78c2b852c293c226f3a"
+        "bytes": 13146,
+        "sha256": "42941afff2ef6bc7941a3d019dbda37666de249e3ebdf2ae093545e9b719c048"
       },
       {
         "path": "thumbs/p-0070-800.webp",
         "width": 800,
         "height": 450,
         "format": "webp",
-        "bytes": 28636,
-        "sha256": "ce8c4add11207fc79a23a5d44a67aecd62455fccad836d64a21561d4d840e4ce"
+        "bytes": 30446,
+        "sha256": "3150c96a171dd9813b561f9796354b12ed880fc2635b19e769a6e442cd377894"
       }
     ]
   },
   {
     "id": "p-0071",
     "youtubeId": "XLWgKeqMkRo",
+    "youtubeTitle": "Almanca Rehberim / Der Beruf",
+    "series": "almanca-rehberim",
+    "episodeTitle": "Der Beruf",
     "title": "Almanca Rehberim / Der Beruf",
     "publishedAt": "2022-04-14",
     "duration": 180,
@@ -1832,22 +2045,25 @@
         "width": 400,
         "height": 225,
         "format": "webp",
-        "bytes": 10684,
-        "sha256": "e75b43460bebc553ebe0d1b7494bd212fdfe2a370b75ee2d5fe68cc222d182f8"
+        "bytes": 11650,
+        "sha256": "3280bf6265f174c81d322998d7cd931f17bd428c1f1bbfb3003dff98f5566290"
       },
       {
         "path": "thumbs/p-0071-800.webp",
         "width": 800,
         "height": 450,
         "format": "webp",
-        "bytes": 25738,
-        "sha256": "d155c2d5a46d68355ce49a1ccf24ff967248fee1d8a565caa3d4947b5b92ef5f"
+        "bytes": 27454,
+        "sha256": "b458dff34fea9e0f6ac297c0ad07b4502348a167058d0ebe275abd9325ecda31"
       }
     ]
   },
   {
     "id": "p-0072",
     "youtubeId": "_ct5uil2_Jc",
+    "youtubeTitle": "Almanca Rehberim / Freizeit und Hobbys",
+    "series": "almanca-rehberim",
+    "episodeTitle": "Freizeit und Hobbys",
     "title": "Almanca Rehberim / Freizeit und Hobbys",
     "publishedAt": "2022-04-14",
     "duration": 204,
@@ -1858,22 +2074,25 @@
         "width": 400,
         "height": 225,
         "format": "webp",
-        "bytes": 12154,
-        "sha256": "ad9763bf8b3cdb6110c9f71f44bea468e5e1309b66e50479cf643ebe3fab7ea5"
+        "bytes": 13236,
+        "sha256": "77012dbd8896a1019b180f770f72d3ad4dcea5b2b6cb145e90d859e13abd66c4"
       },
       {
         "path": "thumbs/p-0072-800.webp",
         "width": 800,
         "height": 450,
         "format": "webp",
-        "bytes": 28886,
-        "sha256": "3ad88575d1c6ee953991504b98b207c0f3fa7a22d5c8fb0f7a038b675627ac19"
+        "bytes": 30826,
+        "sha256": "9844ee3c3ba7dcbc68b87f60d10fe817d09d04dfc158be2bfdf87d10849d81ef"
       }
     ]
   },
   {
     "id": "p-0073",
     "youtubeId": "_XXNC-oKc8k",
+    "youtubeTitle": "Almanca Rehberim / Kleidung",
+    "series": "almanca-rehberim",
+    "episodeTitle": "Kleidung",
     "title": "Almanca Rehberim / Kleidung",
     "publishedAt": "2022-04-14",
     "duration": 130,
@@ -1884,22 +2103,25 @@
         "width": 400,
         "height": 225,
         "format": "webp",
-        "bytes": 10466,
-        "sha256": "a1e49bba96f629800a468df81445bcbfeb7684a4c1c7163cd3371e61edde104b"
+        "bytes": 11308,
+        "sha256": "7c7b9f3ea3c5a920d9534bdd78b32861691210719274d2c4dff7480d1bf8d5c3"
       },
       {
         "path": "thumbs/p-0073-800.webp",
         "width": 800,
         "height": 450,
         "format": "webp",
-        "bytes": 25102,
-        "sha256": "01ffb17af4ff7673455e2c2cdc581f0f1fef0a053dafa631b313bb158e1a1a2e"
+        "bytes": 26758,
+        "sha256": "065c0df5a6e9cc5d5ca2085a2b57ad5e0e6eb1913bb8b54e86004a31a17c3902"
       }
     ]
   },
   {
     "id": "p-0074",
     "youtubeId": "1c4X2RKF9DU",
+    "youtubeTitle": "Almanca Rehberim / Monate",
+    "series": "almanca-rehberim",
+    "episodeTitle": "Monate",
     "title": "Almanca Rehberim / Monate",
     "publishedAt": "2022-04-14",
     "duration": 113,
@@ -1910,22 +2132,25 @@
         "width": 400,
         "height": 225,
         "format": "webp",
-        "bytes": 10198,
-        "sha256": "9e0eca3bef0f1354ebf35dbc901bff281d330a4f3ef7c3104c7de94aea4001e0"
+        "bytes": 11150,
+        "sha256": "e51fe8aee883136d253c28738a1d1fc584b8f9e8333c2b647cae5c518700aecc"
       },
       {
         "path": "thumbs/p-0074-800.webp",
         "width": 800,
         "height": 450,
         "format": "webp",
-        "bytes": 24824,
-        "sha256": "50d44b6a1b5ab82740a4c69cf970051728d7b68cf86140f54be5a9b36d7ced47"
+        "bytes": 26394,
+        "sha256": "6dcea3b177d3acdc3bb895a8d45f1b899ef15462fd6b14a1ce86096fd25b1773"
       }
     ]
   },
   {
     "id": "p-0075",
     "youtubeId": "xANelk_m6L8",
+    "youtubeTitle": "Almanca Rehberim / Tage",
+    "series": "almanca-rehberim",
+    "episodeTitle": "Tage",
     "title": "Almanca Rehberim / Tage",
     "publishedAt": "2022-04-14",
     "duration": 86,
@@ -1936,22 +2161,25 @@
         "width": 400,
         "height": 225,
         "format": "webp",
-        "bytes": 9998,
-        "sha256": "9e24d1444ad14a7064ed8c02c24548dc52be858946bfed096da666559bf33fef"
+        "bytes": 10820,
+        "sha256": "da9711ba86fe4b9b60072729c742bf51e9a93efc1cd39dccb6fad80f7ae068c7"
       },
       {
         "path": "thumbs/p-0075-800.webp",
         "width": 800,
         "height": 450,
         "format": "webp",
-        "bytes": 24348,
-        "sha256": "b91e4e950c52a92691a28eb23930c9156910f5d546c808e46ac68920f3f4f1ea"
+        "bytes": 26030,
+        "sha256": "9655944107d02d5da59f213da526eaa6734005dd63503854062b18a2e09ca908"
       }
     ]
   },
   {
     "id": "p-0076",
     "youtubeId": "ZHxVnDfh2p8",
+    "youtubeTitle": "Almanca Rehberim / Farben",
+    "series": "almanca-rehberim",
+    "episodeTitle": "Farben",
     "title": "Almanca Rehberim / Farben",
     "publishedAt": "2022-04-14",
     "duration": 105,
@@ -1962,22 +2190,25 @@
         "width": 400,
         "height": 225,
         "format": "webp",
-        "bytes": 10444,
-        "sha256": "2c4c7efdfed7a8a05e595b35e576c2a6d7e81accf5a169cc17df1446db013185"
+        "bytes": 11368,
+        "sha256": "f897a486bf00716dcd91e4c28cc4f2920828238c7bac727cef224ca60c28454b"
       },
       {
         "path": "thumbs/p-0076-800.webp",
         "width": 800,
         "height": 450,
         "format": "webp",
-        "bytes": 25054,
-        "sha256": "60fff8feefa9f262b1ec49bbd1c5ac28dac5fa7df1cd76731b40b2cc60737532"
+        "bytes": 26730,
+        "sha256": "de371421602c8111fcae6de167bd2135e305316de515b1537ec67a4164969ced"
       }
     ]
   },
   {
     "id": "p-0077",
     "youtubeId": "x1qgsTX-OUA",
+    "youtubeTitle": "Almanca Rehberim / Körper und Gesundheit",
+    "series": "almanca-rehberim",
+    "episodeTitle": "Körper und Gesundheit",
     "title": "Almanca Rehberim / Körper und Gesundheit",
     "publishedAt": "2022-04-14",
     "duration": 168,
@@ -1988,22 +2219,25 @@
         "width": 400,
         "height": 225,
         "format": "webp",
-        "bytes": 11784,
-        "sha256": "be387e2cec8f8a507e991eeda8428ef21c6fdc51938508ecafea438f5b151985"
+        "bytes": 12606,
+        "sha256": "c99437922d6ce12bf2fca1281bef9e1bac068cdf6b85ccbf2fda2d1e21a0bbbd"
       },
       {
         "path": "thumbs/p-0077-800.webp",
         "width": 800,
         "height": 450,
         "format": "webp",
-        "bytes": 28298,
-        "sha256": "40c49d574c0a448e0fbb3350a36652eced77cf9b5bb8206d79c51546a3a0c17e"
+        "bytes": 30032,
+        "sha256": "0f7a861bd7c607649ca436f546886e5dd4f38cc0b7e4375ec60e3784015da553"
       }
     ]
   },
   {
     "id": "p-0078",
     "youtubeId": "PBRM3Fj3wWU",
+    "youtubeTitle": "Almanca Rehberim / Das Wetter",
+    "series": "almanca-rehberim",
+    "episodeTitle": "Das Wetter",
     "title": "Almanca Rehberim / Das Wetter",
     "publishedAt": "2022-04-14",
     "duration": 160,
@@ -2014,22 +2248,25 @@
         "width": 400,
         "height": 225,
         "format": "webp",
-        "bytes": 10580,
-        "sha256": "fe1bd0aa46cb512b2a1586d2790ff74e917eb25dbd53744be312bacc3d11dd75"
+        "bytes": 11666,
+        "sha256": "fb4eafc5baddf46060a4f80792918171c71b3d2fd83299d9cd40d5964b51c182"
       },
       {
         "path": "thumbs/p-0078-800.webp",
         "width": 800,
         "height": 450,
         "format": "webp",
-        "bytes": 25962,
-        "sha256": "ab66286d3984b1a6cdacd4f5af526b58bcf6ba383358cebf3f958a1723548ebe"
+        "bytes": 27598,
+        "sha256": "ed579f55c0f39b605130dec6ff24f2cf28ce32e2cd04995069f88953946384cd"
       }
     ]
   },
   {
     "id": "p-0079",
     "youtubeId": "SSF_F8lHFwQ",
+    "youtubeTitle": "Almanca Rehberim / Das Verkehrsmittel",
+    "series": "almanca-rehberim",
+    "episodeTitle": "Das Verkehrsmittel",
     "title": "Almanca Rehberim / Das Verkehrsmittel",
     "publishedAt": "2022-04-14",
     "duration": 150,
@@ -2040,22 +2277,25 @@
         "width": 400,
         "height": 225,
         "format": "webp",
-        "bytes": 11544,
-        "sha256": "c10faafe219b178413bbb67e6aab493632f942b3f6df293195a2768122b5fa82"
+        "bytes": 12382,
+        "sha256": "99729b4e60719607b58f62fd85b71fc072879632fb5bae41f01fa420be5da1cc"
       },
       {
         "path": "thumbs/p-0079-800.webp",
         "width": 800,
         "height": 450,
         "format": "webp",
-        "bytes": 27628,
-        "sha256": "af5e08bbf94328123fbe2d4b4cbe5e0c2a6a634d98f4462d607f01e13be6f4db"
+        "bytes": 29410,
+        "sha256": "709ee9d1432ef09dd098b3679e372bad0a2552d48a95d6e51093f3e6a795b978"
       }
     ]
   },
   {
     "id": "p-0080",
     "youtubeId": "TkteCNOmdzk",
+    "youtubeTitle": "Almanca Rehberim / Der Artikel",
+    "series": "almanca-rehberim",
+    "episodeTitle": "Der Artikel",
     "title": "Almanca Rehberim / Der Artikel",
     "publishedAt": "2022-04-14",
     "duration": 325,
@@ -2066,23 +2306,26 @@
         "width": 400,
         "height": 225,
         "format": "webp",
-        "bytes": 10302,
-        "sha256": "398eb5266a6cc5780309366975312fe67b21222f5444d2dfc8128c944d404146"
+        "bytes": 11212,
+        "sha256": "420e0720bc49d8563f0bddc655a7de0bdba519a72bf1203e661eeb8b2425fc80"
       },
       {
         "path": "thumbs/p-0080-800.webp",
         "width": 800,
         "height": 450,
         "format": "webp",
-        "bytes": 25190,
-        "sha256": "65ab71d662aed18d2db3ac34c137374a76d5e32aadf2bc5efff9ef3256e8d385"
+        "bytes": 26518,
+        "sha256": "b13a8ead9781fadda694711c9cd6e2c4633db26993da02fa34b732317d8774f5"
       }
     ]
   },
   {
     "id": "p-0081",
     "youtubeId": "oTUQSKoEtP4",
-    "title": "Röportaj Bir Sohbet bir insan Mehmet Özseren",
+    "youtubeTitle": "Röportaj Bir Sohbet bir insan Mehmet Özseren",
+    "series": "roportaj",
+    "episodeTitle": "Mehmet Özseren",
+    "title": "Bir Sohbet Bir İnsan (Röportaj) / Mehmet Özseren",
     "publishedAt": "2022-04-14",
     "duration": 951,
     "summary": "Röportaj dizisinin ilk konuğu Mehmet Özseren ile keyifli bir sohbet; onu farklı bir açıdan tanıyoruz.",
@@ -2092,23 +2335,26 @@
         "width": 400,
         "height": 225,
         "format": "webp",
-        "bytes": 9366,
-        "sha256": "6097e26237696c45f9c13a8bd177ebc578cc88c14a6c2bab8af03473d9c418e7"
+        "bytes": 10240,
+        "sha256": "cb53bfc35a2eb2af34f37b5f2cc220ce66fc3e667a144e81c1dcbdbbbf79b5e5"
       },
       {
         "path": "thumbs/p-0081-800.webp",
         "width": 800,
         "height": 450,
         "format": "webp",
-        "bytes": 22628,
-        "sha256": "701faaf12da54c200589c32af505423c346baabb26432e1557f931c83a8790ac"
+        "bytes": 23580,
+        "sha256": "527f669c06be754af6fa874338dcce4292057156763dc8354f44046b394d4caa"
       }
     ]
   },
   {
     "id": "p-0082",
     "youtubeId": "wXKsKyjxHl4",
-    "title": "Röportaj Bir Sohbet bir insan Onur Özer",
+    "youtubeTitle": "Röportaj Bir Sohbet bir insan Onur Özer",
+    "series": "roportaj",
+    "episodeTitle": "Onur Özer",
+    "title": "Bir Sohbet Bir İnsan (Röportaj) / Onur Özer",
     "publishedAt": "2022-04-14",
     "duration": 947,
     "summary": "Onur Özer ile sabah saatlerinde yapılan neşeli bir röportaj; alışılmadık sorulara doğaçlama cevaplar.",
@@ -2118,23 +2364,26 @@
         "width": 400,
         "height": 225,
         "format": "webp",
-        "bytes": 9276,
-        "sha256": "55b2f3597be960f6fb6eb1dfdaef6e11321c981f3211d119b4aecaa67cf738a7"
+        "bytes": 9868,
+        "sha256": "bc118c1584b08e033eef1c41398b8b6f4a672ad02add09148b0ea31d7af6c2fb"
       },
       {
         "path": "thumbs/p-0082-800.webp",
         "width": 800,
         "height": 450,
         "format": "webp",
-        "bytes": 22116,
-        "sha256": "f94ee3fc8e8f5bf1d74ad77b90ee51c78502b40f260f2f757fbbe7b6648d20dc"
+        "bytes": 23000,
+        "sha256": "112445e4de0a8783f2e60a80a469b2ea6b2261ab06175272dfe6486ba884ffa1"
       }
     ]
   },
   {
     "id": "p-0083",
     "youtubeId": "4Z05BOzHy6M",
-    "title": "Metaverse / Metaverse Giriş İnternet tarihi",
+    "youtubeTitle": "Metaverse  Metaverse Giriş İnternet tarihi",
+    "series": "metaverse",
+    "episodeTitle": "Giriş: İnternetin Kısa Tarihi",
+    "title": "Metaverse / Giriş: İnternetin Kısa Tarihi",
     "publishedAt": "2022-04-14",
     "duration": 396,
     "summary": "Metaverse'ü anlamak için gereken internet tarihinin kısa ve anlaşılır bir anlatımı.",
@@ -2144,23 +2393,26 @@
         "width": 400,
         "height": 225,
         "format": "webp",
-        "bytes": 8426,
-        "sha256": "3814c5fe0b678eaa333a7f9c4e1f24384e95619ab230eb66afdf5b4a45cf01be"
+        "bytes": 8920,
+        "sha256": "c1a1a6f22d6bc7d47affb0bbd20ff9df204ff4f1a1e992cb489d587ac0469547"
       },
       {
         "path": "thumbs/p-0083-800.webp",
         "width": 800,
         "height": 450,
         "format": "webp",
-        "bytes": 20378,
-        "sha256": "a8c07adc3b3aab9199754c3eadd7577fa06fb4e4b9fc531361215eac148e6bca"
+        "bytes": 21422,
+        "sha256": "dab8731a9814d003311bb320bd98cbb070e56aed603840f08fffde9537a7119d"
       }
     ]
   },
   {
     "id": "p-0084",
     "youtubeId": "NYN9kBj3Mqo",
-    "title": "Röportaj Bir Sohbet bir insan Hatice Özdemir",
+    "youtubeTitle": "Röportaj Bir Sohbet bir insan Hatice Özdemir",
+    "series": "roportaj",
+    "episodeTitle": "Hatice Özdemir",
+    "title": "Bir Sohbet Bir İnsan (Röportaj) / Hatice Özdemir",
     "publishedAt": "2022-04-14",
     "duration": 846,
     "summary": "Hatice Özdemir ile röportaj: en ilginç sorulara heyecanlı ve sıcakkanlı yanıtlar.",
@@ -2170,23 +2422,26 @@
         "width": 400,
         "height": 225,
         "format": "webp",
-        "bytes": 9770,
-        "sha256": "a34c70fe71585fbcc6622e45998bb84d3c5efd775eb89eb489e4cf50fe89f5d5"
+        "bytes": 10532,
+        "sha256": "af37feb71868e8211864f6a0ee11ffbb65843baa9166eb6d7831d373b4675e5a"
       },
       {
         "path": "thumbs/p-0084-800.webp",
         "width": 800,
         "height": 450,
         "format": "webp",
-        "bytes": 22662,
-        "sha256": "7c3f02641df170973cc144eca362ddb603059ce32a935ecfc4a8134270e90570"
+        "bytes": 23904,
+        "sha256": "d19a93373cd0fdb51828b6dd1fd4c48a4bbe3bd665f2bda869d3f1873c68efbb"
       }
     ]
   },
   {
     "id": "p-0085",
     "youtubeId": "7ExlSzQ3-Ig",
-    "title": "Metaverse / Sanal arsa nedir? Nasıl satın alınır?",
+    "youtubeTitle": "Metaverse  Sanal arsa nedir  Nasıl satın alınır",
+    "series": "metaverse",
+    "episodeTitle": "Sanal Arsa Nedir? Nasıl Satın Alınır?",
+    "title": "Metaverse / Sanal Arsa Nedir? Nasıl Satın Alınır?",
     "publishedAt": "2022-04-14",
     "duration": 262,
     "summary": "“Öte evrende bir yerim olsun” diyenler için sanal arsanın ne olduğu ve nasıl satın alındığı.",
@@ -2196,23 +2451,26 @@
         "width": 400,
         "height": 225,
         "format": "webp",
-        "bytes": 9224,
-        "sha256": "b5d6402a06b69faf5793885a709b934feb70dc16c82c90d1012629248c27495c"
+        "bytes": 9976,
+        "sha256": "32ba0037b22e1f6288d60b291cb366de974500309d2f0615c255881d853c0640"
       },
       {
         "path": "thumbs/p-0085-800.webp",
         "width": 800,
         "height": 450,
         "format": "webp",
-        "bytes": 21740,
-        "sha256": "739210e5ff5d5c24975761c10793b383be09ee3bdff66c5334f689d44506c3f2"
+        "bytes": 23052,
+        "sha256": "d6630fb83433bb42eed36d6713fad146d668add5089eed2f7f58bc6f7ce8c0e1"
       }
     ]
   },
   {
     "id": "p-0086",
     "youtubeId": "8kpj2dvSpMc",
-    "title": "Röportaj Bir Sohbet bir insan Bilge Şimşek",
+    "youtubeTitle": "Röportaj Bir Sohbet bir insan Bilge Şimşek",
+    "series": "roportaj",
+    "episodeTitle": "Bilge Şimşek",
+    "title": "Bir Sohbet Bir İnsan (Röportaj) / Bilge Şimşek",
     "publishedAt": "2022-04-14",
     "duration": 1153,
     "summary": "Bilge Şimşek Doymuş ile wellbeing üzerine, soruların yeni sorular doğurduğu bir röportaj.",
@@ -2222,22 +2480,25 @@
         "width": 400,
         "height": 225,
         "format": "webp",
-        "bytes": 10854,
-        "sha256": "6a619fec6d97f3e4d755c79eac2247d3a533226be4272d56efa34cbce31ad65c"
+        "bytes": 11546,
+        "sha256": "f41710ee663d4644d6ee2ba6aef0c4d3b5f0e4fa89390c8da5a089a01f5b75b8"
       },
       {
         "path": "thumbs/p-0086-800.webp",
         "width": 800,
         "height": 450,
         "format": "webp",
-        "bytes": 25404,
-        "sha256": "5a064748119c7ab0f7246334e61a458c9bc02a81c22b7803bc708c560abe3a45"
+        "bytes": 26554,
+        "sha256": "7be9d46e598ffad81cb254dedaa2ecc0258336ea1fc03329b70d8c9977249d76"
       }
     ]
   },
   {
     "id": "p-0087",
     "youtubeId": "w9fmMb8_dDk",
+    "youtubeTitle": "Metaverse  Metaverse Sözlüğü",
+    "series": "metaverse",
+    "episodeTitle": "Metaverse Sözlüğü",
     "title": "Metaverse / Metaverse Sözlüğü",
     "publishedAt": "2022-04-14",
     "duration": 840,
@@ -2248,23 +2509,26 @@
         "width": 400,
         "height": 225,
         "format": "webp",
-        "bytes": 8290,
-        "sha256": "dbc2f3b2e856ab8edd53382498502f6c9d8e20ffb91b52916d4ed7f40905ca08"
+        "bytes": 8824,
+        "sha256": "fe36c1e8448cc632a824bb301aa25dfb37f920e2c83cdffd64a2ec9e58926344"
       },
       {
         "path": "thumbs/p-0087-800.webp",
         "width": 800,
         "height": 450,
         "format": "webp",
-        "bytes": 19844,
-        "sha256": "bdec7f5fe8feca542c350aa3f1600fc1546479e6888225b62833cba1c97d19c4"
+        "bytes": 20946,
+        "sha256": "808a52fa20913216fe9581f72e2db01eb61b2f169a71c895282e53285f0745fd"
       }
     ]
   },
   {
     "id": "p-0088",
     "youtubeId": "tje8j7paXuU",
-    "title": "Metaverse / NFT nedir",
+    "youtubeTitle": "Metaverse  NFT nedir",
+    "series": "metaverse",
+    "episodeTitle": "NFT Nedir?",
+    "title": "Metaverse / NFT Nedir?",
     "publishedAt": "2022-04-14",
     "duration": 287,
     "summary": "NFT nedir, nasıl alınıp satılır ve nasıl yapılır?",
@@ -2274,23 +2538,26 @@
         "width": 400,
         "height": 225,
         "format": "webp",
-        "bytes": 7630,
-        "sha256": "04b27dc145b3b4e5db4ddced053b3a3aa46d2412ae644aebe9e15710c0c180ab"
+        "bytes": 8158,
+        "sha256": "bd7aa3786a71e60301250050c4e4a8c450f96ecbcec24f444b392191afa61777"
       },
       {
         "path": "thumbs/p-0088-800.webp",
         "width": 800,
         "height": 450,
         "format": "webp",
-        "bytes": 18296,
-        "sha256": "7d88f0bfd05ad1f773359d52fa8a9f76eeb5afd33d36758983c7f4a9f87a4595"
+        "bytes": 19606,
+        "sha256": "f530f3de1f197bc4d92ee30fa7f91a5b5c72da3553fc766ac253ab4d486ffd43"
       }
     ]
   },
   {
     "id": "p-0089",
     "youtubeId": "53QO6G3S9M8",
-    "title": "Almanca Rehberim Die Uhr",
+    "youtubeTitle": "Almanca Rehberim Die Uhr",
+    "series": "almanca-rehberim",
+    "episodeTitle": "Die Uhr",
+    "title": "Almanca Rehberim / Die Uhr",
     "publishedAt": "2022-04-15",
     "duration": 320,
     "summary": "Almancada saat sorma ve cevaplama.",
@@ -2300,16 +2567,16 @@
         "width": 400,
         "height": 225,
         "format": "webp",
-        "bytes": 10000,
-        "sha256": "5d34c50f004190537eae88a299967ee328036656002f67c82412802ab8d4a147"
+        "bytes": 10910,
+        "sha256": "014b2c8cc34a1b02a11041bb8c8968b7905721bb715db5d314fb316c8874a25d"
       },
       {
         "path": "thumbs/p-0089-800.webp",
         "width": 800,
         "height": 450,
         "format": "webp",
-        "bytes": 24296,
-        "sha256": "1e0e4eb416ce51a2c2f1ba55537820e703e85204153123697a1105d7877e43bc"
+        "bytes": 26034,
+        "sha256": "37941443ac543ea9de1e44ef5e25dc2cbdd56722ca750a880111c5224dc2b837"
       }
     ]
   }

@@ -67,11 +67,16 @@
             <h2 class="visually-hidden" id="bolumler-baslik">Bölümler</h2>
             <div class="toolbar podcast-toolbar" id="podcast-toolbar" hidden>
                 <fieldset class="filter-group">
+                    <legend>Seri</legend>
+                    <div class="chips" id="series-filter">
+                        <!-- PODCAST_SERIES -->
+                    </div>
+                </fieldset>
+                <fieldset class="filter-group">
                     <legend>Sırala</legend>
-                    <div class="chips">
-                        <button class="chip" type="button" data-sort="yeni" aria-pressed="true">En yeni</button>
+                    <div class="chips" id="sort-filter">
+                        <button class="chip" type="button" data-sort="seri" aria-pressed="true">Seri sırası</button>
                         <button class="chip" type="button" data-sort="az" aria-pressed="false">A–Z</button>
-                        <button class="chip" type="button" data-sort="za" aria-pressed="false">Z–A</button>
                     </div>
                 </fieldset>
             </div>

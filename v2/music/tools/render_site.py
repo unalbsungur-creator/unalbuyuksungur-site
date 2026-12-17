@@ -59,12 +59,17 @@ REVIEW_DATE = re.compile(r"^(\d{4})-(\d{2})-(\d{2})$")
 PODCASTS = "v2/podcast/data/podcasts.json"
 PODCAST_ID = re.compile(r"^p-\d{4}$")
 PODCAST_SUMMARY_MAX = 220
-MONTHS = {"tr": ("Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim",
-                 "Kasım", "Aralık"),
-          "en": ("January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
-                 "November", "December"),
-          "de": ("Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober",
-                 "November", "Dezember")}
+# Görev 256: seri sırası burada belirlenir: (anahtar, her dilde gösterilen ad, adın dili).
+PODCAST_SERIES = (("hicbir-sey", "Hiçbir Şey Göründüğü Gibi Değildir", "tr"),
+                  ("hayata-olumlu-bak", "Hayata Olumlu Bak", "tr"),
+                  ("mizah", "Mizah", "tr"),
+                  ("mevlana", "Mevlana", "tr"),
+                  ("turizm-anilari", "Turizm Anıları", "tr"),
+                  ("tourismus-stories", "Tourismus Stories", "de"),
+                  ("bir-kedi-gordum", "Bir Kedi Gördüm", "tr"),
+                  ("almanca-rehberim", "Almanca Rehberim", "tr"),
+                  ("roportaj", "Bir Sohbet Bir İnsan (Röportaj)", "tr"),
+                  ("metaverse", "Metaverse", "tr"))
 TR_PAGES = {"v2/blog/index.html": ("blog/", None)}
 TR_PAGES.update({f"v2/blog/{slug}/index.html": (f"blog/{slug}/", url) for slug, url in BLOG_POSTS.items()})
 # Görev 226: taslak yasal metinler — yalnız TR, kaynakta noindex, sitemap'e girmez (yalnız önizleme).
@@ -397,7 +402,9 @@ def load_podcasts(data):
         raise LocaleError(f"[PODCAST] podcasts.json okunamadı: {exc}") from None
     if not isinstance(episodes, list) or not episodes:
         raise LocaleError("[PODCAST] podcasts.json boş olmayan bir dizi olmalı")
-    fields = {"id", "youtubeId", "title", "publishedAt", "duration", "summary", "webImages"}
+    fields = {"id", "youtubeId", "youtubeTitle", "series", "episodeTitle", "title", "publishedAt", "duration",
+              "summary", "webImages"}
+    series = {key: name for key, name, _lang in PODCAST_SERIES}
     ids, videos = set(), set()
     for i, episode in enumerate(episodes):
         if not isinstance(episode, dict) or set(episode) != fields:
@@ -409,10 +416,14 @@ def load_podcasts(data):
             raise LocaleError(f"[PODCAST] {pid}: geçersiz ya da yinelenen youtubeId {video!r}")
         ids.add(pid)
         videos.add(video)
-        for key in ("title", "summary"):
+        for key in ("youtubeTitle", "episodeTitle", "title", "summary"):
             value = episode[key]
-            if not isinstance(value, str) or not value.strip() or value != value.strip():
+            if not isinstance(value, str) or not value.strip() or (key != "youtubeTitle" and value != value.strip()):
                 raise LocaleError(f"[PODCAST] {pid}: {key} boş ya da baş/son boşluklu")
+        if episode["series"] not in series:
+            raise LocaleError(f"[PODCAST] {pid}: bilinmeyen seri {episode['series']!r}")
+        if episode["title"] != f"{series[episode['series']]} / {episode['episodeTitle']}":
+            raise LocaleError(f"[PODCAST] {pid}: title 'Seri / Bölüm' biçiminde olmalı")
         if len(episode["summary"]) > PODCAST_SUMMARY_MAX:
             raise LocaleError(f"[PODCAST] {pid}: summary {PODCAST_SUMMARY_MAX} karakteri aşıyor")
         date = episode["publishedAt"]
@@ -432,15 +443,16 @@ def load_podcasts(data):
 
 
 def podcast_cards(text, episodes, locale, messages):
-    """Görev 255: en yeni üstte statik kartlar. Başlık ve özet Türkçe kalır (çevrilmez)."""
+    """Görev 255–256: seri sırasıyla statik kartlar. Seri adı, bölüm adı ve özet çevrilmez; tarih gösterilmez."""
     def t(key):
         return lookup(messages, locale, key)
 
     prefix = "" if locale == "tr" else "../../podcast/"
+    order = {key: n for n, (key, _name, _lang) in enumerate(PODCAST_SERIES)}
+    names = {key: (name, lang) for key, name, lang in PODCAST_SERIES}
     cards = []
-    for position, episode in enumerate(sorted(episodes, key=lambda e: (e["publishedAt"], e["id"]), reverse=True)):
-        year, month, day = (int(part) for part in episode["publishedAt"].split("-"))
-        date = f'{day}{"." if locale == "de" else ""} {MONTHS[locale][month - 1]} {year}'
+    for position, episode in enumerate(sorted(episodes, key=lambda e: (order[e["series"]], e["id"]))):
+        name, lang = names[episode["series"]]
         seconds = episode["duration"]
         duration = (f'{seconds} {t("podcast.seconds")}' if seconds < 60
                     else f'{(seconds + 30) // 60} {t("podcast.minutes")}')
@@ -452,19 +464,26 @@ def podcast_cards(text, episodes, locale, messages):
             urls.append(f"{prefix}{image['path']}?v={digest[:COVER_VERSION_LENGTH]}")
         lazy = ' loading="lazy"' if position >= 4 else ""
         cards.append(
-            f'                <li data-id="{episode["id"]}" data-date="{episode["publishedAt"]}">'
+            f'                <li data-id="{episode["id"]}" data-series="{episode["series"]}">'
             f'<article class="work-card"><div class="work-cover podcast-cover">'
             f'<img src="{urls[0]}" srcset="{urls[0]} 400w, {urls[1]} 800w" '
             f'sizes="(min-width: 1200px) 22vw, (min-width: 900px) 29vw, 45vw" width="400" height="225"{lazy} '
-            f'decoding="async" alt=""></div><div class="work-body"><h3 lang="tr">'
+            f'decoding="async" alt=""></div><div class="work-body">'
+            f'<p class="podcast-series" lang="{lang}">{html.escape(name, quote=False)}</p><h3 lang="{lang}">'
             f'<a class="work-open" href="https://www.youtube.com/watch?v={episode["youtubeId"]}" '
             f'target="_blank" rel="noopener noreferrer" data-video-id="{episode["youtubeId"]}">'
-            f'{html.escape(episode["title"], quote=False)}</a></h3>'
-            f'<p class="work-meta"><span><time datetime="{episode["publishedAt"]}">{date}</time></span>'
-            f'<span>{html.escape(duration, quote=False)}</span></p>'
+            f'{html.escape(episode["episodeTitle"], quote=False)}</a></h3>'
+            f'<p class="work-meta"><span>{html.escape(duration, quote=False)}</span></p>'
             f'<p class="podcast-summary" lang="tr">{html.escape(episode["summary"], quote=False)}</p>'
             f'</div></article></li>')
     newline = "\r\n" if "\r\n" in text else "\n"
+    chips = [("", t("music.everything"), None, len(episodes))]
+    chips += [(key, name, lang, sum(e["series"] == key for e in episodes)) for key, name, lang in PODCAST_SERIES]
+    buttons = [f'                        <button class="chip" type="button" data-series="{key}" '
+               f'aria-pressed="{"false" if key else "true"}">'
+               + (f'<span lang="{lang}">{html.escape(name, quote=False)}</span>' if lang else html.escape(name, quote=False))
+               + f'<span class="chip-count"> · {count}</span></button>' for key, name, lang, count in chips]
+    text = replace_once(text, "                        <!-- PODCAST_SERIES -->", newline.join(buttons))
     return replace_once(text, "                <!-- PODCAST_CARDS -->", newline.join(cards))
 
 
