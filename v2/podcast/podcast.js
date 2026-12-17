@@ -43,7 +43,27 @@
         }
     }
 
+    // Mobil şerit: sağdaki solma listenin sonunda kalkar.
+    function markEnd() {
+        seriesFilter.classList.toggle("is-end",
+            seriesFilter.scrollLeft + seriesFilter.clientWidth >= seriesFilter.scrollWidth - 1);
+    }
+
+    // Düğmeyi şeridin ortasına alır. scrollIntoView sayfayı dikeyde de kaydırdığı için yalnız scrollLeft değişir.
+    function center(chip) {
+        var box = seriesFilter.getBoundingClientRect();
+        var rect = chip.getBoundingClientRect();
+        seriesFilter.scrollLeft += rect.left - box.left - (box.width - rect.width) / 2;
+        markEnd();
+    }
+
     toolbar.hidden = false;
+    seriesFilter.addEventListener("scroll", markEnd, { passive: true });
+    window.addEventListener("resize", markEnd);
+    // Tab ile gelinen düğme yarım kalmasın. Fare/dokunma odağında şerit oynamaz (tıklama kaçmasın).
+    seriesFilter.addEventListener("focusin", function (event) {
+        if (event.target.matches(":focus-visible")) center(event.target);
+    });
     seriesFilter.addEventListener("click", function (event) {
         var chip = event.target.closest(".chip");
         if (chip) showSeries(chip.getAttribute("data-series"));
@@ -57,6 +77,7 @@
         press(sortFilter, chip);
     });
     showSeries(new URLSearchParams(window.location.search).get("seri") || "");
+    center(seriesFilter.querySelector('[aria-pressed="true"]'));
 
     grid.addEventListener("click", function (event) {
         var link = event.target.closest(".work-open");

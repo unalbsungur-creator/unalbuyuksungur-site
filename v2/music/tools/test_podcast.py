@@ -40,15 +40,18 @@ const cards = input.cards.map(c => node({ "data-id": c[0], "data-series": c[1] }
     { querySelector: () => ({ textContent: c[2] }) }));
 const grid = node({}, { children: cards.slice(), appendChild(c) {
     this.children.splice(this.children.indexOf(c), 1); this.children.push(c); } });
-const group = chips => node({}, { chips, querySelectorAll: () => chips, querySelector: () => null });
-const series = group([""].concat(input.series).map(k => node({ "data-series": k })));
+const group = chips => node({}, { chips, querySelectorAll: () => chips,
+    querySelector: () => chips.find(c => c.attrs["aria-pressed"] === "true"), scrollLeft: 0, clientWidth: 300,
+    scrollWidth: 1000, classList: { toggle() {} }, getBoundingClientRect: () => ({ left: 0, width: 300 }) });
+const series = group([""].concat(input.series).map((k, i) => node({ "data-series": k },
+    { getBoundingClientRect: () => ({ left: i * 100, width: 100 }) })));
 const sort = group(["seri", "az"].map(k => node({ "data-sort": k })));
 const byId = { "podcast-grid": grid, "podcast-toolbar": node({}), "series-filter": series, "sort-filter": sort,
                "podcast-panel": node({}, { querySelector: () => node({}) }) };
 let url = "/podcast/" + input.search;
 global.document = { getElementById: id => byId[id], querySelectorAll: () => [] };
 global.window = { location: { pathname: "/podcast/", search: input.search, hash: "" },
-                  history: { replaceState: (_a, _b, u) => { url = u; } } };
+                  history: { replaceState: (_a, _b, u) => { url = u; } }, addEventListener() {} };
 eval(fs.readFileSync(%s, "utf8"));
 window.UNAL_FRESH = global.UNAL_FRESH || module.exports;
 eval(fs.readFileSync(%s, "utf8"));
@@ -57,7 +60,7 @@ for (const [where, value] of input.click || []) {
     const chip = box.chips.find(c => (c.attrs["data-series"] ?? c.attrs["data-sort"]) === value);
     box.listeners.click({ target: chip });
 }
-console.log(JSON.stringify({ url, visible: grid.children.filter(c => !c.hidden).map(c => c.attrs["data-id"]),
+console.log(JSON.stringify({ url, scrollLeft: series.scrollLeft, visible: grid.children.filter(c => !c.hidden).map(c => c.attrs["data-id"]),
     pressed: series.chips.filter(c => c.attrs["aria-pressed"] === "true").map(c => c.attrs["data-series"]) }));
 """ % (json.dumps((ROOT / "v2/music/freshness.js").as_posix()), json.dumps((ROOT / "v2/podcast/podcast.js").as_posix()))
 
@@ -147,9 +150,18 @@ class PodcastPageTests(unittest.TestCase):
             prefix = "" if locale == "tr" else locale + "/"
             page = html.unescape(self.pages[f"v2/{prefix}privacy/index.html"])
             self.assertIn(sentence, page, locale)
+            self.assertIn({"tr": "Site çerez kullanmaz.", "en": "The site does not use cookies.",
+                           "de": "Die Website verwendet keine Cookies."}[locale] + " ", page, locale)
         for rel, page in self.pages.items():
             self.assertNotRegex(html.unescape(page), r"analiz \(analytics\) aracı kullanmaz|no cookies or analytics"
                                 r"|keine Cookies oder Analysedienste", rel)
+
+    def test_mobile_series_filter_is_one_scrollable_row(self):
+        css = (ROOT / "v2/podcast/podcast.css").read_text(encoding="utf-8")
+        mobile = css[css.index("@media (max-width: 768px)"):]
+        for rule in ("flex-wrap: nowrap;", "overflow-x: auto;", "white-space: nowrap;", "flex-shrink: 0;",
+                     "scroll-snap-type: x proximity;", "mask-image:"):
+            self.assertIn(rule, mobile)
 
     @unittest.skipUnless(shutil.which("node"), "Node gerekir")
     def test_series_filter_follows_the_url(self):
@@ -165,6 +177,7 @@ class PodcastPageTests(unittest.TestCase):
         chosen = run("?seri=mizah")
         self.assertEqual((chosen["visible"], chosen["pressed"], chosen["url"]),
                          (["p-0012", "p-0013"], ["mizah"], "/podcast/?seri=mizah"))
+        self.assertEqual(chosen["scrollLeft"], 200)  # 4. düğme (sol 300) 300 px'lik şeridin ortasına
         for invalid in ("", "?seri=yok"):
             all_cards = run(invalid)
             self.assertEqual((len(all_cards["visible"]), all_cards["pressed"], all_cards["url"]), (3, [""], "/podcast/"))

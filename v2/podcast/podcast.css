@@ -74,3 +74,40 @@
     margin: 18px 0 0;
     color: var(--muted);
 }
+
+/* Görev 257: mobilde seri düğmeleri tek satır, yatay kaydırmalı. İç boşluk odak çerçevesi içindir. */
+@media (max-width: 768px) {
+    .filter-group--series legend {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+    }
+
+    #series-filter {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        margin: 0 -6px;
+        padding: 6px;
+        scroll-padding-inline: 48px;
+        scroll-snap-type: x proximity;
+        scrollbar-width: none;
+    }
+
+    #series-filter::-webkit-scrollbar {
+        display: none;
+    }
+
+    #series-filter .chip {
+        flex-shrink: 0;
+        white-space: nowrap;
+        scroll-snap-align: center;
+    }
+
+    #series-filter:not(.is-end) {
+        -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent);
+        mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent);
+    }
+}
