@@ -313,6 +313,27 @@ class MultilingualTests(unittest.TestCase):
             self.assertIn(note, " ".join(html.unescape(page).split()), locale)
             self.assertIn("youtube-nocookie.com", page)
 
+    def test_privacy_youtube_player_load_cookies_and_policy_link(self):
+        """Görev 258: tıklamadan yüklenmez; tıklanınca YouTube'a bağlanılır; çerez kullanabilir; politika bağlantısı."""
+        meanings = {
+            "tr": ("basana kadar yüklenmez.", "oynatıcısı (youtube-nocookie.com) yüklenir ve YouTube'a bağlantı kurulur",
+                   "YouTube kendi çerezlerini veya benzeri teknolojileri kullanabilir", "YouTube'un gizlilik politikası",
+                   "Site çerez kullanmaz.", "Cloudflare Web Analytics kullanılır."),
+            "en": ("do not load until you press play.", "is loaded and a connection to YouTube is made",
+                   "YouTube may use its own cookies or similar technologies", "YouTube's privacy policy",
+                   "The site does not use cookies.", "Cloudflare Web Analytics is used"),
+            "de": ("erst geladen, wenn Sie auf Abspielen drücken.", "geladen und eine Verbindung zu YouTube hergestellt",
+                   "kann YouTube eigene Cookies oder ähnliche Technologien verwenden",
+                   "die Datenschutzerklärung von YouTube", "Die Website verwendet keine Cookies.",
+                   "Cloudflare Web Analytics eingesetzt")}
+        for locale, sentences in meanings.items():
+            page = self.pages[f"v2/{'' if locale == 'tr' else locale + '/'}privacy/index.html"].decode("utf-8")
+            text = " ".join(html.unescape(page).split())
+            for sentence in sentences[:3] + sentences[4:]:
+                self.assertIn(sentence, text, locale)
+            self.assertIn('<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">'
+                          f'{sentences[3]}</a>', html.unescape(page), locale)
+
     def test_cover_urls_are_content_versioned(self):
         """Görev 241: build'in ürettiği bütün HTML'deki kapak adresleri ?v=<sha256[:12]> taşır (catalog.js, work.js
         imageUrl() ve og:image ile aynı kural); sürüm görsel içeriğine bağlıdır."""
