@@ -163,3 +163,15 @@
         transition: none;
     }
 }
+
+/* Görev 255: yedi menü öğesi dar masaüstünde tek satırda kalır (861px altı açılır menüdür). */
+@media (min-width: 861px) and (max-width: 999px) {
+    .site-header .nav-list {
+        gap: 12px;
+    }
+
+    .site-header .nav-list > li > a {
+        font-size: 11.5px;
+        letter-spacing: 0.5px;
+    }
+}

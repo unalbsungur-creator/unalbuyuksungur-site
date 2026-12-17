@@ -1,0 +1,65 @@
+/* Görev 255: Podcast sayfası. Kart, çip, panel ve oynatıcı stilleri catalog.css / work.css'ten gelir. */
+.podcast-intro h1 {
+    margin: 12px 0;
+}
+
+.podcast-toolbar {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.podcast-toolbar[hidden] {
+    display: none;
+}
+
+.work-cover.podcast-cover {
+    aspect-ratio: 16 / 9;
+}
+
+.podcast-summary {
+    display: -webkit-box;
+    margin: 8px 0 0;
+    overflow: hidden;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+}
+
+.podcast-all {
+    max-width: var(--content-width);
+    margin: 40px auto 0;
+    font-size: 14px;
+}
+
+.podcast-all a,
+.podcast-panel .video-actions a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--gold);
+}
+
+.podcast-panel-body {
+    padding: clamp(20px, 3vw, 40px);
+    padding-top: 68px;
+}
+
+.podcast-panel-body h2 {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: clamp(22px, 2.6vw, 32px);
+    font-weight: 400;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+}
+
+.podcast-panel-body .work-meta {
+    margin: 10px 0 18px;
+}
+
+.podcast-panel-summary {
+    margin: 18px 0 0;
+    color: var(--muted);
+}

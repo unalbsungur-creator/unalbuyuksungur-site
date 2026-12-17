@@ -4,6 +4,7 @@ Turkish source pages stay authoritative. All generated pages live only in the pu
 package; catalog records, lyrics, stories, covers and media are never rewritten.
 """
 
+import datetime
 import html
 import json
 import posixpath
@@ -16,7 +17,8 @@ ROOT = "v2/"
 # profile göre üretilir; kaynak sayfalar bu etiketleri taşımaz. og:image, hero görselinin 1200×630 türevidir.
 # Görev 231: gizlilik sayfası TR/EN/DE kabuk sayfasıdır (önceden yalnız TR + sabit EN/DE özet bölümleri).
 # Görev 240: video klip sayfası (stüdyo alt sayfası) TR/EN/DE kabuk sayfasıdır.
-SHELL_ROUTES = {"home": "", "catalog": "music/", "studio": "studio/", "privacy": "privacy/", "video": "studio/video/"}
+SHELL_ROUTES = {"home": "", "catalog": "music/", "studio": "studio/", "privacy": "privacy/", "video": "studio/video/",
+                "podcast": "podcast/"}
 OG_IMAGE = {"path": "images/og/unal-digital-world-og-1200x630.jpg", "type": "image/jpeg",
             "width": "1200", "height": "630"}
 SEO_TAG = re.compile(r'<link rel="(canonical|alternate)"|<meta (property="og:(?!locale")|name="twitter:)')
@@ -53,6 +55,16 @@ def cover_url(prefix, item):
 REVIEWS = "v2/studio/reviews.json"
 REVIEW_NAME = re.compile(r"^[^\s<>&\d][^<>&\d]{0,40}\s[A-ZÇĞİÖŞÜ]\.$")  # ad + soyadın baş harfi: "Ayşe K."
 REVIEW_DATE = re.compile(r"^(\d{4})-(\d{2})-(\d{2})$")
+# Görev 255: podcast bölümleri (CASTHINK) — sayfaya build sırasında işlenir; dosya ayrıca yayımlanmaz.
+PODCASTS = "v2/podcast/data/podcasts.json"
+PODCAST_ID = re.compile(r"^p-\d{4}$")
+PODCAST_SUMMARY_MAX = 220
+MONTHS = {"tr": ("Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim",
+                 "Kasım", "Aralık"),
+          "en": ("January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
+                 "November", "December"),
+          "de": ("Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober",
+                 "November", "Dezember")}
 TR_PAGES = {"v2/blog/index.html": ("blog/", None)}
 TR_PAGES.update({f"v2/blog/{slug}/index.html": (f"blog/{slug}/", url) for slug, url in BLOG_POSTS.items()})
 # Görev 226: taslak yasal metinler — yalnız TR, kaynakta noindex, sitemap'e girmez (yalnız önizleme).
@@ -83,6 +95,7 @@ SURFACES = {
     "studio": ("v2/studio/index.html", "studio/index.html"),
     "privacy": ("v2/privacy/index.html", "privacy/index.html"),
     "video": ("v2/studio/video/index.html", "studio/video/index.html"),
+    "podcast": ("v2/podcast/index.html", "podcast/index.html"),
 }
 TEXT_NODE = re.compile(r">([^<>]+)<")
 ATTRIBUTE = re.compile(r'\b(?P<name>aria-label|data-external-label|alt|placeholder)="(?P<value>[^"]*)"')
@@ -376,6 +389,85 @@ def studio_reviews(text, reviews, locale, messages):
     return replace_once(text, marker, section)
 
 
+def load_podcasts(data):
+    """Görev 255: podcasts.json'u doğrular (zorunlu alanlar, benzersiz kimlikler, tarih, özet, 400/800 görsel)."""
+    try:
+        episodes = json.loads(data.decode("utf-8"))
+    except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+        raise LocaleError(f"[PODCAST] podcasts.json okunamadı: {exc}") from None
+    if not isinstance(episodes, list) or not episodes:
+        raise LocaleError("[PODCAST] podcasts.json boş olmayan bir dizi olmalı")
+    fields = {"id", "youtubeId", "title", "publishedAt", "duration", "summary", "webImages"}
+    ids, videos = set(), set()
+    for i, episode in enumerate(episodes):
+        if not isinstance(episode, dict) or set(episode) != fields:
+            raise LocaleError(f"[PODCAST] #{i}: alanlar tam olarak {sorted(fields)} olmalı")
+        pid, video = episode["id"], episode["youtubeId"]
+        if not isinstance(pid, str) or not PODCAST_ID.fullmatch(pid) or pid in ids:
+            raise LocaleError(f"[PODCAST] #{i}: geçersiz ya da yinelenen id {pid!r}")
+        if not isinstance(video, str) or not YOUTUBE_ID.fullmatch(video) or video in videos:
+            raise LocaleError(f"[PODCAST] {pid}: geçersiz ya da yinelenen youtubeId {video!r}")
+        ids.add(pid)
+        videos.add(video)
+        for key in ("title", "summary"):
+            value = episode[key]
+            if not isinstance(value, str) or not value.strip() or value != value.strip():
+                raise LocaleError(f"[PODCAST] {pid}: {key} boş ya da baş/son boşluklu")
+        if len(episode["summary"]) > PODCAST_SUMMARY_MAX:
+            raise LocaleError(f"[PODCAST] {pid}: summary {PODCAST_SUMMARY_MAX} karakteri aşıyor")
+        date = episode["publishedAt"]
+        try:
+            if not isinstance(date, str) or not REVIEW_DATE.fullmatch(date):
+                raise ValueError
+            datetime.date.fromisoformat(date)
+        except ValueError:
+            raise LocaleError(f"[PODCAST] {pid}: publishedAt YYYY-MM-DD olmalı") from None
+        if type(episode["duration"]) is not int or episode["duration"] <= 0:
+            raise LocaleError(f"[PODCAST] {pid}: duration pozitif tam sayı (saniye) olmalı")
+        images = episode["webImages"]
+        if not isinstance(images, list) or [x.get("width") for x in images] != [400, 800] \
+                or [x.get("path") for x in images] != [f"thumbs/{pid}-400.webp", f"thumbs/{pid}-800.webp"]:
+            raise LocaleError(f"[PODCAST] {pid}: 400 ve 800 genişlikli küçük resim gerekli")
+    return episodes
+
+
+def podcast_cards(text, episodes, locale, messages):
+    """Görev 255: en yeni üstte statik kartlar. Başlık ve özet Türkçe kalır (çevrilmez)."""
+    def t(key):
+        return lookup(messages, locale, key)
+
+    prefix = "" if locale == "tr" else "../../podcast/"
+    cards = []
+    for position, episode in enumerate(sorted(episodes, key=lambda e: (e["publishedAt"], e["id"]), reverse=True)):
+        year, month, day = (int(part) for part in episode["publishedAt"].split("-"))
+        date = f'{day}{"." if locale == "de" else ""} {MONTHS[locale][month - 1]} {year}'
+        seconds = episode["duration"]
+        duration = (f'{seconds} {t("podcast.seconds")}' if seconds < 60
+                    else f'{(seconds + 30) // 60} {t("podcast.minutes")}')
+        urls = []
+        for image in episode["webImages"]:
+            digest = image.get("sha256")
+            if not isinstance(digest, str) or not SHA256_HEX.fullmatch(digest):
+                raise LocaleError(f"[COVER-VERSION] {image.get('path')!r}: geçerli sha256 yok")
+            urls.append(f"{prefix}{image['path']}?v={digest[:COVER_VERSION_LENGTH]}")
+        lazy = ' loading="lazy"' if position >= 4 else ""
+        cards.append(
+            f'                <li data-id="{episode["id"]}" data-date="{episode["publishedAt"]}">'
+            f'<article class="work-card"><div class="work-cover podcast-cover">'
+            f'<img src="{urls[0]}" srcset="{urls[0]} 400w, {urls[1]} 800w" '
+            f'sizes="(min-width: 1200px) 22vw, (min-width: 900px) 29vw, 45vw" width="400" height="225"{lazy} '
+            f'decoding="async" alt=""></div><div class="work-body"><h3 lang="tr">'
+            f'<a class="work-open" href="https://www.youtube.com/watch?v={episode["youtubeId"]}" '
+            f'target="_blank" rel="noopener noreferrer" data-video-id="{episode["youtubeId"]}">'
+            f'{html.escape(episode["title"], quote=False)}</a></h3>'
+            f'<p class="work-meta"><span><time datetime="{episode["publishedAt"]}">{date}</time></span>'
+            f'<span>{html.escape(duration, quote=False)}</span></p>'
+            f'<p class="podcast-summary" lang="tr">{html.escape(episode["summary"], quote=False)}</p>'
+            f'</div></article></li>')
+    newline = "\r\n" if "\r\n" in text else "\n"
+    return replace_once(text, "                <!-- PODCAST_CARDS -->", newline.join(cards))
+
+
 def studio_orders_closed(text, expected=4):
     """Görev 232: kaynak (TR) stüdyo sayfasında satın alma bağlantılarını pasifleştirir ve not ekler.
     Görev 240: video sayfasında üç bağlantı (expected=3)."""
@@ -417,7 +509,7 @@ def relative_route(source, locale, route):
 
 
 def render_page(text, locale, surface, messages, config, work=None, profile="preview", catalog=None,
-                orders_open=None, reviews=None, video_orders_open=None):
+                orders_open=None, reviews=None, video_orders_open=None, podcasts=None):
     """Localize a source HTML document while keeping stable catalog facts and shared assets."""
     original, route = SURFACES[surface]
     orders_open = STUDIO_ORDERS_OPEN if orders_open is None else orders_open
@@ -442,7 +534,8 @@ def render_page(text, locale, surface, messages, config, work=None, profile="pre
     if surface == "studio" and locale == "tr":
         text = faq_json_ld(text)
     seo_route = {"home": "", "catalog": "music/", "work": "music/work/", "studio": "studio/",
-                 "privacy": "privacy/", "video": "studio/video/"}[surface]
+                 "privacy": "privacy/", "video": "studio/video/",
+                 "podcast": "podcast/"}[surface]
     if work is not None:
         if not WORK_ID.fullmatch(work["id"]):
             raise LocaleError("[I18N-WORK] invalid work id")
@@ -453,9 +546,10 @@ def render_page(text, locale, surface, messages, config, work=None, profile="pre
     if locale != "tr":
         text = replace_once(text, '<html lang="tr"', f'<html lang="{locale}"')
         text = localize_text(text, locale, messages)
-        if surface in ("home", "catalog", "studio", "privacy", "video"):
+        if surface in SHELL_ROUTES:
             description_key = {"home": "home.meta", "catalog": "music.description",
-                               "studio": "studio.meta", "privacy": "privacy.meta", "video": "video.meta"}[surface]
+                               "studio": "studio.meta", "privacy": "privacy.meta", "video": "video.meta",
+                               "podcast": "podcast.meta"}[surface]
             # Görev 221: the attribute may be wrapped onto the next line (\s+), which previously left it untranslated.
             text = re.sub(r'(<meta name="description"\s+content=")[^"]*(")',
                           lambda m: m[1] + html.escape(lookup(messages, locale, description_key), quote=True) + m[2],
@@ -542,6 +636,12 @@ def render_page(text, locale, surface, messages, config, work=None, profile="pre
                       "../../music/images/": "../../../music/images/", "../../i18n/": "../../../i18n/",
                       "../../site-nav.": "../../../site-nav.", "../../external-links.js": "../../../external-links.js",
                       "../../yasal/": "../../../yasal/"},
+            "podcast": {"../music/catalog.css": "../../music/catalog.css",
+                        "../music/work/work.css": "../../music/work/work.css",
+                        "../music/freshness.js": "../../music/freshness.js", "podcast.css": "../../podcast/podcast.css",
+                        "podcast.js": "../../podcast/podcast.js", "../images/": "../../images/",
+                        "../i18n/": "../../i18n/", "../site-nav.": "../../site-nav.",
+                        "../external-links.js": "../../external-links.js"},
         }[surface]
 
         def asset(m):
@@ -602,6 +702,11 @@ def render_page(text, locale, surface, messages, config, work=None, profile="pre
     if surface == "studio":
         # yerelleştirmeden sonra: yorum metinleri sözlükle çevrilmez, olduğu gibi kalır
         text = studio_reviews(text, reviews or [], locale, messages)
+    if surface == "podcast":
+        # yerelleştirmeden sonra: bölüm başlıkları ve özetler çevrilmez
+        if podcasts is None:
+            raise LocaleError("[PODCAST] the podcast page needs the episode list")
+        text = podcast_cards(text, podcasts, locale, messages)
     if surface in SHELL_ROUTES:
         text = shell_seo(text, locale, surface, profile, config)
     return text.encode("utf-8")
@@ -612,6 +717,7 @@ def render(catalog, sources, profile="preview", studio_orders_open=None, video_o
         raise LocaleError(f"[I18N-PROFILE] unknown profile: {profile!r}")
     config, messages = load_messages(lambda rel: sources[rel])
     reviews = load_reviews(sources[REVIEWS])
+    podcasts = load_podcasts(sources[PODCASTS])
     tr_pages = render_pages.render_work_pages(catalog, sources[SURFACES["work"][0]], profile)
     works = {w["id"]: w for w in catalog["works"]}
     pages = {}
@@ -626,13 +732,14 @@ def render(catalog, sources, profile="preview", studio_orders_open=None, video_o
         source = SURFACES[surface][0]
         pages[source] = render_page(sources[source].decode("utf-8"), "tr", surface, messages, config,
                                     profile=profile, catalog=catalog, orders_open=studio_orders_open,
-                                    reviews=reviews, video_orders_open=video_orders_open)
+                                    reviews=reviews, video_orders_open=video_orders_open,
+                                    podcasts=podcasts)
     for locale in ("en", "de"):
         for surface, (source, route) in SURFACES.items():
             pages["v2/" + locale + "/" + route] = render_page(
                 sources[source].decode("utf-8"), locale, surface, messages, config, profile=profile,
                 catalog=catalog, orders_open=studio_orders_open, reviews=reviews,
-                video_orders_open=video_orders_open)
+                video_orders_open=video_orders_open, podcasts=podcasts)
     for rel in TR_PAGES:
         pages[rel] = tr_page_seo(sources[rel].decode("utf-8"), rel, profile).encode("utf-8")
     return pages
