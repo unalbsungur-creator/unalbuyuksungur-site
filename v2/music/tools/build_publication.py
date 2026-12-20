@@ -79,6 +79,7 @@ SITE_FILES = (
     "v2/images/unal-digital-world-hero-1672.webp",
     "v2/images/og/unal-digital-world-og-1200x630.jpg",
     # Görev 242: yer tutucular yerine gerçek proje görselleri (ekran görüntüsü veya marka kapağı; 1200×675 WebP).
+    "v2/images/projects/3devre-halisaha-brand-1200.webp",
     "v2/images/projects/dilek-kutum-brand-1200.webp",
     "v2/images/projects/faos-brand-1200.webp",
     "v2/images/projects/istec-homepage-1200.webp",
