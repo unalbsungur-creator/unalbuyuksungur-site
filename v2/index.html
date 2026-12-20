@@ -598,7 +598,8 @@
             list-style: none;
         }
 
-        /* Görev 243: masaüstü 3 sütunda son satırdaki tek/eksik kart(lar) ortalanır. 6 izli ızgarada her kart
+        /* Görev 243: masaüstü 3 sütunda son satırdaki eksik kart(lar) ortalanır; tek kart kalacaksa son dört kart
+           2 + 2 ortalanır (Görev 260). 6 izli ızgarada her kart
            2 iz kaplar; kart genişliği 3 sütunla aynıdır ((genişlik - 2 boşluk) / 3). */
         @media (min-width: 1101px) {
             .project-grid {
@@ -609,8 +610,9 @@
                 grid-column: span 2;
             }
 
-            .project-grid > li:last-child:nth-child(3n + 1) {
-                grid-column: 3 / span 2;
+            .project-grid > li:nth-last-child(4):nth-child(3n + 1),
+            .project-grid > li:nth-last-child(2):nth-child(3n + 3) {
+                grid-column: 2 / span 2;
             }
 
             .project-grid > li:nth-last-child(2):nth-child(3n + 1) {
@@ -2103,13 +2105,41 @@
                     <li>
                         <article class="project-card">
                             <figure class="project-media">
-                                <img src="images/projects/tralvid-brand-1200.webp" width="1200" height="675"
-                                    loading="lazy" decoding="async" alt="TRALVID logosu ve marka görseli">
+                                <img src="images/projects/tralvid-agency-brand-1200.webp" width="1200" height="675"
+                                    loading="lazy" decoding="async" alt="TRALVID Agency logosu">
                             </figure>
                             <div class="project-body">
-                                <h3>TRALVID</h3>
-                                <p class="project-category">Turizm deneyimi</p>
-                                <p class="project-description">Misafir deneyimini daha akıcı kılan bir yaklaşım.</p>
+                                <h3>TRALVID Agency</h3>
+                                <p class="project-category">Acente şikâyet yönetimi</p>
+                                <p class="project-description">Acenteler için şikâyet yönetimi: her şikâyet rezervasyona bağlanır, TRAVI sözleşmeye göre yol gösterir.</p>
+                                <div class="project-footer"><span class="project-status">Özel pilot</span></div>
+                            </div>
+                        </article>
+                    </li>
+                    <li>
+                        <article class="project-card">
+                            <figure class="project-media">
+                                <img src="images/projects/tralvid-hotel-brand-1200.webp" width="1200" height="675"
+                                    loading="lazy" decoding="async" alt="TRALVID Hotel logosu">
+                            </figure>
+                            <div class="project-body">
+                                <h3>TRALVID Hotel</h3>
+                                <p class="project-category">Otel şikâyet yanıtı (ACRM)</p>
+                                <p class="project-description">Oteller için: her dildeki şikâyet Türkçe özetlenir, departmanların yanıtı misafirin dilinde derlenir.</p>
+                                <div class="project-footer"><span class="project-status">Özel pilot</span></div>
+                            </div>
+                        </article>
+                    </li>
+                    <li>
+                        <article class="project-card">
+                            <figure class="project-media">
+                                <img src="images/projects/tralvid-tour-operator-brand-1200.webp" width="1200" height="675"
+                                    loading="lazy" decoding="async" alt="TRALVID Tour Operator logosu">
+                            </figure>
+                            <div class="project-body">
+                                <h3>TRALVID Tour Operator</h3>
+                                <p class="project-category">Tur operatörü süreci (TOS)</p>
+                                <p class="project-description">Tur operatörleri için: şikâyetin acenteye süreli iletimi, savunma, tazminat ve kapanış tek akışta.</p>
                                 <div class="project-footer"><span class="project-status">Özel pilot</span></div>
                             </div>
                         </article>

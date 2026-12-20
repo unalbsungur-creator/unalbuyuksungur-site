@@ -117,16 +117,16 @@ class BuildPublicationTests(unittest.TestCase):
     def test_output_is_exactly_the_allowlist(self):
         manifest = self.build()
         web = expected_web_files()
-        self.assertEqual(len(web), 461 + 2 * len(PODCASTS))  # Görev 259: +1 proje görseli (7 -> 8); Görev 242: proje görselleri 6 -> 7;  # Görev 236: +30 WebP. V1 favicon, V2 favicon ile aynı paket yoluna düşer (alias)
+        self.assertEqual(len(web), 463 + 2 * len(PODCASTS))  # Görev 260: proje görselleri 8 -> 10; Görev 259: +1 proje görseli (7 -> 8); Görev 242: proje görselleri 6 -> 7;  # Görev 236: +30 WebP. V1 favicon, V2 favicon ile aynı paket yoluna düşer (alias)
         self.assertEqual(len(PAGES), 82)  # Görev 236: +10 "Yakında" eser
         generated = {"_headers", "_redirects", "robots.txt"}
         self.assertEqual(set(self.tree()), published(web) | published(ALL_PAGES) | generated)
-        self.assertEqual(len(self.tree()), 916)  # Görev 259: +1 proje görseli; Görev 242: +1 proje görseli; Görev 240: + video sayfası (TR/EN/DE)
+        self.assertEqual(len(self.tree()), 918)  # Görev 260: +2 proje görseli; Görev 259: +1 proje görseli; Görev 242: +1 proje görseli; Görev 240: + video sayfası (TR/EN/DE)
         self.assertEqual([n for n in self.tree() if n.startswith(("v2/", "legacy/"))], [])
-        self.assertEqual((manifest["webFiles"], manifest["copiedFiles"], manifest["renderedPages"]), (913, 638, 275))
-        self.assertEqual(manifest["totalOutputFiles"], 916)
+        self.assertEqual((manifest["webFiles"], manifest["copiedFiles"], manifest["renderedPages"]), (915, 640, 275))
+        self.assertEqual(manifest["totalOutputFiles"], 918)
         self.assertEqual(manifest["profile"], "preview")
-        self.assertEqual(manifest["groups"], {"site": 44, "data": 2, "lyrics": 78, "stories": 78, "webp": 246,
+        self.assertEqual(manifest["groups"], {"site": 46, "data": 2, "lyrics": 78, "stories": 78, "webp": 246,
                                                "legacyImages": 12, "podcastThumbs": 178, "pages": 275})
         self.assertEqual([(a["path"], a["source"], a["sameAs"]) for a in manifest["aliases"]],
                          [("images/favicon.jpg.jpeg", "v2/legacy/v1-images/favicon.jpg.jpeg",
@@ -136,19 +136,20 @@ class BuildPublicationTests(unittest.TestCase):
         source = (REPO / "v2/index.html").read_text(encoding="utf-8")
         section = source.split('<section class="projects"', 1)[1].split('</section>', 1)[0]
         # Görev 242: Next Point Monitor, Next Point TR'nin hemen arkasında; OpenFAOS'un görünen adı FAOS.
-        projects = ("MINDOT", "Next Point TR", "Next Point Monitor", "FAOS", "TRALVID", "İŞTEÇ", "Dilek Kutum", "3. Devre Halı Saha")
+        projects = ("MINDOT", "Next Point TR", "Next Point Monitor", "FAOS", "TRALVID Agency", "TRALVID Hotel", "TRALVID Tour Operator",
+                    "İŞTEÇ", "Dilek Kutum", "3. Devre Halı Saha")
         positions = [section.index(f"<h3>{name}</h3>") for name in projects]
         self.assertEqual(positions, sorted(positions))
-        self.assertEqual(section.count('<article class="project-card">'), 8)
+        self.assertEqual(section.count('<article class="project-card">'), 10)
         self.assertEqual(section.count('class="project-media" href='), 3)
         self.assertEqual(section.count('class="project-link" href='), 3)
         self.assertEqual(section.count('target="_blank"'), 6)
         self.assertEqual(section.count('rel="noopener noreferrer"'), 6)
-        self.assertEqual(section.count('loading="lazy" decoding="async"'), 8)
-        self.assertEqual(section.count('width="1200" height="675"'), 8)
-        self.assertEqual(section.count('class="project-status"'), 8)
-        self.assertEqual(section.count('alt="'), 8)
-        self.assertEqual(section.count('<figure class="project-media">'), 5)
+        self.assertEqual(section.count('loading="lazy" decoding="async"'), 10)
+        self.assertEqual(section.count('width="1200" height="675"'), 10)
+        self.assertEqual(section.count('class="project-status"'), 10)
+        self.assertEqual(section.count('alt="'), 10)
+        self.assertEqual(section.count('<figure class="project-media">'), 7)
         self.assertEqual(section.count("https://3devrehalisaha.com/"), 2)
         self.assertEqual(section.count("https://mind-ot.com/"), 2)
         self.assertEqual(section.count("https://nextpointtr.com/"), 2)
@@ -164,7 +165,13 @@ class BuildPublicationTests(unittest.TestCase):
         center = style.split("@media (min-width: 1101px) {", 1)[1].split("\n        }\n", 1)[0]
         self.assertRegex(center, r"\.project-grid \{\s*grid-template-columns: repeat\(6, minmax\(0, 1fr\)\);")
         self.assertRegex(center, r"\.project-grid > li \{\s*grid-column: span 2;")
-        for selector, column in ((":last-child:nth-child(3n + 1)", 3), (":nth-last-child(2):nth-child(3n + 1)", 2),
+        self.assertRegex(center, r"nth-last-child\(4\):nth-child\(3n \+ 1\),")
+        self.assertNotIn("<h3>TRALVID</h3>", section)
+        for name in ("Agency", "Hotel", "Tour Operator"):
+            card = section.split(f"<h3>TRALVID {name}</h3>", 1)[1].split("</article>", 1)[0]
+            self.assertIn('<span class="project-status">Özel pilot</span>', card)
+            self.assertNotIn("<a ", card)
+        for selector, column in ((":nth-last-child(2):nth-child(3n + 3)", 2), (":nth-last-child(2):nth-child(3n + 1)", 2),
                                  (":last-child:nth-child(3n + 2)", 4)):
             self.assertRegex(center, re.escape(".project-grid > li" + selector) + r" \{\s*grid-column: "
                              + str(column) + " / span 2;")
@@ -177,13 +184,13 @@ class BuildPublicationTests(unittest.TestCase):
         for asset in (
                 "dilek-kutum-brand-1200.webp", "istec-homepage-1200.webp", "mindot-homepage-1200.webp",
                 "next-point-tr-homepage-1200.webp", "next-point-monitor-brand-1200.webp",
-                "faos-brand-1200.webp", "tralvid-brand-1200.webp", "3devre-halisaha-brand-1200.webp"):
+                "faos-brand-1200.webp", "tralvid-agency-brand-1200.webp", "tralvid-hotel-brand-1200.webp", "tralvid-tour-operator-brand-1200.webp", "3devre-halisaha-brand-1200.webp"):
             self.assertIn(f'images/projects/{asset}', section)
             self.assertEqual(Image.open(REPO / "v2/images/projects" / asset).size, (1200, 675))
         self.assertEqual(sorted(p.name for p in (REPO / "v2/images/projects").iterdir()), sorted(
             ("dilek-kutum-brand-1200.webp", "istec-homepage-1200.webp", "mindot-homepage-1200.webp",
              "next-point-tr-homepage-1200.webp", "next-point-monitor-brand-1200.webp",
-             "faos-brand-1200.webp", "tralvid-brand-1200.webp", "3devre-halisaha-brand-1200.webp")))
+             "faos-brand-1200.webp", "tralvid-agency-brand-1200.webp", "tralvid-hotel-brand-1200.webp", "tralvid-tour-operator-brand-1200.webp", "3devre-halisaha-brand-1200.webp")))
 
     def test_project_images_are_versioned(self):
         """Görev 242: üretilen ana sayfalarda (TR/EN/DE) proje görselleri ?v=<içerik SHA-256[:10]> taşır."""
@@ -192,15 +199,18 @@ class BuildPublicationTests(unittest.TestCase):
         for page in ("index.html", "en/index.html", "de/index.html"):
             html = tree[page].decode("utf-8")
             refs = re.findall(r'src="([^"]*images/projects/([\w-]+\.webp))(\?v=[0-9a-f]+)?"', html)
-            self.assertEqual(len(refs), 8, page)
+            self.assertEqual(len(refs), 10, page)
             for _, name, version in refs:
                 digest = bp.sha256((REPO / "v2/images/projects" / name).read_bytes())
                 self.assertEqual(version, "?v=" + digest[:bp.VERSION_LENGTH], (page, name))
         for locale, page in (("tr", "index.html"), ("en", "en/index.html"), ("de", "de/index.html")):
             messages = json.loads((REPO / f"v2/i18n/{locale}.json").read_text(encoding="utf-8"))
             html = tree[page].decode("utf-8")
-            for key in ("link", "image", "category", "description"):
-                self.assertIn(messages["projects.halisaha." + key], html, (locale, key))
+            keys = ["projects.halisaha." + key for key in ("link", "image", "category", "description")]
+            keys += [f"projects.tralvid.{product}.{key}" for product in ("agency", "hotel", "tourOperator")
+                     for key in ("image", "category", "description")]
+            for key in keys:
+                self.assertIn(messages[key], html, (locale, key))
         en = tree["en/index.html"].decode("utf-8")
         self.assertIn("<h3>Next Point Monitor</h3>", en)
         self.assertIn("Tourism intelligence and incident monitoring for tour operators.", en)  # Görev 244
@@ -224,7 +234,7 @@ class BuildPublicationTests(unittest.TestCase):
     def test_output_bytes_identical_to_source(self):
         manifest = self.build()
         tree = self.tree()
-        self.assertEqual(len(manifest["files"]), 638)
+        self.assertEqual(len(manifest["files"]), 640)
         self.assertEqual(tree["images/favicon.jpg.jpeg"], (REPO / "images/favicon.jpg.jpeg").read_bytes())
         for entry in manifest["files"]:
             source = (REPO / entry["source"]).read_bytes()
@@ -340,7 +350,7 @@ class BuildPublicationTests(unittest.TestCase):
         """Görev 220: ana alan adında noindex yok (yalnız pages.dev), robots/sitemap üretilir, URL'ler köktedir."""
         manifest = self.build(profile="production")
         tree = self.tree()
-        self.assertEqual((manifest["profile"], manifest["totalOutputFiles"]), ("production", 917))  # Görev 236: +30 WebP, +30 eser sayfası
+        self.assertEqual((manifest["profile"], manifest["totalOutputFiles"]), ("production", 919))  # Görev 236: +30 WebP, +30 eser sayfası
         headers = tree["_headers"].decode("utf-8")
         self.assertTrue(headers.startswith(bp.MARKER + "\n"))
         self.assertIn("https://unalbuyuksungur-v2.pages.dev/*\n  X-Robots-Tag: noindex\n", headers)
@@ -521,12 +531,12 @@ class BuildPublicationTests(unittest.TestCase):
 
     def test_cli_exit_codes(self):
         run = [sys.executable, "-I", str(SCRIPT), "--root", str(self.root), "--out", "_site"]
-        ok = subprocess.run(run + ["--expect-count", "913"], capture_output=True, text=True, encoding="utf-8")
+        ok = subprocess.run(run + ["--expect-count", "915"], capture_output=True, text=True, encoding="utf-8")
         self.assertEqual(ok.returncode, 0, ok.stderr)
-        self.assertIn("638/638", ok.stdout)
+        self.assertIn("640/640", ok.stdout)
         self.assertIn("üretilen sayfa 275 (preview)", ok.stdout)
         manifest = json.loads((self.root / "_site-manifest.json").read_text(encoding="utf-8"))
-        self.assertEqual(manifest["totalOutputFiles"], 916)
+        self.assertEqual(manifest["totalOutputFiles"], 918)
         bad = subprocess.run(run + ["--profile", "staging"], capture_output=True, text=True, encoding="utf-8")
         self.assertEqual(bad.returncode, 2)  # argparse: geçersiz profil seçimi
         (self.root / "v2/music/catalog.css").unlink()

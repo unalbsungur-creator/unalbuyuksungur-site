@@ -73,7 +73,7 @@ class MultilingualTests(unittest.TestCase):
                     self.assertEqual(page.count('class="language-switcher"'), 1)
                     self.assertEqual(page.count('aria-current="true"'), 1)
             self.assertIn("Digital Projects" if locale == "en" else "Digitale Projekte", home)
-            self.assertEqual(home.count('<article class="project-card">'), 8)  # Görev 259: + 3. Devre Halı Saha
+            self.assertEqual(home.count('<article class="project-card">'), 10)  # Görev 260: TRALVID üç ürün
             self.assertIn("A wall for ideas" if locale == "en" else "Pinnwand für Gedanken", home)
             self.assertIn('href="music/"', home)
             self.assertIn('href="../../music/catalog.css"', catalog)
