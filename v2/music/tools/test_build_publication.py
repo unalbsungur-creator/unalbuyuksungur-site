@@ -136,7 +136,7 @@ class BuildPublicationTests(unittest.TestCase):
         source = (REPO / "v2/index.html").read_text(encoding="utf-8")
         section = source.split('<section class="projects"', 1)[1].split('</section>', 1)[0]
         # Görev 242: Next Point Monitor, Next Point TR'nin hemen arkasında; OpenFAOS'un görünen adı FAOS.
-        projects = ("MINDOT", "Next Point TR", "Next Point Monitor", "FAOS", "TRALVID Agency", "TRALVID Hotel", "TRALVID Tour Operator",
+        projects = ("MINDOT", "Next Point TR", "Next Point Monitoring", "FAOS", "TRALVID Agency", "TRALVID Hotel", "TRALVID Tour Operator",
                     "İŞTEÇ", "Dilek Kutum", "3. Devre Halı Saha")
         positions = [section.index(f"<h3>{name}</h3>") for name in projects]
         self.assertEqual(positions, sorted(positions))
@@ -211,13 +211,17 @@ class BuildPublicationTests(unittest.TestCase):
                      for key in ("image", "category", "description")]
             for key in keys:
                 self.assertIn(messages[key], html, (locale, key))
+            # Görev 261: projenin adı "Next Point Monitoring"; "Monitor" tek başına yalnız dosya adında geçer.
+            visible = html.replace("next-point-monitor-brand", "")
+            self.assertNotRegex(visible, r"Next[ -]Point[ -]Monitor(?!ing)", locale)
+            self.assertIn("Next Point Monitoring", html, locale)
         en = tree["en/index.html"].decode("utf-8")
-        self.assertIn("<h3>Next Point Monitor</h3>", en)
-        self.assertIn("Tourism intelligence and incident monitoring for tour operators.", en)  # Görev 244
+        self.assertIn("<h3>Next Point Monitoring</h3>", en)
+        self.assertIn("Tourism intelligence and incident monitoring for tour operators and agencies.", en)  # Görev 244
         self.assertIn("<h3>FAOS</h3>", en)
         self.assertIn("Football Academy Operating System — academy life in one place.", en)
         de = tree["de/index.html"].decode("utf-8")
-        self.assertIn("Tourismus-Intelligence und Vorfallmonitoring für Reiseveranstalter.", de)
+        self.assertIn("Tourismus-Intelligence und Vorfallmonitoring für Reiseveranstalter und Agenturen.", de)
         self.assertIn("Football Academy Operating System — der Akademiealltag an einem Ort.", de)
         self.assertIn("FAOS-Logo und Markengrafik", de)
 
