@@ -525,7 +525,7 @@ def load_accounts(data):
         raise LocaleError(f"[SOCIAL] accounts.json okunamadı: {exc}") from None
     if not isinstance(accounts, list) or not accounts:
         raise LocaleError("[SOCIAL] accounts.json boş olmayan bir dizi olmalı")
-    fields = {"id", "platform", "name", "handle", "url", "description", "shot", "shotBg", "hidden", "order"}
+    fields = {"id", "platform", "name", "handle", "url", "description", "shot", "shotBg", "shotEdge", "hidden", "order"}
     locales = {"tr", "en", "de"}
 
     def text(value):
@@ -561,6 +561,11 @@ def load_accounts(data):
         color = account["shotBg"]
         if (color is None) != (account["shot"] is None) or color is not None and not SHOT_BG.fullmatch(str(color)):
             raise LocaleError(f"[SOCIAL] {account['id']}: shotBg görüntüsü olan hesapta #rrggbb olmalı")
+    for account in accounts:
+        edge = account["shotEdge"]
+        if edge is not None and (account["shot"] is None or not isinstance(edge, list) or len(edge) != 9
+                                 or not all(SHOT_BG.fullmatch(str(c)) for c in edge)):
+            raise LocaleError(f"[SOCIAL] {account['id']}: shotEdge null ya da 9 renk olmalı")
     if len({a["order"] for a in accounts}) != len(accounts):
         raise LocaleError("[SOCIAL] order değerleri benzersiz olmalı")
     return sorted(accounts, key=lambda a: a["order"])
@@ -583,9 +588,11 @@ def social_cards(text, accounts, locale, messages):
         # Görev 263: kullanıcı adı olmayan hesapta satır boş ama yerinde kalır (hizalama).
         handle = f'<span class="phone-handle">{esc(account["handle"] or "")}</span>'
         if account["shot"]:
+            edge = account["shotEdge"]
+            fill = f'linear-gradient(to right, {", ".join(edge)})' if edge else account["shotBg"]
             urls = [f'{prefix}{x["path"]}?v={x["sha256"][:COVER_VERSION_LENGTH]}' for x in account["shot"]]
             lazy = ' loading="lazy"' if position >= 5 else ""
-            screen = (f'<span class="phone-shot" style="--shot-bg: {account["shotBg"]}"><img src="{urls[0]}" srcset="{urls[0]} 400w, {urls[1]} 800w" '
+            screen = (f'<span class="phone-shot" style="--shot-bg: {fill}"><img src="{urls[0]}" srcset="{urls[0]} 400w, {urls[1]} 800w" '
                       f'sizes="(max-width: 480px) 284px, (max-width: 699px) 45vw, (max-width: 1099px) 30vw, 260px" '
                       f'width="400" height="{account["shot"][0]["height"]}"{lazy} decoding="async" alt=""></span>')
         else:

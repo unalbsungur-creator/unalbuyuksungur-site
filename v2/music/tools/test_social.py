@@ -40,6 +40,7 @@ class SocialDataTests(unittest.TestCase):
             self.assertRegex(account["shotBg"], r"^#[0-9a-f]{6}$", account["id"])
             path = ROOT / "v2/social" / account["shot"][-1]["path"]
             self.assertEqual(account["shotBg"], social_shot_bg.bottom_color(path), account["id"])
+            self.assertEqual(account["shotEdge"], social_shot_bg.bottom_edge(path, account["shotBg"]), account["id"])
         for bad in (None, "white"):
             with self.assertRaisesRegex(render_site.LocaleError, "shotBg"):
                 render_site.load_accounts(json.dumps([dict(ACCOUNTS[0], shotBg=bad)]).encode("utf-8"))
