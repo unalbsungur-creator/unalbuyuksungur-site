@@ -400,5 +400,16 @@
     "podcast.minutes": "min",
     "podcast.seconds": "sec",
     "podcast.seriesFilter": "Series",
-    "podcast.seriesOrder": "Series order"
+    "podcast.seriesOrder": "Series order",
+    "common.socialMedia": "Social Media",
+    "home.allAccounts": "All accounts →",
+    "social.title": "Social Media | Ünal Büyüksungur",
+    "social.meta": "Ünal Büyüksungur's social media accounts: Instagram, YouTube, TikTok, Facebook, LinkedIn, Threads, X and NSosyal.",
+    "social.lead": "The accounts where you can follow me, from music to travel and from my projects to everyday posts.",
+    "social.accounts": "Accounts",
+    "social.platform": "Platform",
+    "social.follow": "Follow",
+    "social.subscribe": "Subscribe",
+    "social.openPage": "Open page",
+    "social.connect": "Connect"
 }

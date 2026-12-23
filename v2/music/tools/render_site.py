@@ -18,7 +18,7 @@ ROOT = "v2/"
 # Görev 231: gizlilik sayfası TR/EN/DE kabuk sayfasıdır (önceden yalnız TR + sabit EN/DE özet bölümleri).
 # Görev 240: video klip sayfası (stüdyo alt sayfası) TR/EN/DE kabuk sayfasıdır.
 SHELL_ROUTES = {"home": "", "catalog": "music/", "studio": "studio/", "privacy": "privacy/", "video": "studio/video/",
-                "podcast": "podcast/"}
+                "podcast": "podcast/", "social": "social/"}
 OG_IMAGE = {"path": "images/og/unal-digital-world-og-1200x630.jpg", "type": "image/jpeg",
             "width": "1200", "height": "630"}
 SEO_TAG = re.compile(r'<link rel="(canonical|alternate)"|<meta (property="og:(?!locale")|name="twitter:)')
@@ -101,6 +101,7 @@ SURFACES = {
     "privacy": ("v2/privacy/index.html", "privacy/index.html"),
     "video": ("v2/studio/video/index.html", "studio/video/index.html"),
     "podcast": ("v2/podcast/index.html", "podcast/index.html"),
+    "social": ("v2/social/index.html", "social/index.html"),
 }
 TEXT_NODE = re.compile(r">([^<>]+)<")
 ATTRIBUTE = re.compile(r'\b(?P<name>aria-label|data-external-label|alt|placeholder)="(?P<value>[^"]*)"')
@@ -487,6 +488,120 @@ def podcast_cards(text, episodes, locale, messages):
     return replace_once(text, "                <!-- PODCAST_CARDS -->", newline.join(cards))
 
 
+# Görev 262: sosyal medya hesapları — kartlar build sırasında işlenir; dosya ayrıca yayımlanmaz.
+ACCOUNTS = "v2/social/data/accounts.json"
+# anahtar: (görünen ad, küçük vurgu rengi, düğme metni anahtarı, 24×24 sade simge)
+SOCIAL_PLATFORMS = {
+    "instagram": ("Instagram", "#d6336c", "social.follow",
+                  '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7h.01"/>'),
+    "youtube": ("YouTube", "#e62117", "social.subscribe",
+                '<rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9l5 3-5 3z"/>'),
+    "tiktok": ("TikTok", "#25c4cc", "social.follow", '<path d="M14 3v12a4 4 0 1 1-4-4M14 3c.5 3 2.5 4.700 5 5"/>'),
+    "facebook": ("Facebook", "#1877f2", "social.openPage",
+                 '<circle cx="12" cy="12" r="9"/><path d="M15 8h-1.500A1.500 1.500 0 0 0 12 9.500V21M9.500 13h5"/>'),
+    "linkedin": ("LinkedIn", "#0a66c2", "social.connect",
+                 '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7h.01M12 17v-7M12 13a2.500 2.500 0 0 1 5 0v4"/>'),
+    "threads": ("Threads", "#8b8f99", "social.follow",
+                '<path d="M19 8c-1.500-6-13-7-13.500 4S16 23 18 16c1-4.500-8-6-8.500-1.500S16 18 15.500 11C15 7 10.500 7 9 9"/>'),
+    "x": ("X", "#8b8f99", "social.follow", '<path d="M4 4l16 16M20 4L4 20"/>'),
+    "nsosyal": ("NSosyal", "#2f6bff", "social.follow",
+                '<path d="M3 21V12a9 9 0 1 1 9 9z"/><path d="M9 16V9l6 7V9"/>'),
+}
+
+
+def social_icon(platform):
+    return ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" '
+            'stroke-linejoin="round" aria-hidden="true" focusable="false">' + SOCIAL_PLATFORMS[platform][3] + "</svg>")
+
+
+def load_accounts(data):
+    """accounts.json'u doğrular; hesapları order sırasıyla döndürür."""
+    try:
+        accounts = json.loads(data.decode("utf-8"))
+    except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+        raise LocaleError(f"[SOCIAL] accounts.json okunamadı: {exc}") from None
+    if not isinstance(accounts, list) or not accounts:
+        raise LocaleError("[SOCIAL] accounts.json boş olmayan bir dizi olmalı")
+    fields = {"id", "platform", "name", "handle", "url", "description", "shot", "hidden", "order"}
+    locales = {"tr", "en", "de"}
+
+    def text(value):
+        return isinstance(value, str) and bool(value.strip())
+
+    ids = set()
+    for i, account in enumerate(accounts):
+        if not isinstance(account, dict) or set(account) != fields:
+            raise LocaleError(f"[SOCIAL] #{i}: alanlar tam olarak {sorted(fields)} olmalı")
+        key = account["id"]
+        if not isinstance(key, str) or not re.fullmatch(r"[a-z0-9-]+", key) or key in ids:
+            raise LocaleError(f"[SOCIAL] #{i}: geçersiz ya da yinelenen id {key!r}")
+        ids.add(key)
+        name, description = account["name"], account["description"]
+        if account["platform"] not in SOCIAL_PLATFORMS or type(account["hidden"]) is not bool \
+                or type(account["order"]) is not int:
+            raise LocaleError(f"[SOCIAL] {key}: platform/hidden/order geçersiz")
+        if not (text(name) or isinstance(name, dict) and set(name) == locales and all(map(text, name.values()))) \
+                or not (isinstance(description, dict) and set(description) == locales
+                        and all(map(text, description.values()))) \
+                or not (account["handle"] is None or text(account["handle"])):
+            raise LocaleError(f"[SOCIAL] {key}: name/handle/description geçersiz")
+        url = account["url"]
+        if not (url is None and account["hidden"] or isinstance(url, str) and url.startswith("https://")):
+            raise LocaleError(f"[SOCIAL] {key}: görünür hesabın url'si https olmalı")
+        shot = account["shot"]
+        if shot is not None and ([x.get("width") for x in shot] != [400, 800]
+                                 or [x.get("path") for x in shot] != [f"shots/{key}-400.webp", f"shots/{key}-800.webp"]
+                                 or not all(type(x.get("height")) is int and SHA256_HEX.fullmatch(x.get("sha256") or "")
+                                            for x in shot)):
+            raise LocaleError(f"[SOCIAL] {key}: shot null ya da 400 ve 800 genişlikli WebP olmalı")
+    if len({a["order"] for a in accounts}) != len(accounts):
+        raise LocaleError("[SOCIAL] order değerleri benzersiz olmalı")
+    return sorted(accounts, key=lambda a: a["order"])
+
+
+def social_cards(text, accounts, locale, messages):
+    """Görev 262: platform çipleri ve telefon biçimli hesap kartları; gizli hesaplar üretilmez."""
+    def t(key):
+        return lookup(messages, locale, key)
+
+    def esc(value):
+        return html.escape(value, quote=True)
+
+    prefix = "" if locale == "tr" else "../../social/"
+    visible = [a for a in accounts if not a["hidden"]]
+    cards = []
+    for position, account in enumerate(visible):
+        label, color, action, _icon = SOCIAL_PLATFORMS[account["platform"]]
+        name = account["name"] if isinstance(account["name"], str) else account["name"][locale]
+        handle = f'<span class="phone-handle">{esc(account["handle"])}</span>' if account["handle"] else ""
+        if account["shot"]:
+            urls = [f'{prefix}{x["path"]}?v={x["sha256"][:COVER_VERSION_LENGTH]}' for x in account["shot"]]
+            lazy = ' loading="lazy"' if position >= 5 else ""
+            screen = (f'<span class="phone-shot"><img src="{urls[0]}" srcset="{urls[0]} 400w, {urls[1]} 800w" '
+                      f'sizes="(max-width: 480px) 284px, (max-width: 699px) 45vw, (max-width: 1099px) 30vw, 260px" '
+                      f'width="400" height="{account["shot"][0]["height"]}"{lazy} decoding="async" alt=""></span>')
+        else:
+            screen = f'<span class="phone-shot phone-fallback">{social_icon(account["platform"])}</span>'
+        cards.append(
+            f'                <li data-platform="{account["platform"]}"><a class="phone" style="--brand: {color}" '
+            f'href="{esc(account["url"])}" target="_blank" rel="noopener noreferrer" '
+            f'aria-label="{esc(name + " — " + label + t("music.newTab"))}">'
+            f'<span class="phone-screen">{screen}<span class="phone-info">'
+            f'<span class="phone-platform">{social_icon(account["platform"])}{label}</span>'
+            f'<strong class="phone-name">{esc(name)}</strong>{handle}'
+            f'<span class="phone-desc">{esc(account["description"][locale])}</span>'
+            f'<span class="phone-cta">{esc(t(action))}</span></span></span></a></li>')
+    chips = [("", html.escape(t("music.everything"), quote=False), len(visible))]
+    chips += [(key, SOCIAL_PLATFORMS[key][0], sum(a["platform"] == key for a in visible))
+              for key in dict.fromkeys(a["platform"] for a in visible)]
+    buttons = [f'                        <button class="chip" type="button" data-platform="{key}" '
+               f'aria-pressed="{"false" if key else "true"}">{label}<span class="chip-count"> · {count}</span></button>'
+               for key, label, count in chips]
+    newline = "\r\n" if "\r\n" in text else "\n"
+    text = replace_once(text, "                        <!-- SOCIAL_PLATFORMS -->", newline.join(buttons))
+    return replace_once(text, "                <!-- SOCIAL_CARDS -->", newline.join(cards))
+
+
 def studio_orders_closed(text, expected=4):
     """Görev 232: kaynak (TR) stüdyo sayfasında satın alma bağlantılarını pasifleştirir ve not ekler.
     Görev 240: video sayfasında üç bağlantı (expected=3)."""
@@ -528,7 +643,7 @@ def relative_route(source, locale, route):
 
 
 def render_page(text, locale, surface, messages, config, work=None, profile="preview", catalog=None,
-                orders_open=None, reviews=None, video_orders_open=None, podcasts=None):
+                orders_open=None, reviews=None, video_orders_open=None, podcasts=None, accounts=None):
     """Localize a source HTML document while keeping stable catalog facts and shared assets."""
     original, route = SURFACES[surface]
     orders_open = STUDIO_ORDERS_OPEN if orders_open is None else orders_open
@@ -554,7 +669,7 @@ def render_page(text, locale, surface, messages, config, work=None, profile="pre
         text = faq_json_ld(text)
     seo_route = {"home": "", "catalog": "music/", "work": "music/work/", "studio": "studio/",
                  "privacy": "privacy/", "video": "studio/video/",
-                 "podcast": "podcast/"}[surface]
+                 "podcast": "podcast/", "social": "social/"}[surface]
     if work is not None:
         if not WORK_ID.fullmatch(work["id"]):
             raise LocaleError("[I18N-WORK] invalid work id")
@@ -568,7 +683,7 @@ def render_page(text, locale, surface, messages, config, work=None, profile="pre
         if surface in SHELL_ROUTES:
             description_key = {"home": "home.meta", "catalog": "music.description",
                                "studio": "studio.meta", "privacy": "privacy.meta", "video": "video.meta",
-                               "podcast": "podcast.meta"}[surface]
+                               "podcast": "podcast.meta", "social": "social.meta"}[surface]
             # Görev 221: the attribute may be wrapped onto the next line (\s+), which previously left it untranslated.
             text = re.sub(r'(<meta name="description"\s+content=")[^"]*(")',
                           lambda m: m[1] + html.escape(lookup(messages, locale, description_key), quote=True) + m[2],
@@ -661,6 +776,10 @@ def render_page(text, locale, surface, messages, config, work=None, profile="pre
                         "podcast.js": "../../podcast/podcast.js", "../images/": "../../images/",
                         "../i18n/": "../../i18n/", "../site-nav.": "../../site-nav.",
                         "../external-links.js": "../../external-links.js"},
+            "social": {"../music/catalog.css": "../../music/catalog.css",
+                       "../podcast/podcast.css": "../../podcast/podcast.css", "social.css": "../../social/social.css",
+                       "social.js": "../../social/social.js", "../images/": "../../images/", "../i18n/": "../../i18n/",
+                       "../site-nav.": "../../site-nav.", "../external-links.js": "../../external-links.js"},
         }[surface]
 
         def asset(m):
@@ -726,6 +845,11 @@ def render_page(text, locale, surface, messages, config, work=None, profile="pre
         if podcasts is None:
             raise LocaleError("[PODCAST] the podcast page needs the episode list")
         text = podcast_cards(text, podcasts, locale, messages)
+    if surface == "social":
+        # yerelleştirmeden sonra: hesap adları sözlükle çevrilmez; açıklamalar veriden gelir
+        if accounts is None:
+            raise LocaleError("[SOCIAL] the social page needs the account list")
+        text = social_cards(text, accounts, locale, messages)
     if surface in SHELL_ROUTES:
         text = shell_seo(text, locale, surface, profile, config)
     return text.encode("utf-8")
@@ -737,6 +861,7 @@ def render(catalog, sources, profile="preview", studio_orders_open=None, video_o
     config, messages = load_messages(lambda rel: sources[rel])
     reviews = load_reviews(sources[REVIEWS])
     podcasts = load_podcasts(sources[PODCASTS])
+    accounts = load_accounts(sources[ACCOUNTS])
     tr_pages = render_pages.render_work_pages(catalog, sources[SURFACES["work"][0]], profile)
     works = {w["id"]: w for w in catalog["works"]}
     pages = {}
@@ -752,13 +877,13 @@ def render(catalog, sources, profile="preview", studio_orders_open=None, video_o
         pages[source] = render_page(sources[source].decode("utf-8"), "tr", surface, messages, config,
                                     profile=profile, catalog=catalog, orders_open=studio_orders_open,
                                     reviews=reviews, video_orders_open=video_orders_open,
-                                    podcasts=podcasts)
+                                    podcasts=podcasts, accounts=accounts)
     for locale in ("en", "de"):
         for surface, (source, route) in SURFACES.items():
             pages["v2/" + locale + "/" + route] = render_page(
                 sources[source].decode("utf-8"), locale, surface, messages, config, profile=profile,
                 catalog=catalog, orders_open=studio_orders_open, reviews=reviews,
-                video_orders_open=video_orders_open, podcasts=podcasts)
+                video_orders_open=video_orders_open, podcasts=podcasts, accounts=accounts)
     for rel in TR_PAGES:
         pages[rel] = tr_page_seo(sources[rel].decode("utf-8"), rel, profile).encode("utf-8")
     return pages

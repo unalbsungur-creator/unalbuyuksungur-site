@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[3]
 CATALOG = json.loads((ROOT / "v2/music/data/catalog.json").read_text(encoding="utf-8"))
 SOURCES = {p: (ROOT / p).read_bytes() for p in (
     "v2/index.html", "v2/music/index.html", "v2/music/work/index.html", "v2/studio/index.html",
-    "v2/studio/video/index.html", "v2/privacy/index.html", "v2/podcast/index.html", "v2/podcast/data/podcasts.json", "v2/i18n/config.json", "v2/i18n/tr.json", "v2/i18n/en.json", "v2/i18n/de.json",
+    "v2/studio/video/index.html", "v2/privacy/index.html", "v2/podcast/index.html", "v2/podcast/data/podcasts.json", "v2/social/index.html", "v2/social/data/accounts.json", "v2/i18n/config.json", "v2/i18n/tr.json", "v2/i18n/en.json", "v2/i18n/de.json",
     render_site.REVIEWS, *render_site.TR_PAGES)}
 # Görev 228: stüdyo Shopier ürünleri (external-links.js ile birebir; test_external_links denetler).
 SHOPIER = {key: "https://www.shopier.com/unalbuyuksungur/" + num for key, num in (
@@ -56,7 +56,7 @@ class MultilingualTests(unittest.TestCase):
         # Turkish: 81 works + 4 rendered shells (Görev 220; privacy since Görev 231) + 4 Turkish-only pages
         # (Görev 221: blog, posts) + 5 draft legal pages (Görev 226); EN/DE: 81 works + 5 shells each.
         # Görev 240: + video sayfası (TR/EN/DE).
-        self.assertEqual(len(self.pages), 275)  # Görev 252: +1 eser × 3 dil
+        self.assertEqual(len(self.pages), 278)  # Görev 252: +1 eser × 3 dil; 262: + sosyal medya
         for locale in ("en", "de"):
             home = self.pages[f"v2/{locale}/index.html"].decode("utf-8")
             catalog = self.pages[f"v2/{locale}/music/index.html"].decode("utf-8")
@@ -552,7 +552,7 @@ class MultilingualTests(unittest.TestCase):
         """Görev 239: kaynak sayfaların (Görev 240: + video; 255: + podcast, 16) footer'ında destek e-postası ve Instagram; içerik görsellerinde alt metin."""
         sources = [rel for rel in subprocess.run(["git", "ls-files", "v2/*.html"], cwd=ROOT, capture_output=True,
                                                  text=True).stdout.split() if "site-footer" in (ROOT / rel).read_text(encoding="utf-8")]
-        self.assertEqual(len(sources), 16)  # Görev 255: + podcast
+        self.assertEqual(len(sources), 17)  # Görev 255: + podcast; 262: + sosyal medya
         for rel in sources:
             footer = (ROOT / rel).read_text(encoding="utf-8").split('<footer class="site-footer">', 1)[1].split("</footer>", 1)[0]
             self.assertIn('href="mailto:destek@unalbuyuksungur.com">destek@unalbuyuksungur.com</a>', footer, rel)
@@ -704,7 +704,7 @@ class MultilingualTests(unittest.TestCase):
             nav = SOURCES[source].decode("utf-8").split('<ul class="nav-list">', 1)[1].split("</ul>", 1)[0]
             visible = re.sub(r"<!--.*?-->", "", nav, flags=re.S)
             self.assertEqual(re.findall(r">([^<]+)</a>", visible),
-                             ["Müzik", "Podcast", "Müzik Stüdyosu", "Dijital Projeler", "Yazılar", "Mağaza", "Hakkımda"], source)
+                             ["Müzik", "Podcast", "Sosyal Medya", "Müzik Stüdyosu", "Dijital Projeler", "Yazılar", "Mağaza", "Hakkımda"], source)
 
     def test_privacy_page_single_language_and_contact(self):
         """Görev 231: gizlilik sayfası her dilde tek dil (önceden TR sayfanın sonunda sabit EN/DE bölümler vardı);

@@ -400,5 +400,16 @@
     "podcast.minutes": "dk",
     "podcast.seconds": "sn",
     "podcast.seriesFilter": "Seri",
-    "podcast.seriesOrder": "Seri sırası"
+    "podcast.seriesOrder": "Seri sırası",
+    "common.socialMedia": "Sosyal Medya",
+    "home.allAccounts": "Tüm hesaplar →",
+    "social.title": "Sosyal Medya | Ünal Büyüksungur",
+    "social.meta": "Ünal Büyüksungur'un sosyal medya hesapları: Instagram, YouTube, TikTok, Facebook, LinkedIn, Threads, X ve NSosyal.",
+    "social.lead": "Müzikten seyahate, projelerimden günlük paylaşımlarıma kadar beni takip edebileceğin hesaplar.",
+    "social.accounts": "Hesaplar",
+    "social.platform": "Platform",
+    "social.follow": "Takip et",
+    "social.subscribe": "Abone ol",
+    "social.openPage": "Sayfayı aç",
+    "social.connect": "Bağlantı kur"
 }

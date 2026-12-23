@@ -1,0 +1,606 @@
+[
+  {
+    "id": "instagram-unalbsungur",
+    "platform": "instagram",
+    "name": "Ünal Büyüksungur",
+    "handle": "@unalbsungur",
+    "url": "https://www.instagram.com/unalbsungur/",
+    "description": {
+      "tr": "Kişisel hesabım: şarkılar, yazılar ve günlük paylaşımlar.",
+      "en": "My personal account: songs, writing and everyday posts.",
+      "de": "Mein persönliches Konto: Songs, Texte und Beiträge aus dem Alltag."
+    },
+    "shot": [
+      {
+        "width": 400,
+        "height": 346,
+        "path": "shots/instagram-unalbsungur-400.webp",
+        "sha256": "a0c3a00a1b3ffd9e1b411c15d14ae0bdded2cf2df335f08bda5029f97dd186a1",
+        "bytes": 18386
+      },
+      {
+        "width": 800,
+        "height": 693,
+        "path": "shots/instagram-unalbsungur-800.webp",
+        "sha256": "6339828b3abcd8829c7c347bb8bbbe9f613b901a83350a58c89923bf964afe79",
+        "bytes": 41516
+      }
+    ],
+    "hidden": false,
+    "order": 1
+  },
+  {
+    "id": "instagram-unalbuyuksungurmusic",
+    "platform": "instagram",
+    "name": {
+      "tr": "Ünal Büyüksungur (müzik)",
+      "en": "Ünal Büyüksungur (music)",
+      "de": "Ünal Büyüksungur (Musik)"
+    },
+    "handle": "@unalbuyuksungurmusic",
+    "url": "https://www.instagram.com/unalbuyuksungurmusic/",
+    "description": {
+      "tr": "Müzik hesabım: yeni şarkılar ve klipler.",
+      "en": "My music account: new songs and videos.",
+      "de": "Mein Musikkonto: neue Songs und Videoclips."
+    },
+    "shot": [
+      {
+        "width": 400,
+        "height": 337,
+        "path": "shots/instagram-unalbuyuksungurmusic-400.webp",
+        "sha256": "cf07dc2e32cb7a7a8d576c27a1965a1e9c7fe8246f684bf0517c47e881047ad2",
+        "bytes": 19968
+      },
+      {
+        "width": 800,
+        "height": 675,
+        "path": "shots/instagram-unalbuyuksungurmusic-800.webp",
+        "sha256": "ad7dc14078a1742ca20695bf471a0eb6fcc149f2598b7ca30da6e7642173f56b",
+        "bytes": 44038
+      }
+    ],
+    "hidden": false,
+    "order": 2
+  },
+  {
+    "id": "instagram-nextpointtr",
+    "platform": "instagram",
+    "name": "Next Point TR",
+    "handle": "@nextpointtr",
+    "url": "https://www.instagram.com/nextpointtr/",
+    "description": {
+      "tr": "Next Point TR: Türkiye'nin rotaları ve yerel hikâyeleri.",
+      "en": "Next Point TR: routes and local stories from Turkey.",
+      "de": "Next Point TR: Routen und lokale Geschichten aus der Türkei."
+    },
+    "shot": [
+      {
+        "width": 400,
+        "height": 247,
+        "path": "shots/instagram-nextpointtr-400.webp",
+        "sha256": "b3af6528e2e8666d23f11546620556416f1b6fee43f9cb5ff18bd87141147f6d",
+        "bytes": 16756
+      },
+      {
+        "width": 800,
+        "height": 494,
+        "path": "shots/instagram-nextpointtr-800.webp",
+        "sha256": "9c1113ce9c0aaec6d2f0afd94b72d7c516818e41b8923fe0b17fe56ab929867e",
+        "bytes": 38260
+      }
+    ],
+    "hidden": false,
+    "order": 3
+  },
+  {
+    "id": "instagram-mindotworld",
+    "platform": "instagram",
+    "name": "Mindot",
+    "handle": "@mindotworld",
+    "url": "https://www.instagram.com/mindotworld/",
+    "description": {
+      "tr": "Mindot: bir düşünce, bir nokta, sonsuz hikâye.",
+      "en": "Mindot: one thought, one dot, endless stories.",
+      "de": "Mindot: ein Gedanke, ein Punkt, unendlich viele Geschichten."
+    },
+    "shot": [
+      {
+        "width": 400,
+        "height": 284,
+        "path": "shots/instagram-mindotworld-400.webp",
+        "sha256": "5f39ad43d817d2b6ab2fafe0b5f84ae2c48c8baafb3daca1346b2e15f1a18a50",
+        "bytes": 15450
+      },
+      {
+        "width": 800,
+        "height": 569,
+        "path": "shots/instagram-mindotworld-800.webp",
+        "sha256": "27a1ddf579801e3ec16537c193cea0052708cf063ed0fbadb8ca510f6448c554",
+        "bytes": 33682
+      }
+    ],
+    "hidden": false,
+    "order": 4
+  },
+  {
+    "id": "instagram-3devrehalisaha",
+    "platform": "instagram",
+    "name": "3. Devre Halı Saha",
+    "handle": "@3.devrehalisaha",
+    "url": "https://www.instagram.com/3.devrehalisaha/",
+    "description": {
+      "tr": "3. Devre Halı Saha: maç sonu oylama ve istatistik.",
+      "en": "3. Devre Halı Saha: post-match voting and stats for amateur football.",
+      "de": "3. Devre Halı Saha: Abstimmung und Statistik nach dem Spiel."
+    },
+    "shot": [
+      {
+        "width": 400,
+        "height": 279,
+        "path": "shots/instagram-3devrehalisaha-400.webp",
+        "sha256": "aa989b294b39c4c65c22620adb52dbe2b1c488ad3955b80fd2261de521d3d65c",
+        "bytes": 16440
+      },
+      {
+        "width": 800,
+        "height": 559,
+        "path": "shots/instagram-3devrehalisaha-800.webp",
+        "sha256": "20f41999edc6519b4042232495f33d272aec457bee198457492c188e2fca2286",
+        "bytes": 36240
+      }
+    ],
+    "hidden": false,
+    "order": 5
+  },
+  {
+    "id": "youtube-unai",
+    "platform": "youtube",
+    "name": "UNAI by Unal Buyuksungur Music",
+    "handle": "@UnalBuyuksungurMusic",
+    "url": "https://www.youtube.com/@UnalBuyuksungurMusic",
+    "description": {
+      "tr": "UNAI müzik kanalı: şarkılar ve video klipler.",
+      "en": "The UNAI music channel: songs and music videos.",
+      "de": "Der UNAI-Musikkanal: Songs und Musikvideos."
+    },
+    "shot": [
+      {
+        "width": 400,
+        "height": 85,
+        "path": "shots/youtube-unai-400.webp",
+        "sha256": "7532efcad3af0c5ac03fa86452ca3978a60e8cc7a59fd64d035559aca40fcc83",
+        "bytes": 6314
+      },
+      {
+        "width": 800,
+        "height": 170,
+        "path": "shots/youtube-unai-800.webp",
+        "sha256": "c25a41aa6aee6ed23794f8b65cf6cc17009ec9089ef3d38d84870812434d90f7",
+        "bytes": 15018
+      }
+    ],
+    "hidden": false,
+    "order": 6
+  },
+  {
+    "id": "youtube-unalbuyuksungur",
+    "platform": "youtube",
+    "name": "Ünal Büyüksungur",
+    "handle": "@ÜnalBüyüksungur",
+    "url": "https://www.youtube.com/@%C3%9CnalB%C3%BCy%C3%BCksungur",
+    "description": {
+      "tr": "Kişisel YouTube kanalım.",
+      "en": "My personal YouTube channel.",
+      "de": "Mein persönlicher YouTube-Kanal."
+    },
+    "shot": [
+      {
+        "width": 400,
+        "height": 79,
+        "path": "shots/youtube-unalbuyuksungur-400.webp",
+        "sha256": "7e0208ea89e7cc81aea68cc0ed378c7dc0e6501764b9d7aacb21b6f392e757d7",
+        "bytes": 4308
+      },
+      {
+        "width": 800,
+        "height": 158,
+        "path": "shots/youtube-unalbuyuksungur-800.webp",
+        "sha256": "b5ad75b826c1e6083a7c98b8e9fe92715316039a7ff31a9d0516025736759353",
+        "bytes": 9670
+      }
+    ],
+    "hidden": false,
+    "order": 7
+  },
+  {
+    "id": "youtube-almancakulubu",
+    "platform": "youtube",
+    "name": "Almanca Kulübü",
+    "handle": "@AlmancaKulübü",
+    "url": "https://www.youtube.com/@AlmancaKul%C3%BCb%C3%BC",
+    "description": {
+      "tr": "Almanca Kulübü: Almanca öğrenme videoları.",
+      "en": "Almanca Kulübü: videos for learning German.",
+      "de": "Almanca Kulübü: Videos zum Deutschlernen."
+    },
+    "shot": [
+      {
+        "width": 400,
+        "height": 79,
+        "path": "shots/youtube-almancakulubu-400.webp",
+        "sha256": "cda0b4e71077e187f5a0cadd0198091536d4d965210c68afb2cb9ec1e415cdf3",
+        "bytes": 3524
+      },
+      {
+        "width": 800,
+        "height": 158,
+        "path": "shots/youtube-almancakulubu-800.webp",
+        "sha256": "250feddfa933b3cb02f03027f914b334b85abec15f50275ceeca6dcf1dee1dfe",
+        "bytes": 7994
+      }
+    ],
+    "hidden": false,
+    "order": 8
+  },
+  {
+    "id": "youtube-birkedigordum",
+    "platform": "youtube",
+    "name": "BİR KEDİ GÖRDÜM",
+    "handle": "@birkedigordum3594",
+    "url": "https://www.youtube.com/@birkedigordum3594",
+    "description": {
+      "tr": "BİR KEDİ GÖRDÜM: kediler üzerine videolar.",
+      "en": "BİR KEDİ GÖRDÜM: videos about cats.",
+      "de": "BİR KEDİ GÖRDÜM: Videos rund um Katzen."
+    },
+    "shot": [
+      {
+        "width": 400,
+        "height": 194,
+        "path": "shots/youtube-birkedigordum-400.webp",
+        "sha256": "2fa774ca833d618628c1f88929623aa9fe34136de4b4f8e79cc0deb58e5951d8",
+        "bytes": 10734
+      },
+      {
+        "width": 800,
+        "height": 389,
+        "path": "shots/youtube-birkedigordum-800.webp",
+        "sha256": "63128cf106bdc6554705a73cda1f53bbee23c94656c63acd5c411c7ba246eec7",
+        "bytes": 31582
+      }
+    ],
+    "hidden": false,
+    "order": 9
+  },
+  {
+    "id": "youtube-tralvid",
+    "platform": "youtube",
+    "name": "TRALVID DIGITAL WORLD",
+    "handle": "@tralviddigitalworld",
+    "url": "https://www.youtube.com/@tralviddigitalworld",
+    "description": {
+      "tr": "TRALVID: dijital turizm şikâyet yönetimi videoları.",
+      "en": "TRALVID: videos on digital complaint management in tourism.",
+      "de": "TRALVID: Videos zum digitalen Beschwerdemanagement im Tourismus."
+    },
+    "shot": [
+      {
+        "width": 400,
+        "height": 198,
+        "path": "shots/youtube-tralvid-400.webp",
+        "sha256": "42fb52dd8be1751306861b4ac47c5f9f5566b6dfcf6b7b5fa976943d71e79328",
+        "bytes": 7886
+      },
+      {
+        "width": 800,
+        "height": 396,
+        "path": "shots/youtube-tralvid-800.webp",
+        "sha256": "bedd0360330157c4772a3ac1e89ca9f11b06bcc98b9050f7eab29b0e580a8b0d",
+        "bytes": 17364
+      }
+    ],
+    "hidden": false,
+    "order": 10
+  },
+  {
+    "id": "youtube-nextpointtr",
+    "platform": "youtube",
+    "name": "Next Point TR",
+    "handle": "@NextPointTR",
+    "url": "https://www.youtube.com/@NextPointTR",
+    "description": {
+      "tr": "Next Point TR: Türkiye'den gezi videoları.",
+      "en": "Next Point TR: travel videos from Turkey.",
+      "de": "Next Point TR: Reisevideos aus der Türkei."
+    },
+    "shot": [
+      {
+        "width": 400,
+        "height": 166,
+        "path": "shots/youtube-nextpointtr-400.webp",
+        "sha256": "53984a087055f4f4f9ccf733460564398178f5219db747d60a516710ec9a5d41",
+        "bytes": 9446
+      },
+      {
+        "width": 800,
+        "height": 333,
+        "path": "shots/youtube-nextpointtr-800.webp",
+        "sha256": "e198e5a47982c33806b7bf97e25738c62fbdf7580ecb0c3ccf56a99950f74a15",
+        "bytes": 22504
+      }
+    ],
+    "hidden": false,
+    "order": 11
+  },
+  {
+    "id": "tiktok-unal",
+    "platform": "tiktok",
+    "name": "Unal Buyuksungur",
+    "handle": "@unal.buyuksungur",
+    "url": "https://www.tiktok.com/@unal.buyuksungur",
+    "description": {
+      "tr": "Kişisel TikTok hesabım.",
+      "en": "My personal TikTok account.",
+      "de": "Mein persönliches TikTok-Konto."
+    },
+    "shot": [
+      {
+        "width": 400,
+        "height": 145,
+        "path": "shots/tiktok-unal-400.webp",
+        "sha256": "cdfe2675dc8df2e371bf9c7768c2d289e4f8d3241ef53d274bd776e2ecf8ed03",
+        "bytes": 6600
+      },
+      {
+        "width": 800,
+        "height": 290,
+        "path": "shots/tiktok-unal-800.webp",
+        "sha256": "5b8761430b0e40e6ec9137051dd0fda189a32800f75cb331884034d1fc4bd53c",
+        "bytes": 14076
+      }
+    ],
+    "hidden": false,
+    "order": 12
+  },
+  {
+    "id": "tiktok-nextpointtr",
+    "platform": "tiktok",
+    "name": "Next Point TR",
+    "handle": "@nextpointtr",
+    "url": "https://www.tiktok.com/@nextpointtr",
+    "description": {
+      "tr": "Next Point TR: 10 saniyede Türkiye'den ilham.",
+      "en": "Next Point TR: inspiration from Turkey in 10 seconds.",
+      "de": "Next Point TR: Inspiration aus der Türkei in 10 Sekunden."
+    },
+    "shot": [
+      {
+        "width": 400,
+        "height": 174,
+        "path": "shots/tiktok-nextpointtr-400.webp",
+        "sha256": "2564fdd952bfd308a85b8ff6f3d53ba08c6c2a546eeeb32af6c53e70b6a3c26c",
+        "bytes": 11318
+      },
+      {
+        "width": 800,
+        "height": 349,
+        "path": "shots/tiktok-nextpointtr-800.webp",
+        "sha256": "a5fb54b75d53b9b219c198d328df87c07822d5265878cd69f61b6a1e3d335b10",
+        "bytes": 24814
+      }
+    ],
+    "hidden": false,
+    "order": 13
+  },
+  {
+    "id": "tiktok-mindot",
+    "platform": "tiktok",
+    "name": "mindot",
+    "handle": "@mindotworld",
+    "url": "https://www.tiktok.com/@mindotworld",
+    "description": {
+      "tr": "Mindot kısa videoları.",
+      "en": "Short videos from Mindot.",
+      "de": "Kurzvideos von Mindot."
+    },
+    "shot": [
+      {
+        "width": 400,
+        "height": 174,
+        "path": "shots/tiktok-mindot-400.webp",
+        "sha256": "fa07316d626a9b474510e379e68c33252dbf3b7a1c5f9d0aa29c463f5b367666",
+        "bytes": 9266
+      },
+      {
+        "width": 800,
+        "height": 349,
+        "path": "shots/tiktok-mindot-800.webp",
+        "sha256": "68e2bd0192492382940f0d1de19b7997c5b006f697f6295e7e1b983566bd10b4",
+        "bytes": 21000
+      }
+    ],
+    "hidden": false,
+    "order": 14
+  },
+  {
+    "id": "facebook-unal",
+    "platform": "facebook",
+    "name": "Ünal Büyüksungur",
+    "handle": null,
+    "url": "https://www.facebook.com/unalbsungur/",
+    "description": {
+      "tr": "Kişisel Facebook profilim.",
+      "en": "My personal Facebook profile.",
+      "de": "Mein persönliches Facebook-Profil."
+    },
+    "shot": [
+      {
+        "width": 400,
+        "height": 306,
+        "path": "shots/facebook-unal-400.webp",
+        "sha256": "c8d159cbd5b8882604a2cc15e8ec2e6bda50286537024d0f4cad26ef2969fa36",
+        "bytes": 24750
+      },
+      {
+        "width": 800,
+        "height": 611,
+        "path": "shots/facebook-unal-800.webp",
+        "sha256": "ebc448e4090b7eb88eca91e5d7e26fc061a0ae9bdaa2ccbcc7d79890b6a29766",
+        "bytes": 55876
+      }
+    ],
+    "hidden": false,
+    "order": 15
+  },
+  {
+    "id": "facebook-nextpointtr",
+    "platform": "facebook",
+    "name": "Next Point TR",
+    "handle": null,
+    "url": null,
+    "description": {
+      "tr": "Next Point TR Facebook sayfası.",
+      "en": "The Next Point TR Facebook page.",
+      "de": "Die Facebook-Seite von Next Point TR."
+    },
+    "shot": [
+      {
+        "width": 400,
+        "height": 244,
+        "path": "shots/facebook-nextpointtr-400.webp",
+        "sha256": "6a98b372c7361cca2a0ec5c8e66697ab980316024e28ad9655bedd94bd693af4",
+        "bytes": 17536
+      },
+      {
+        "width": 800,
+        "height": 487,
+        "path": "shots/facebook-nextpointtr-800.webp",
+        "sha256": "733941554f5543354d0ee716918619633eada6b32f423358e5b9bfee37bb8ee8",
+        "bytes": 43220
+      }
+    ],
+    "hidden": true,
+    "order": 16
+  },
+  {
+    "id": "linkedin-unal",
+    "platform": "linkedin",
+    "name": "Ünal Büyüksungur",
+    "handle": null,
+    "url": "https://www.linkedin.com/in/%C3%BCnal-b%C3%BCy%C3%BCksungur-9ba3489b",
+    "description": {
+      "tr": "Profesyonel profilim: turizm ve operasyon deneyimi.",
+      "en": "My professional profile: tourism and operations experience.",
+      "de": "Mein berufliches Profil: Erfahrung in Tourismus und Operations."
+    },
+    "shot": [
+      {
+        "width": 400,
+        "height": 398,
+        "path": "shots/linkedin-unal-400.webp",
+        "sha256": "5b10687e91b38babf8a0a7c870705a92c1b7144342dd4eac99449901fd8df36b",
+        "bytes": 24994
+      },
+      {
+        "width": 800,
+        "height": 795,
+        "path": "shots/linkedin-unal-800.webp",
+        "sha256": "e49e5ef901dae479954b086c2c0c1ba2e323ba117840b180ad9d973092b512c7",
+        "bytes": 57548
+      }
+    ],
+    "hidden": false,
+    "order": 17
+  },
+  {
+    "id": "threads-unalbsungur",
+    "platform": "threads",
+    "name": "Ünal Büyüksungur",
+    "handle": "@unalbsungur",
+    "url": "https://www.threads.com/@unalbsungur",
+    "description": {
+      "tr": "Kişisel Threads hesabım.",
+      "en": "My personal Threads account.",
+      "de": "Mein persönliches Threads-Konto."
+    },
+    "shot": [
+      {
+        "width": 400,
+        "height": 120,
+        "path": "shots/threads-unalbsungur-400.webp",
+        "sha256": "404f84b8bd28a83dca29a7d7a9220e9d962cb6eb12cd80dc92fa20a00802c283",
+        "bytes": 4980
+      },
+      {
+        "width": 800,
+        "height": 239,
+        "path": "shots/threads-unalbsungur-800.webp",
+        "sha256": "62c72e2a0dd968a1e6416321e5b78bb20a190ad553ec67e09a772c702960dfef",
+        "bytes": 11440
+      }
+    ],
+    "hidden": false,
+    "order": 18
+  },
+  {
+    "id": "x-unalbsungur",
+    "platform": "x",
+    "name": "Ünal Büyüksungur",
+    "handle": "@unalbsungur",
+    "url": "https://x.com/unalbsungur",
+    "description": {
+      "tr": "Müzik, yazı ve hayata dair paylaşımlarım.",
+      "en": "My posts on music, writing and life.",
+      "de": "Meine Beiträge über Musik, Schreiben und das Leben."
+    },
+    "shot": [
+      {
+        "width": 400,
+        "height": 522,
+        "path": "shots/x-unalbsungur-400.webp",
+        "sha256": "8266b316dcb25d13c10ca639702d352d38359c24a4ef18b40b4b3317ee60c3b4",
+        "bytes": 27578
+      },
+      {
+        "width": 800,
+        "height": 1044,
+        "path": "shots/x-unalbsungur-800.webp",
+        "sha256": "caee5aeda22877a9dfcade6016a2bf4584155837d5b2226617d555c30a627158",
+        "bytes": 63494
+      }
+    ],
+    "hidden": false,
+    "order": 19
+  },
+  {
+    "id": "nsosyal-unalbsungur",
+    "platform": "nsosyal",
+    "name": "Ünal Büyüksungur",
+    "handle": "@unalbsungur",
+    "url": "https://nsosyal.com/unalbsungur",
+    "description": {
+      "tr": "Kişisel NSosyal hesabım.",
+      "en": "My personal NSosyal account.",
+      "de": "Mein persönliches NSosyal-Konto."
+    },
+    "shot": [
+      {
+        "width": 400,
+        "height": 243,
+        "path": "shots/nsosyal-unalbsungur-400.webp",
+        "sha256": "a29b374dd6d831522354b2075c6f88fe2bbe409339731b64b6f125460848c4ac",
+        "bytes": 11024
+      },
+      {
+        "width": 800,
+        "height": 487,
+        "path": "shots/nsosyal-unalbsungur-800.webp",
+        "sha256": "18a32196f4a7cce55af22e21e7e2ef2ddf2c8806f79d7cfaf1ba53ef656a2097",
+        "bytes": 41152
+      }
+    ],
+    "hidden": false,
+    "order": 20
+  }
+]

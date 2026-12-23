@@ -107,6 +107,11 @@ SITE_FILES = (
     "v2/podcast/podcast.css",
     "v2/podcast/podcast.js",
     "v2/podcast/data/podcasts.json",
+    # Görev 262: sosyal medya sayfası; hesap listesi yalnız build girdisidir, görüntüler plan() ile eklenir
+    "v2/social/index.html",
+    "v2/social/social.css",
+    "v2/social/social.js",
+    "v2/social/data/accounts.json",
     "v2/perspective/index.html",
     "v2/perspective/style.css",
     "v2/perspective/script.js",
@@ -133,11 +138,11 @@ SITE_FILES = (
 )
 # Görev 220: TR kabuk sayfaları kopyalanmaz, profile göre SEO etiketleriyle üretilir (render_site.SHELL_ROUTES).
 RENDERED_SHELLS = ("v2/index.html", "v2/music/index.html", "v2/studio/index.html", "v2/privacy/index.html",
-                   "v2/studio/video/index.html", "v2/podcast/index.html")
+                   "v2/studio/video/index.html", "v2/podcast/index.html", "v2/social/index.html")
 # Görev 221: yalnız Türkçe sayfalar da kopyalanmaz; canonical/OG etiketleriyle üretilir.
 RENDERED_PAGES = RENDERED_SHELLS + tuple(render_site.TR_PAGES)
 # Görev 239: yalnız build girdisi olan dosyalar (sayfalara işlenir, pakete kopyalanmaz).
-BUILD_INPUTS = (render_site.REVIEWS, render_site.PODCASTS)
+BUILD_INPUTS = (render_site.REVIEWS, render_site.PODCASTS, render_site.ACCOUNTS)
 # Görev 239: önbellek sürümleme — HTML'deki yerel .js/.css adreslerine içerik SHA-256'sının ilk 10 hanesi
 # (?v=...) eklenir; dosya değişmezse parametre de değişmez. Dış adresler (şema içeren) dokunulmaz.
 # Görev 242: proje kartı görselleri (images/projects/*.webp) de aynı içerik sürümünü alır.
@@ -165,6 +170,7 @@ LEGACY_V1_IMAGES = {
 }
 MUSIC = "v2/music/"
 PODCAST = "v2/podcast/"
+SOCIAL = "v2/social/"
 CATALOG = MUSIC + "data/catalog.json"
 CONTENT_PATH = re.compile(r"^content/(lyrics|stories)/[wr]-\d{4}\.txt$")  # work.js ile aynı kalıp
 IMAGE_PATH = re.compile(r"^images/c-\d{4}-(400|800|1200)\.webp$")
@@ -340,6 +346,23 @@ def plan(root, catalog):
     for entry in sorted(thumbs.iterdir()):
         if f"{PODCAST}thumbs/{entry.name}" not in files:
             raise BuildError(f"[SRC-UNEXPECTED] podcasts.json'da olmayan dosya: {PODCAST}thumbs/{entry.name}")
+    # Görev 262: sosyal medya görüntüleri — yalnız görünür hesaplarınki yayımlanır; klasörde fazlası olamaz.
+    try:
+        accounts = render_site.load_accounts(checked_source(root, render_site.ACCOUNTS))
+    except render_site.LocaleError as exc:
+        raise BuildError(str(exc)) from None
+    listed = set()
+    for account in accounts:
+        for image in account["shot"] or []:
+            listed.add(SOCIAL + image["path"])
+            if not account["hidden"]:
+                files[SOCIAL + image["path"]] = (image.get("sha256"), image.get("bytes"))
+    shots = root / SOCIAL / "shots"
+    if not shots.is_dir():
+        raise BuildError(f"[SRC-MISSING] klasör yok: {SOCIAL}shots")
+    for entry in sorted(shots.iterdir()):
+        if f"{SOCIAL}shots/{entry.name}" not in listed:
+            raise BuildError(f"[SRC-UNEXPECTED] accounts.json'da olmayan dosya: {SOCIAL}shots/{entry.name}")
     # Katalogda olmayan içerik/görsel dosyası: yalnızca onaylı emekli dosyalar (değişmemişse) atlanır.
     for folder, allowed in (("content/lyrics", RETIRED_CONTENT), ("content/stories", {}), ("images", {})):
         directory = root / MUSIC / folder
@@ -540,6 +563,7 @@ def build(root, out, expect_count=None, manifest_path=None, log=print, profile="
                       else "v2/studio/index.html" if re.fullmatch(r"v2/((en|de)/)?studio/index\.html", rel)
                       else "v2/studio/video/index.html" if re.fullmatch(r"v2/((en|de)/)?studio/video/index\.html", rel)
                       else "v2/podcast/index.html" if re.fullmatch(r"v2/((en|de)/)?podcast/index\.html", rel)
+                      else "v2/social/index.html" if re.fullmatch(r"v2/((en|de)/)?social/index\.html", rel)
                       else "v2/privacy/index.html" if re.fullmatch(r"v2/((en|de)/)?privacy/index\.html", rel)
                       else render_pages.TEMPLATE)
             page_entries.append({"path": path, "source": rel, "bytes": len(pages[rel]),
@@ -577,6 +601,7 @@ def build(root, out, expect_count=None, manifest_path=None, log=print, profile="
             "webp": sum(rel.startswith(MUSIC + "images/") for rel in copied),
             "legacyImages": sum(rel.startswith(LEGACY_IMAGES) for rel in copied),
             "podcastThumbs": sum(rel.startswith(PODCAST + "thumbs/") for rel in copied),
+            "socialShots": sum(rel.startswith(SOCIAL + "shots/") for rel in copied),
             "pages": len(pages),
         }
         manifest = {
@@ -619,8 +644,8 @@ def build(root, out, expect_count=None, manifest_path=None, log=print, profile="
     log(f"V2 yayın paketi: {out.as_posix()}/ (profil: {profile})")
     log(f"  web dosyası {len(web)}: kopyalanan {len(entries)} (site {groups['site']}, veri {groups['data']}, "
         f"söz {groups['lyrics']}, hikâye {groups['stories']}, WebP {groups['webp']}, V1 görsel "
-        f"{groups['legacyImages']}, podcast küçük resmi {groups['podcastThumbs']}) + üretilen sayfa "
-        f"{len(page_entries)} ({profile}) + yapılandırma/SEO {len(extra_files)} = {len(produced)} dosya, "
+        f"{groups['legacyImages']}, podcast küçük resmi {groups['podcastThumbs']}, sosyal görüntü {groups['socialShots']}) "
+        f"+ üretilen sayfa {len(page_entries)} ({profile}) + yapılandırma/SEO {len(extra_files)} = {len(produced)} dosya, "
         f"{manifest['webBytes']} bayt")
     log(f"  denetlenen bağlantı {references}; kaynak-çıktı SHA-256 eşleşmesi {len(entries)}/{len(entries)}")
     log(f"  commit {manifest['commit']}")
