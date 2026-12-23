@@ -509,6 +509,9 @@ SOCIAL_PLATFORMS = {
 }
 
 
+SHOT_BG = re.compile(r"#[0-9a-f]{6}")
+
+
 def social_icon(platform):
     return ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" '
             'stroke-linejoin="round" aria-hidden="true" focusable="false">' + SOCIAL_PLATFORMS[platform][3] + "</svg>")
@@ -522,7 +525,7 @@ def load_accounts(data):
         raise LocaleError(f"[SOCIAL] accounts.json okunamadı: {exc}") from None
     if not isinstance(accounts, list) or not accounts:
         raise LocaleError("[SOCIAL] accounts.json boş olmayan bir dizi olmalı")
-    fields = {"id", "platform", "name", "handle", "url", "description", "shot", "hidden", "order"}
+    fields = {"id", "platform", "name", "handle", "url", "description", "shot", "shotBg", "hidden", "order"}
     locales = {"tr", "en", "de"}
 
     def text(value):
@@ -554,6 +557,10 @@ def load_accounts(data):
                                  or not all(type(x.get("height")) is int and SHA256_HEX.fullmatch(x.get("sha256") or "")
                                             for x in shot)):
             raise LocaleError(f"[SOCIAL] {key}: shot null ya da 400 ve 800 genişlikli WebP olmalı")
+    for account in accounts:
+        color = account["shotBg"]
+        if (color is None) != (account["shot"] is None) or color is not None and not SHOT_BG.fullmatch(str(color)):
+            raise LocaleError(f"[SOCIAL] {account['id']}: shotBg görüntüsü olan hesapta #rrggbb olmalı")
     if len({a["order"] for a in accounts}) != len(accounts):
         raise LocaleError("[SOCIAL] order değerleri benzersiz olmalı")
     return sorted(accounts, key=lambda a: a["order"])
@@ -573,11 +580,12 @@ def social_cards(text, accounts, locale, messages):
     for position, account in enumerate(visible):
         label, color, action, _icon = SOCIAL_PLATFORMS[account["platform"]]
         name = account["name"] if isinstance(account["name"], str) else account["name"][locale]
-        handle = f'<span class="phone-handle">{esc(account["handle"])}</span>' if account["handle"] else ""
+        # Görev 263: kullanıcı adı olmayan hesapta satır boş ama yerinde kalır (hizalama).
+        handle = f'<span class="phone-handle">{esc(account["handle"] or "")}</span>'
         if account["shot"]:
             urls = [f'{prefix}{x["path"]}?v={x["sha256"][:COVER_VERSION_LENGTH]}' for x in account["shot"]]
             lazy = ' loading="lazy"' if position >= 5 else ""
-            screen = (f'<span class="phone-shot"><img src="{urls[0]}" srcset="{urls[0]} 400w, {urls[1]} 800w" '
+            screen = (f'<span class="phone-shot" style="--shot-bg: {account["shotBg"]}"><img src="{urls[0]}" srcset="{urls[0]} 400w, {urls[1]} 800w" '
                       f'sizes="(max-width: 480px) 284px, (max-width: 699px) 45vw, (max-width: 1099px) 30vw, 260px" '
                       f'width="400" height="{account["shot"][0]["height"]}"{lazy} decoding="async" alt=""></span>')
         else:
@@ -589,7 +597,7 @@ def social_cards(text, accounts, locale, messages):
             f'<span class="phone-screen">{screen}<span class="phone-info">'
             f'<span class="phone-platform">{social_icon(account["platform"])}{label}</span>'
             f'<strong class="phone-name">{esc(name)}</strong>{handle}'
-            f'<span class="phone-desc">{esc(account["description"][locale])}</span>'
+            f'<span class="phone-desc" title="{esc(account["description"][locale])}">{esc(account["description"][locale])}</span>'
             f'<span class="phone-cta">{esc(t(action))}</span></span></span></a></li>')
     chips = [("", html.escape(t("music.everything"), quote=False), len(visible))]
     chips += [(key, SOCIAL_PLATFORMS[key][0], sum(a["platform"] == key for a in visible))

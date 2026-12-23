@@ -26,6 +26,7 @@
         "bytes": 41516
       }
     ],
+    "shotBg": "#ffffff",
     "hidden": false,
     "order": 1
   },
@@ -60,6 +61,7 @@
         "bytes": 44038
       }
     ],
+    "shotBg": "#ffffff",
     "hidden": false,
     "order": 2
   },
@@ -90,6 +92,7 @@
         "bytes": 38260
       }
     ],
+    "shotBg": "#ffffff",
     "hidden": false,
     "order": 3
   },
@@ -120,6 +123,7 @@
         "bytes": 33682
       }
     ],
+    "shotBg": "#ffffff",
     "hidden": false,
     "order": 4
   },
@@ -150,6 +154,7 @@
         "bytes": 36240
       }
     ],
+    "shotBg": "#ffffff",
     "hidden": false,
     "order": 5
   },
@@ -180,6 +185,7 @@
         "bytes": 15018
       }
     ],
+    "shotBg": "#fcfdff",
     "hidden": false,
     "order": 6
   },
@@ -210,6 +216,7 @@
         "bytes": 9670
       }
     ],
+    "shotBg": "#fefaf4",
     "hidden": false,
     "order": 7
   },
@@ -240,6 +247,7 @@
         "bytes": 7994
       }
     ],
+    "shotBg": "#fffffb",
     "hidden": false,
     "order": 8
   },
@@ -270,6 +278,7 @@
         "bytes": 31582
       }
     ],
+    "shotBg": "#ffffff",
     "hidden": false,
     "order": 9
   },
@@ -300,6 +309,7 @@
         "bytes": 17364
       }
     ],
+    "shotBg": "#ffffff",
     "hidden": false,
     "order": 10
   },
@@ -330,6 +340,7 @@
         "bytes": 22504
       }
     ],
+    "shotBg": "#ffffff",
     "hidden": false,
     "order": 11
   },
@@ -360,6 +371,7 @@
         "bytes": 14076
       }
     ],
+    "shotBg": "#ffffff",
     "hidden": false,
     "order": 12
   },
@@ -390,6 +402,7 @@
         "bytes": 24814
       }
     ],
+    "shotBg": "#ffffff",
     "hidden": false,
     "order": 13
   },
@@ -420,6 +433,7 @@
         "bytes": 21000
       }
     ],
+    "shotBg": "#ffffff",
     "hidden": false,
     "order": 14
   },
@@ -450,6 +464,7 @@
         "bytes": 55876
       }
     ],
+    "shotBg": "#ffffff",
     "hidden": false,
     "order": 15
   },
@@ -480,6 +495,7 @@
         "bytes": 43220
       }
     ],
+    "shotBg": "#ffffff",
     "hidden": true,
     "order": 16
   },
@@ -510,6 +526,7 @@
         "bytes": 57548
       }
     ],
+    "shotBg": "#ffffff",
     "hidden": false,
     "order": 17
   },
@@ -540,6 +557,7 @@
         "bytes": 11440
       }
     ],
+    "shotBg": "#ffffff",
     "hidden": false,
     "order": 18
   },
@@ -570,6 +588,7 @@
         "bytes": 63494
       }
     ],
+    "shotBg": "#ffffff",
     "hidden": false,
     "order": 19
   },
@@ -600,6 +619,7 @@
         "bytes": 41152
       }
     ],
+    "shotBg": "#ffffff",
     "hidden": false,
     "order": 20
   }

@@ -17,10 +17,14 @@
     display: none;
 }
 
+/* Görev 263: üç sabit bölge (görsel, bilgi, düğme). Aynı genişlikteki kartlarda her öğe aynı hizadadır.
+   9/18 tercih edilen orandır; içerik sığmazsa kart uzar (kırpılmaz). */
 .phone {
     position: relative;
-    display: block;
-    aspect-ratio: 9 / 19;
+    display: flex;
+    flex-direction: column;
+    aspect-ratio: 9 / 18;
+    height: 100%;
     padding: 8px;
     border: 1px solid rgba(201, 166, 107, 0.45);
     border-radius: 34px;
@@ -43,33 +47,36 @@
 
 .phone-screen {
     display: flex;
+    flex: 1 0 auto;
     flex-direction: column;
-    height: 100%;
     overflow: hidden;
     border-radius: 26px;
     background: #101a2c;
 }
 
-/* Uzun görüntüler alttan kırpılır; bilgi alanı her zaman görünür kalır. */
+/* Görsel bölgesi: bütün kartlarda ekran genişliğinin 1,05 katı. Boş kalan yer görüntünün alt satır rengidir;
+   daha uzun görüntü (X) kırpılmadan bu yüksekliğe ölçeklenir. */
 .phone-shot {
+    position: relative;
     display: block;
-    flex: 0 1 auto;
-    min-height: 0;
-    overflow: hidden;
-    background: #fff;
+    flex: none;
+    aspect-ratio: 20 / 21;
+    border-bottom: 1px solid var(--brand);
+    background: var(--shot-bg, var(--brand));
 }
 
 .phone-shot img {
-    display: block;
+    position: absolute;
+    inset: 0;
     width: 100%;
-    height: auto;
+    height: 100%;
+    object-fit: contain;
+    object-position: top center;
 }
 
 .phone-fallback {
     display: grid;
     place-items: center;
-    aspect-ratio: 4 / 5;
-    background: var(--brand);
     color: #fff;
 }
 
@@ -83,10 +90,8 @@
     flex: 1 0 auto;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
     gap: 5px;
-    padding: 10px 10px 14px;
-    border-top: 2px solid var(--brand);
+    padding: 10px 6px 14px;
     text-align: center;
     background: radial-gradient(120% 70% at 50% 0%, color-mix(in srgb, var(--brand) 16%, transparent), transparent 75%);
 }
@@ -95,8 +100,10 @@
     display: flex;
     align-items: center;
     gap: 6px;
+    height: 16px;
     color: var(--muted);
     font-size: 11px;
+    line-height: 16px;
     letter-spacing: 1px;
 }
 
@@ -106,32 +113,53 @@
     color: var(--brand);
 }
 
+.phone-name,
+.phone-desc {
+    display: -webkit-box;
+    flex: none;
+    max-width: 100%;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+}
+
 .phone-name {
+    height: 38px;
     font-family: var(--font-serif);
     font-size: 15px;
-    line-height: 1.25;
-    overflow-wrap: anywhere;
+    line-height: 19px;
 }
 
 .phone-handle {
+    flex: none;
+    max-width: 100%;
+    height: 16px;
+    overflow: hidden;
     color: var(--gold);
     font-size: 11px;
-    overflow-wrap: anywhere;
+    line-height: 16px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 .phone-desc {
+    height: 34px;
     color: var(--muted);
-    font-size: 12px;
-    line-height: 1.4;
+    font-size: 11.25px;
+    line-height: 17px;
 }
 
 .phone-cta {
-    margin-top: 4px;
+    flex: none;
+    margin-top: auto;
     padding: 7px 18px;
     border-radius: 999px;
     background: var(--gold);
     color: var(--background);
     font-size: 12px;
+    line-height: 16px;
     font-weight: 600;
 }
 
@@ -158,6 +186,11 @@
     .social-grid {
         grid-template-columns: minmax(0, 300px);
         justify-content: center;
+    }
+
+    /* Tek sütunda kart içeriği kadar uzar; görsel bölgesinin oranı aynı kalır. */
+    .phone {
+        aspect-ratio: auto;
     }
 }
 
