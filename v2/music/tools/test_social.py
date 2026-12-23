@@ -30,7 +30,10 @@ class SocialDataTests(unittest.TestCase):
     def test_schema_order_and_hidden_accounts(self):
         self.assertEqual([a["id"] for a in render_site.load_accounts(RAW)], [a["id"] for a in ACCOUNTS])
         self.assertEqual([a["order"] for a in ACCOUNTS], list(range(1, 21)))
-        self.assertEqual([a["id"] for a in ACCOUNTS if a["hidden"]], ["facebook-nextpointtr"])
+        self.assertEqual([a["id"] for a in ACCOUNTS if a["hidden"]], [])
+        self.assertEqual({a["id"]: a["url"] for a in VISIBLE}["facebook-nextpointtr"],
+                         "https://www.facebook.com/profile.php?id=61597052793161")
+        self.assertEqual(len(VISIBLE), 20)
         for key, bad in (("url", "http://example.com"), ("url", None), ("platform", "whatsapp"), ("shot", [])):
             with self.assertRaisesRegex(render_site.LocaleError, "SOCIAL", msg=key):
                 render_site.load_accounts(json.dumps([dict(ACCOUNTS[0], **{key: bad})]).encode("utf-8"))
@@ -81,9 +84,8 @@ class SocialPageTests(unittest.TestCase):
             chips = dict(re.findall(r'data-platform="([^"]*)" aria-pressed="(?:true|false)">[^<]*'
                                     r'<span class="chip-count"> · (\d+)</span>', page))
             self.assertEqual({k: int(v) for k, v in chips.items()},
-                             {"": 19, "instagram": 5, "youtube": 6, "tiktok": 3, "facebook": 1, "linkedin": 1,
+                             {"": 20, "instagram": 5, "youtube": 6, "tiktok": 3, "facebook": 2, "linkedin": 1,
                               "threads": 1, "x": 1, "nsosyal": 1})
-            self.assertNotIn("facebook-nextpointtr", page)
             self.assertIn(f"<h1 id=\"intro-baslik\">{LABELS[locale]}</h1>", page)
             for src in re.findall(r'<img src="([^"?]*shots/[^"?]*)\?v=[0-9a-f]{12}"', page):
                 rel = "v2/" + ("" if locale == "tr" else locale + "/") + "social"

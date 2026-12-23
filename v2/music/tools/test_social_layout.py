@@ -108,7 +108,7 @@ class SocialLayoutTests(unittest.TestCase):
         for (url, width), result in zip(jobs, json.loads(out)):
             with self.subTest(url=url.split("/", 3)[3], width=width):
                 self.assertEqual((result["cards"], result["columns"]),
-                                 (6 if "platform" in url else 19, columns[width]))
+                                 (6 if "platform" in url else 20, columns[width]))
                 for key in ("button", "name", "info", "height", "gapSpread"):
                     self.assertLessEqual(result[key], 1, key)
                 self.assertLess(result["region"], 0.01)

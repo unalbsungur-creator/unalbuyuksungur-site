@@ -482,7 +482,7 @@
     "order": 14
   },
   {
-    "id": "facebook-unal",
+    "id": "facebook-unal-profil",
     "platform": "facebook",
     "name": "Ünal Büyüksungur",
     "handle": null,
@@ -495,17 +495,17 @@
     "shot": [
       {
         "width": 400,
-        "height": 306,
-        "path": "shots/facebook-unal-400.webp",
-        "sha256": "c8d159cbd5b8882604a2cc15e8ec2e6bda50286537024d0f4cad26ef2969fa36",
-        "bytes": 24750
+        "height": 224,
+        "path": "shots/facebook-unal-profil-400.webp",
+        "sha256": "c75816623118dcb9871ce4c0e5a2b27e3ad135549784b9cadf7d858d6872bf17",
+        "bytes": 14032
       },
       {
         "width": 800,
-        "height": 611,
-        "path": "shots/facebook-unal-800.webp",
-        "sha256": "ebc448e4090b7eb88eca91e5d7e26fc061a0ae9bdaa2ccbcc7d79890b6a29766",
-        "bytes": 55876
+        "height": 448,
+        "path": "shots/facebook-unal-profil-800.webp",
+        "sha256": "0f1a6e69b584c66fcb108da0ed3eb05c81e0cbb630ac399de62961e33fc9cd85",
+        "bytes": 30942
       }
     ],
     "shotBg": "#ffffff",
@@ -518,7 +518,7 @@
     "platform": "facebook",
     "name": "Next Point TR",
     "handle": null,
-    "url": null,
+    "url": "https://www.facebook.com/profile.php?id=61597052793161",
     "description": {
       "tr": "Next Point TR Facebook sayfası.",
       "en": "The Next Point TR Facebook page.",
@@ -527,22 +527,22 @@
     "shot": [
       {
         "width": 400,
-        "height": 244,
+        "height": 236,
         "path": "shots/facebook-nextpointtr-400.webp",
-        "sha256": "6a98b372c7361cca2a0ec5c8e66697ab980316024e28ad9655bedd94bd693af4",
-        "bytes": 17536
+        "sha256": "20abd09566cb988ec6999aa6250a3bb51d2cc96d5b3fdcd44086d8bf336a3638",
+        "bytes": 16296
       },
       {
         "width": 800,
-        "height": 487,
+        "height": 472,
         "path": "shots/facebook-nextpointtr-800.webp",
-        "sha256": "733941554f5543354d0ee716918619633eada6b32f423358e5b9bfee37bb8ee8",
-        "bytes": 43220
+        "sha256": "6e6a2e4e44332d5554dcaf0f3fda8fa305ee065a41a8bcc126e58dd635c78efb",
+        "bytes": 40062
       }
     ],
     "shotBg": "#ffffff",
     "shotEdge": null,
-    "hidden": true,
+    "hidden": false,
     "order": 16
   },
   {
@@ -623,17 +623,17 @@
     "shot": [
       {
         "width": 400,
-        "height": 522,
+        "height": 420,
         "path": "shots/x-unalbsungur-400.webp",
-        "sha256": "8266b316dcb25d13c10ca639702d352d38359c24a4ef18b40b4b3317ee60c3b4",
-        "bytes": 27578
+        "sha256": "15ca52f32cb6508c63bb823e581e25bb8ecb7f56360e22ef044fccd62a89c3f9",
+        "bytes": 22534
       },
       {
         "width": 800,
-        "height": 1044,
+        "height": 840,
         "path": "shots/x-unalbsungur-800.webp",
-        "sha256": "caee5aeda22877a9dfcade6016a2bf4584155837d5b2226617d555c30a627158",
-        "bytes": 63494
+        "sha256": "68b34eb63be768261dcff52c3979acb745cb33bf3c82c252bc4b46ce267be3c8",
+        "bytes": 51276
       }
     ],
     "shotBg": "#ffffff",
