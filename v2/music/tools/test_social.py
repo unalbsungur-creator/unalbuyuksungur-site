@@ -62,6 +62,14 @@ class SocialDataTests(unittest.TestCase):
                 with Image.open(path) as picture:
                     self.assertEqual((picture.format, picture.size), ("WEBP", (image["width"], image["height"])))
 
+    def test_old_facebook_addresses_hold_only_the_clean_image(self):
+        """Görev 266: facebook-unal-{400,800}.webp silinmez; eski (çocuklu kapaklı) görüntünün adreslerini
+        kapatır. İçerik facebook-unal-profil-* ile birebir aynı kalmalı; eski görüntü geri gelmemeli."""
+        for width in (400, 800):
+            old, new = (ROOT / f"v2/social/shots/{name}-{width}.webp" for name in ("facebook-unal", "facebook-unal-profil"))
+            self.assertEqual(hashlib.sha256(old.read_bytes()).hexdigest(), hashlib.sha256(new.read_bytes()).hexdigest())
+        self.assertNotRegex(RAW.decode("utf-8"), r"facebook-unal-(400|800)\.webp")
+
 
 class SocialPageTests(unittest.TestCase):
     @classmethod

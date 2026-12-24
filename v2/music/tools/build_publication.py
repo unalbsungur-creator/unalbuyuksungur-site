@@ -143,6 +143,10 @@ RENDERED_SHELLS = ("v2/index.html", "v2/music/index.html", "v2/studio/index.html
 RENDERED_PAGES = RENDERED_SHELLS + tuple(render_site.TR_PAGES)
 # Görev 239: yalnız build girdisi olan dosyalar (sayfalara işlenir, pakete kopyalanmaz).
 BUILD_INPUTS = (render_site.REVIEWS, render_site.PODCASTS, render_site.ACCOUNTS)
+# Görev 266: SİLMEYİN. Sayfalar bu dosyalara başvurmaz, ama yayında kalmaları gerekir: eski kişisel Facebook
+# görüntüsü (kapakta çocuklar vardı) bu adreslerden Cloudflare önbelleğinde sunulmaya devam ediyordu. Adresler,
+# yeni kapaksız görüntünün birebir kopyasıyla kapatıldı. {eski ad: içeriği aynı olması gereken yeni ad}
+CLOSED_SHOT_URLS = {f"shots/facebook-unal-{w}.webp": f"shots/facebook-unal-profil-{w}.webp" for w in (400, 800)}
 # Görev 239: önbellek sürümleme — HTML'deki yerel .js/.css adreslerine içerik SHA-256'sının ilk 10 hanesi
 # (?v=...) eklenir; dosya değişmezse parametre de değişmez. Dış adresler (şema içeren) dokunulmaz.
 # Görev 242: proje kartı görselleri (images/projects/*.webp) de aynı içerik sürümünü alır.
@@ -357,6 +361,11 @@ def plan(root, catalog):
             listed.add(SOCIAL + image["path"])
             if not account["hidden"]:
                 files[SOCIAL + image["path"]] = (image.get("sha256"), image.get("bytes"))
+    for old, new in CLOSED_SHOT_URLS.items():
+        if SOCIAL + new not in files:
+            raise BuildError(f"[SRC-MISSING] {old} için kaynak görüntü yayında değil: {SOCIAL}{new}")
+        files[SOCIAL + old] = files[SOCIAL + new]  # aynı SHA-256 ve boyut zorunlu
+        listed.add(SOCIAL + old)
     shots = root / SOCIAL / "shots"
     if not shots.is_dir():
         raise BuildError(f"[SRC-MISSING] klasör yok: {SOCIAL}shots")
